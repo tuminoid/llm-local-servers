@@ -49,9 +49,10 @@ MAKEFLAGS += --no-builtin-rules
 	exit 1
 
 # The AuditBench v3 and Capability Check v3 harnesses live in the sibling
-# llm-audit-bench repository. Local bench, capability, and test targets import
-# them via PYTHONPATH; deploy targets rsync the two modules next to the
-# adapters on remote hosts, where they import as adjacent files.
+# llm-audit-bench repository, with the results_record renderer. Local bench,
+# capability, test and results targets import them via PYTHONPATH; deploy
+# targets rsync the two harness modules next to the adapters on remote hosts,
+# where they import as adjacent files.
 AUDIT_BENCH_DIR ?= $(abspath ../llm-audit-bench)
 AUDIT_BENCH_SRC := $(AUDIT_BENCH_DIR)/src
 
@@ -308,7 +309,8 @@ status:
 
 audit-bench-check:
 	@test -f "$(AUDIT_BENCH_SRC)/audit_bench.py" \
-		-a -f "$(AUDIT_BENCH_SRC)/capability_check.py" || { \
+		-a -f "$(AUDIT_BENCH_SRC)/capability_check.py" \
+		-a -f "$(AUDIT_BENCH_SRC)/results_record.py" || { \
 		echo "error: llm-audit-bench checkout not found at $(AUDIT_BENCH_DIR)" >&2; \
 		echo "clone https://github.com/tuminoid/llm-audit-bench beside this repo," >&2; \
 		echo "or point AUDIT_BENCH_DIR=<path> at an existing checkout" >&2; \
@@ -332,7 +334,7 @@ markdownlint:
 pycompile:
 	@$(call require,python3)
 	@python3 -m compileall -q $(OLLAMA_DIR) $(VLLM_DIR) $(VLLM_METAL_DIR) $(SPLASH_DIR) \
-		$(LMSTUDIO_DIR) $(KAPITSA_DIR) $(STRATA_DIR) opencode docs/hardware tests
+		$(LMSTUDIO_DIR) $(KAPITSA_DIR) $(STRATA_DIR) opencode tests
 
 # --- Test ---
 
@@ -350,18 +352,22 @@ opencode-config: audit-bench-check
 # --- Results ---
 
 # docs/hardware/<slug>.json holds each hardware's results, imported from the
-# harness row projection of retained JSON; the page tables are rendered from
-# it, and make test fails when they are stale.
+# harness row projection of retained JSON by llm-audit-bench's results_record;
+# the page tables are rendered from it, and make test fails when they are
+# stale. An import may name only a profile with a model config.
+PROFILES := $(patsubst %.conf,%,$(subst /models/,/,$(wildcard */models/*.conf)))
+
 results-import: audit-bench-check
 	@$(call require,python3)
 	@test -n "$(HARDWARE)" && test -n "$(FILE)" || { \
 		echo "error: set HARDWARE=<docs/hardware page slug> FILE=<retained JSON>" >&2; \
 		exit 1; }
-	@PYTHONPATH="$(AUDIT_BENCH_SRC)" python3 ./docs/hardware/results.py import "$(HARDWARE)" "$(FILE)"
+	@PYTHONPATH="$(AUDIT_BENCH_SRC)" python3 -m results_record import docs/hardware \
+		"$(HARDWARE)" "$(FILE)" $(PROFILES)
 
-results:
+results: audit-bench-check
 	@$(call require,python3)
-	@python3 ./docs/hardware/results.py render
+	@PYTHONPATH="$(AUDIT_BENCH_SRC)" python3 -m results_record render docs/hardware
 
 # --- Clean ---
 
