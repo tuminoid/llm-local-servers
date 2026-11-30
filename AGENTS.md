@@ -73,12 +73,9 @@ pitfalls and root-caused defects, as dated evidence that is never re-synced.
 [CAPABILITIES.md](CAPABILITIES.md) holds the capability campaign runbook,
 identity drift and the promotion rule.
 [docs/INTRODUCTION.md](docs/INTRODUCTION.md) is the newcomer-facing primer on
-local serving concepts. `docs/scorecards/` holds each served model's published
-benchmark claims (model cards, leaderboards) as `<model>.json` with its rendered
-`<model>.md`, and [SCORECARDS.md](SCORECARDS.md) ranks every model per tier. The
-model-benchmarks skill generates all of them; regenerate through it, never edit
-the rendered files by hand. They are claims, never measurements, and never feed
-a hardware record.
+local serving concepts. Published benchmark claims live on each model's card
+and on public leaderboards, never in this repository: they are claims, not
+measurements, and never feed a hardware record.
 
 ## The shared harness
 
