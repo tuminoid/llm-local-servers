@@ -1,0 +1,11 @@
+{
+  "ds4": {"label": "ds4"},
+  "freetoken": {"label": "FreeToken"},
+  "kapitsa": {"label": "Kapitsa"},
+  "lmstudio": {"label": "LM Studio"},
+  "ollama": {"label": "Ollama", "kv_pool": "allocated"},
+  "splash": {"label": "Splash"},
+  "strata": {"label": "Strata"},
+  "vllm": {"label": "vLLM", "harness": "vllm-cuda"},
+  "vllm-metal": {"label": "vLLM-Metal"}
+}

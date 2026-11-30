@@ -85,14 +85,15 @@ a hardware record.
 AuditBench v3 (the serving benchmark) and Capability Check v3 (the model gate)
 are defined and implemented in the sibling
 [llm-audit-bench](https://github.com/tuminoid/llm-audit-bench) repository:
-`docs/PROTOCOL.md`, `docs/CAPABILITY.md`, and the two stdlib-only modules
-under `src/`. This repository consumes them and never carries copies:
+`docs/PROTOCOL.md`, `docs/CAPABILITY.md`, and the stdlib-only modules under
+`src/`, including `results_record`, which imports and renders the hardware
+records. This repository consumes them and never carries copies:
 
-- The checkout is a development dependency: bench, capability, test and
-  opencode-config need it, serving never does. The Makefile resolves it via
-  `AUDIT_BENCH_DIR` (default `../llm-audit-bench`) and those targets fail
-  fast when it is missing. Local ones import the modules with
-  `PYTHONPATH=$(AUDIT_BENCH_DIR)/src`.
+- The checkout is a development dependency: bench, capability, test,
+  results, results-import and opencode-config need it, serving never does.
+  The Makefile resolves it via `AUDIT_BENCH_DIR` (default
+  `../llm-audit-bench`) and those targets fail fast when it is missing.
+  Local ones import the modules with `PYTHONPATH=$(AUDIT_BENCH_DIR)/src`.
 - The internal remote-harness step of the remote bench and capability verbs
   rsyncs `audit_bench.py` and `capability_check.py` from that checkout next
   to the adapters on remote hosts, where they import as adjacent files with
