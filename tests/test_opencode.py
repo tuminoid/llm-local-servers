@@ -15,20 +15,13 @@ spec.loader.exec_module(generate)
 
 # Where each provider's port is the launcher's default.
 PORTS = {
-    "vllm": ("vllm/start.sh", 'VLLM_PORT="${VLLM_PORT:-8000}"'),
-    "vllm-remote": ("Makefile", "VLLM_TUNNEL_PORT ?= 8001"),
     "vllm-metal": ("vllm-metal/start.sh", 'VLLM_PORT="${VLLM_PORT:-8021}"'),
     "splash": ("splash/runtime.py", 'os.environ.get("SPLASH_PORT", "8022")'),
     "lmstudio": ("lmstudio/runtime.py", 'os.environ.get("LMSTUDIO_PORT", "1234")'),
     "ollama": ("ollama/start.sh", 'OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"'),
     "ollama-mlx": ("ollama/start.sh", 'OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"'),
-    "ollama-remote": ("Makefile", "OLLAMA_TUNNEL_PORT ?= 11436"),
     "ds4": ("ds4/lib.sh", 'DS4_PORT="${DS4_PORT:-8023}"'),
     "kapitsa": ("kapitsa/runtime.py", 'os.environ.get("KAPITSA_PORT", "8024")'),
-    "strata": ("strata/runtime.py", 'os.environ.get("STRATA_PORT", "8025")'),
-    "strata-remote": ("Makefile", "STRATA_TUNNEL_PORT ?= 8026"),
-    "freetoken": ("freetoken/runtime.py", 'os.environ.get("FREETOKEN_PORT", "8027")'),
-    "freetoken-remote": ("Makefile", "FREETOKEN_TUNNEL_PORT ?= 8028"),
 }
 
 ENTRY = {"name": "Qwen3.8 27B", "tool_call": True,
@@ -57,15 +50,14 @@ class OpencodeConfigTest(unittest.TestCase):
                 self.assertEqual(url, f"http://127.0.0.1:{port}/v1")
 
     def test_ollama_formats_split_by_provider(self):
-        # MLX (safetensors) profiles run on Apple Silicon only.
+        # MLX (safetensors) profiles take Ollama's MLX runner.
         providers = generate.providers()
         for conf in sorted((REPO / "ollama/models").glob("*.conf")):
             fmt = generate.artifact_format("ollama", conf)
             key, _ = generate.model("ollama", conf)
-            listed = {pid for pid in ("ollama", "ollama-mlx", "ollama-remote")
+            listed = {pid for pid in ("ollama", "ollama-mlx")
                       if key in providers[pid]["models"]}
-            expected = ({"ollama-mlx"} if fmt == "safetensors"
-                        else {"ollama", "ollama-remote"})
+            expected = {"ollama-mlx"} if fmt == "safetensors" else {"ollama"}
             with self.subTest(conf=conf.name):
                 self.assertEqual(listed, expected)
 

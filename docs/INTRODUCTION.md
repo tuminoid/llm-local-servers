@@ -108,8 +108,7 @@ Three corollaries that spec sheets hide:
 - **Speculation buys decode, never prefill.** During bandwidth-bound
   decode the arithmetic units are mostly idle, so a small draft model
   can propose several tokens and the target verifies them all in the
-  same weight sweep -- measured 2.4x on A100 qwen3.8 with its DFlash 2
-  drafter at one stream. The gain shrinks as batching or resident
+  same weight sweep. The gain shrinks as batching or resident
   context consume the idle margin (neutral by ~131k resident), prefill
   is untouched, and greedy output stays byte-identical because the
   target vetoes every wrong guess. Beware: some runtimes enable a
@@ -184,66 +183,38 @@ correction for the entropy change at longer sequences.
 The knob is **factor** -- target divided by native. It is arithmetic,
 not a tuning dial:
 
-| Profile | Target context | Native | Factor |
-| -- | --: | --: | --: |
-| `qwen3.8-27b` | 262,144 | 262,144 | none |
-| retired 320k | 327,680 | 262,144 | 1.25 |
-| `qwen3.8-27b-512k` | 524,288 | 262,144 | 2.0 |
-| retired 720k | 737,280 | 262,144 | 2.8125 |
+| Target context | Native | Factor |
+| --: | --: | --: |
+| 262,144 | 262,144 | none |
+| 327,680 | 262,144 | 1.25 |
+| 524,288 | 262,144 | 2.0 |
+| 737,280 | 262,144 | 2.8125 |
 
 Scaling here is **static**: configured at startup and applied to every
 request, including a 2,000-token one. That is the tax below -- some
 models instead ship dynamic scaling that engages only past the native
 length, but that is a model/engine property, not something to assume.
 
-### Configuring it in this tree
-
-Three settings, all in the model conf, because the extension is a
-property of the weights and must travel with them:
-
-```bash
-VLLM_MAX_LEN="${VLLM_MAX_LEN:-524288}"
-VLLM_ALLOW_LONG_MAX_MODEL_LEN="${VLLM_ALLOW_LONG_MAX_MODEL_LEN:-1}"
-VLLM_HF_OVERRIDES='{"text_config":{"rope_parameters":{...,"rope_type":"yarn","factor":2.0,"original_max_position_embeddings":262144}}}'
-```
-
-`VLLM_MAX_LEN` alone is the classic mistake: it raises the ceiling
-without rescaling anything, so the server accepts prompts it cannot
-position-encode. The override JSON is what actually enables YaRN, and
-`VLLM_ALLOW_LONG_MAX_MODEL_LEN` is the acknowledgement that the
-requested length exceeds the checkpoint's own declaration.
-
-The override must match the checkpoint's real config *shape*, which is
-architecture-specific -- for Qwen3.8 the fields are nested under
-`text_config.rope_parameters` (it is multimodal, with mrope sections and
-a partial rotary factor to preserve), not the flat `rope_scaling` many
-guides show. Read the model's `config.json`; a wrong shape is silently
-ignored or subtly wrong rather than a loud failure. Confirm at startup
-that the engine logged the override and resolved the intended
-`max_seq_len`.
-
 ### Two things extension does not do
 
-**It does not add capacity.** The KV pool is fixed by GPU utilization
-minus weights -- roughly 742k-752k tokens for Qwen3.8 on the A100
-regardless of `max_model_len`. Raising the limit only permits a *single*
-sequence to grow past the native length; the aggregate stays put. At
-512k that means one ~512k conversation plus ~218k for everything else,
-not more total room. vLLM also requires KV for one whole `max_model_len`
-sequence or it refuses to start, so an aggressive factor can cost
-concurrency outright.
+**It does not add capacity.** The KV pool is fixed by GPU utilization minus
+weights, regardless of `max_model_len`. Raising the limit only permits a
+*single* sequence to grow past the native length; the aggregate stays put. At
+512k that means one ~512k conversation plus whatever the pool has left, not more
+total room. vLLM also requires KV for one whole `max_model_len` sequence or it
+refuses to start, so an aggressive factor can cost concurrency outright.
 
 **It does not make depth fast.** Prefill is compute-bound and decode
-slows as the cache grows: Qwen3.8 on the A100 prefills ~2.45k tok/s, so
-filling 400k costs ~165 s before the first token. Extension buys reach,
+slows as the cache grows: at a few thousand tokens per second, filling
+400k costs minutes before the first token. Extension buys reach,
 never speed.
 
 ### Pros, cons, and when to reach for it
 
-Good: no retraining, no new artifact, no extra memory for the mechanism
-itself, one config file, and reversible -- the native conf stays the
-control. Low factors are cheap; the retired 1.25 profile measured *no*
-short-context throughput penalty (BENCHMARKS.md).
+Good: no retraining, no new artifact, no extra memory for the mechanism itself,
+one config file, and reversible -- the native conf stays the control. Low
+factors are cheap; a 1.25 profile measured *no* short-context throughput
+penalty.
 
 Bad: quality degrades as factor rises, and the degradation is in
 long-range attention -- exactly the faculty a deep audit needs. Static
@@ -452,33 +423,23 @@ The load-bearing distinctions:
   not a slope: a 27B that fits 26 of 66 layers on a 12 GiB card decodes
   at ~5.7 tok/s -- it runs, but at CPU speed.
 
-## Hardware: the three hosts in this tree
+## Hardware: Apple Silicon Macs
 
-| | RTX PRO 3000 laptop | A100 80GB (remote) | M5 Max 128 GB |
-| -- | -- | -- | -- |
-| Memory | 12 GiB dedicated VRAM | 80 GiB HBM | ~106 GiB usable of 128 GiB unified |
-| Bandwidth | modest GDDR | ~2 TB/s | 614 GB/s, shared with CPU |
-| Sweet spot | 4-9B AWQ, full GPU | 30B-class FP8/AWQ, huge KV pools, real concurrency | big-capacity / low-bandwidth cases: MoE, long context |
+This tree serves Apple Silicon Macs; each measured Mac has a page under
+[docs/hardware/](hardware/). Against a discrete GPU, a Mac inverts the
+usual trade: enormous capacity, moderate bandwidth. An M5 Max has
+~106 GiB usable of 128 GiB unified memory at 614 GB/s shared with the CPU,
+where a datacenter card such as an A100 has 80 GiB of HBM at ~2 TB/s and a
+laptop GPU 8-16 GiB.
 
-The three hosts sample three different corners of the currency space:
-
-- **The laptop GPU** is compute-rich but memory-poor: it prefills fast
-  for its size, but everything -- weights plus KV -- must fit in 12 GiB,
-  so it serves small dense models whole or big ones at offloaded-cliff
-  speeds.
-- **The A100** is rich in both: it holds a 30B-class model at FP8 with a
-  multi-million-token KV pool, and its bandwidth keeps dense decode
-  respectable at high concurrency. This is what datacenter serving looks
-  like.
-- **The M5 Max** inverts the laptop: enormous capacity, moderate
-  bandwidth. It is the only host here that can even load a 65 GiB
-  checkpoint, but bandwidth caps dense decode well below the A100. Its
-  natural tenants are exactly the ones this tree converged on: MoE
-  models (tiny active set, decode stays fast), state-space/sliding
-  hybrids (tiny KV rent, huge contexts), and capacity experiments no
-  12-80 GiB card can attempt. Unified memory also means no CPU/GPU copy
-  and no "fits in RAM but not VRAM" gap -- the whole 106 GiB budget is
-  the GPU's.
+So a large Mac can load checkpoints no single consumer card can, but
+bandwidth caps dense decode well below a datacenter GPU. Its natural
+tenants are exactly the ones this tree converged on: MoE models (tiny
+active set, decode stays fast), state-space/sliding hybrids (tiny KV rent,
+huge contexts), and capacity experiments a 12-80 GiB card cannot attempt.
+Unified memory also means no CPU/GPU copy and no "fits in RAM but not VRAM"
+gap -- the whole budget is the GPU's. A smaller Mac keeps the same shape
+with less of everything.
 
 One rule of thumb ties it together: **memory size gates what loads,
 bandwidth gates decode, compute gates prefill** -- and the engine decides

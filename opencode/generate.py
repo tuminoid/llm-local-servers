@@ -20,41 +20,27 @@ SCHEMA = "https://opencode.ai/config.json"
 # variable, config prefix, and the response field reasoning streams in. Ollama's
 # reasoning is verified only on its native API, so its entries declare none.
 RUNTIMES = {
-    "vllm": ("VLLM_SERVED_NAME", "VLLM_MAX_LEN", "VLLM", "reasoning"),
     "vllm-metal": ("VLLM_SERVED_NAME", "VLLM_MAX_LEN", "VLLM", "reasoning"),
     "splash": ("SPLASH_MODEL_REPO", "SPLASH_MAX_LEN", "SPLASH", "reasoning"),
     "lmstudio": (None, "LMSTUDIO_CONTEXT", "LMSTUDIO", "reasoning_content"),
     "ollama": ("OLLAMA_MODEL", "OLLAMA_CONTEXT_LENGTH", "OLLAMA", None),
     "ds4": ("DS4_SERVED_NAME", "DS4_CTX", "DS4", "reasoning_content"),
     "kapitsa": ("KAPITSA_SERVED_NAME", "KAPITSA_CTX", "KAPITSA", "reasoning_content"),
-    "strata": ("STRATA_SERVED_NAME", "STRATA_CTX", "STRATA", "reasoning_content"),
-    "freetoken": ("FREETOKEN_SERVED_NAME", "FREETOKEN_CTX", "FREETOKEN", "reasoning_content"),
 }
 
 # Provider: runtime, display name, base URL on the launcher's default port,
 # and for Ollama the artifact format it lists. Ollama dispatches safetensors
-# tags to its MLX runner, which the fleet runs on Apple Silicon only, so those
-# profiles are their own provider and stay off the GGUF and remote ones.
+# tags to its MLX runner, so those profiles are their own provider and stay
+# off the GGUF one.
 PROVIDERS = {
-    "vllm": ("vllm", "vLLM", "http://127.0.0.1:8000/v1", None),
-    "vllm-remote": ("vllm", "vLLM remote (make vllm-remote-tunnel)",
-                    "http://127.0.0.1:8001/v1", None),
     "vllm-metal": ("vllm-metal", "vLLM-Metal", "http://127.0.0.1:8021/v1", None),
     "splash": ("splash", "Splash", "http://127.0.0.1:8022/v1", None),
     "lmstudio": ("lmstudio", "LM Studio", "http://127.0.0.1:1234/v1", None),
     "ollama": ("ollama", "Ollama", "http://127.0.0.1:11434/v1", "gguf"),
     "ollama-mlx": ("ollama", "Ollama MLX", "http://127.0.0.1:11434/v1",
                    "safetensors"),
-    "ollama-remote": ("ollama", "Ollama remote (make ollama-remote-tunnel)",
-                      "http://127.0.0.1:11436/v1", "gguf"),
     "ds4": ("ds4", "ds4 (DwarfStar)", "http://127.0.0.1:8023/v1", None),
     "kapitsa": ("kapitsa", "Kapitsa", "http://127.0.0.1:8024/v1", None),
-    "strata": ("strata", "Strata", "http://127.0.0.1:8025/v1", None),
-    "strata-remote": ("strata", "Strata remote (make strata-remote-tunnel)",
-                      "http://127.0.0.1:8026/v1", None),
-    "freetoken": ("freetoken", "FreeToken", "http://127.0.0.1:8027/v1", None),
-    "freetoken-remote": ("freetoken", "FreeToken remote (make freetoken-remote-tunnel)",
-                         "http://127.0.0.1:8028/v1", None),
 }
 FORMATS = {"gguf", "safetensors"}
 

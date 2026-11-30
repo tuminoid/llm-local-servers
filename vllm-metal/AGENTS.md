@@ -28,7 +28,7 @@ Serving measurements follow
 - Run every operation through a root Makefile target.
 - The venv, model weights, pidfile, and log all live outside the repository.
 - `vllm_metal_bin` accepts only the `VLLM_METAL_BIN` override or the managed
-  venv. Never fall back to a PATH `vllm`: that is the CUDA install or the uv
+  venv. Never fall back to a PATH `vllm`: that is another install or the uv
   tool wrapper, and it would serve without the Metal plugin.
 - All pins live in the root Makefile: the exact plugin release tag, its
   wheel sha256, and the sha256 of the prebuilt macOS arm64 wheel for the
@@ -45,8 +45,7 @@ Serving measurements follow
   read-only. Before AuditBench, `bench.py` also checks the Hugging Face
   metadata for config, tokenizer, chat template, index, and every weight shard;
   all served files must name the configured revision.
-- Keep the server on loopback port 8021 (phase 0 reservation). 8000 is the
-  CUDA vLLM server and 8001 its tunnel.
+- Keep the server on loopback port 8021 (phase 0 reservation).
 - The memory budget default at >= 96 GiB is 0.91 with 5 admitted
   sequences: the measured four-full-context pool for the retired qwen3.8
   8-bit checkpoint on the 128 GB M5 Max (1,061,760 tokens, 98 GB
@@ -95,9 +94,9 @@ Serving measurements follow
   Rerun a session smoke (`make vllm-metal-bench MODEL=<conf>
   AUDIT_BENCH_STREAMS=1 AUDIT_BENCH_SAMPLES=1`, noncanonical) on every
   plugin bump.
-- Parsers are explicit per model, as on the CUDA side: vLLM auto-detects
-  neither. Qwen3.5-family checkpoints use `qwen3` reasoning and
-  `qwen3_xml` tool parsers; the response field is `message.reasoning`.
+- Parsers are explicit per model: vLLM auto-detects neither. Qwen3.5-family
+  checkpoints use `qwen3` reasoning and `qwen3_xml` tool parsers; the response
+  field is `message.reasoning`.
 - A model whose template re-renders past reasoning declares
   `VLLM_PRESERVE_REASONING=1`. `bench.py` and `capability.py` both forward
   it; the capability adapter builds its own `CapabilityConfig`, so the

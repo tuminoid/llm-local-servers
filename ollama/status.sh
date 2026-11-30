@@ -25,15 +25,8 @@ fi
 
 printf 'server:   running (pid %s)\n' "${pid}"
 printf 'api:      %s\n' "${base}"
-if command -v nvidia-smi > /dev/null 2>&1; then
-    printf 'gpu:      %s MiB used\n' "$(ollama_gpu_mib)"
-fi
 printf 'ram:      '
-if command -v free > /dev/null 2>&1; then
-    free -h | awk '/^Mem:/ {printf "%s used / %s total, %s available\n", $3, $2, $7}'
-else
-    top -l 1 -s 0 -n 0 2> /dev/null | awk -F': ' '/PhysMem/ {print $2}'
-fi
+top -l 1 -s 0 -n 0 2> /dev/null | awk -F': ' '/PhysMem/ {print $2}'
 printf 'log:      %s\n' "${OLLAMA_LOG}"
 
 if [[ -f "${OLLAMA_LOG}" ]]; then
@@ -115,8 +108,8 @@ ps -o pid=,ppid=,rss=,pcpu=,comm= -g "${pid}" 2> /dev/null |
     awk '{rss += $3; printf "  pid %-8s ppid %-8s rss %7.1f MiB cpu %5s%% %s\n", $1, $2, $3 / 1024, $4, $5}
          END {printf "  process RSS total: %.2f GiB\n", rss / 1048576}' || true
 
-# Unified-memory hosts have no nvidia-smi; phys footprint is the measured
-# process-owned total including Metal allocations.
+# Phys footprint is the measured process-owned total including Metal
+# allocations.
 if command -v footprint > /dev/null 2>&1; then
     printf 'footprint:\n'
     for member in $(ps -o pid= -g "${pid}" 2> /dev/null); do

@@ -97,9 +97,9 @@ refuses to start when a full-length sequence does not fit, so a wrong
 value fails loudly at startup -- the phase-1 incident's mid-prefill host
 reset is structurally impossible here.
 
-Unlike the CUDA launcher there is no compute-capability or VRAM probing:
-every Apple Silicon host takes the same code path, differing only in the
-memory budget derived from `sysctl hw.memsize`.
+There is no compute-capability or VRAM probing: every Apple Silicon host takes
+the same code path, differing only in the memory budget derived from `sysctl
+hw.memsize`.
 
 ## Prefix caching
 

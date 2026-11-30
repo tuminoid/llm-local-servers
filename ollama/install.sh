@@ -4,7 +4,7 @@
 #
 # The official installer owns /usr/local and configures systemd. This server is
 # deliberately process-managed, so it extracts the same release archive into
-# a versioned local user runtime or an explicitly isolated remote tree instead.
+# a versioned local user runtime instead.
 #
 # shellcheck disable=SC2154  # OLLAMA_* paths come from sourced lib.sh.
 set -euo pipefail
@@ -20,34 +20,13 @@ if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     exit 1
 fi
 
-# One reviewed digest per release archive, from the release's sha256sum.txt.
-# The macOS archive is universal, so it carries no architecture suffix.
-case "$(uname -s)" in
-    Darwin)
-        sha_var="OLLAMA_ARCHIVE_SHA256_DARWIN"
-        asset="ollama-darwin.tgz"
-        ;;
-    Linux)
-        case "$(uname -m)" in
-            x86_64)
-                sha_var="OLLAMA_ARCHIVE_SHA256"
-                asset="ollama-linux-amd64.tar.zst"
-                ;;
-            aarch64 | arm64)
-                sha_var="OLLAMA_ARCHIVE_SHA256_LINUX_ARM64"
-                asset="ollama-linux-arm64.tar.zst"
-                ;;
-            *)
-                printf 'error: unsupported architecture: %s\n' "$(uname -m)" >&2
-                exit 1
-                ;;
-        esac
-        ;;
-    *)
-        printf 'error: unsupported operating system: %s\n' "$(uname -s)" >&2
-        exit 1
-        ;;
-esac
+# One reviewed digest per release, for its universal macOS archive.
+if [[ "$(uname -s)" != Darwin ]]; then
+    printf 'error: this repository serves Apple Silicon Macs; this host is %s\n' "$(uname -s)" >&2
+    exit 1
+fi
+sha_var="OLLAMA_ARCHIVE_SHA256_DARWIN"
+asset="ollama-darwin.tgz"
 
 expected_sha="${!sha_var:-}"
 if [[ ! "${expected_sha}" =~ ^[0-9a-f]{64}$ ]]; then
@@ -79,13 +58,6 @@ if [[ -x "${executable}" ]] && [[ "$(ollama_version "${executable}")" == "${vers
     exit 0
 fi
 
-if [[ "${asset}" == *.tar.zst ]]; then
-    command -v zstd > /dev/null 2>&1 || {
-        printf 'error: zstd is required to extract the Ollama release\n' >&2
-        exit 1
-    }
-fi
-
 mkdir -p "${destination}" "${download_dir}"
 printf 'downloading Ollama %s (%s)\n' "${version}" "${asset}"
 curl --fail --location --retry 3 --show-error --progress-bar \
@@ -98,18 +70,14 @@ if [[ "${actual_sha}" != "${expected_sha}" ]]; then
     exit 1
 fi
 
-if [[ "${asset}" == *.tar.zst ]]; then
-    zstd --decompress --stdout "${archive}" | tar -xf - -C "${destination}"
-else
-    # The macOS archive is flat: the CLI, llama-server, llama-quantize, and
-    # the MLX runtime directories all sit at its root. Recreate the Linux
-    # bin/ + lib/ollama/ layout; the binary searches for its bundled
-    # libraries in <exe dir>/../lib/ollama (ml/path.go), so a bare binary
-    # would find no MLX runtime.
-    mkdir -p "${destination}/bin" "${destination}/lib/ollama"
-    tar -xzf "${archive}" -C "${destination}/lib/ollama"
-    mv "${destination}/lib/ollama/ollama" "${executable}"
-fi
+# The macOS archive is flat: the CLI, llama-server, llama-quantize, and the
+# MLX runtime directories all sit at its root. Recreate the bin/ +
+# lib/ollama/ layout; the binary searches for its bundled libraries in
+# <exe dir>/../lib/ollama (ml/path.go), so a bare binary would find no MLX
+# runtime.
+mkdir -p "${destination}/bin" "${destination}/lib/ollama"
+tar -xzf "${archive}" -C "${destination}/lib/ollama"
+mv "${destination}/lib/ollama/ollama" "${executable}"
 
 if [[ ! -x "${executable}" ]]; then
     printf 'error: release did not contain %s\n' "${executable}" >&2

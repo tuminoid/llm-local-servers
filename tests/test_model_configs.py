@@ -44,16 +44,6 @@ class ModelConfigInventoryTest(unittest.TestCase):
                 ),
             ),
             (
-                REPO_DIR / "vllm" / "models",
-                (
-                    "VLLM_CAP_REASONING",
-                    "VLLM_CAP_TOOLS",
-                    "VLLM_CAP_REASONING_MODE",
-                    "VLLM_CAP_DISABLE_MODE",
-                    "VLLM_CAP_SYSTEM_PROMPT",
-                ),
-            ),
-            (
                 REPO_DIR / "vllm-metal" / "models",
                 (
                     "VLLM_CAP_REASONING",
@@ -93,26 +83,6 @@ class ModelConfigInventoryTest(unittest.TestCase):
                     "KAPITSA_CAP_SYSTEM_PROMPT",
                 ),
             ),
-            (
-                REPO_DIR / "strata" / "models",
-                (
-                    "STRATA_CAP_REASONING",
-                    "STRATA_CAP_TOOLS",
-                    "STRATA_CAP_REASONING_MODE",
-                    "STRATA_CAP_DISABLE_MODE",
-                    "STRATA_CAP_SYSTEM_PROMPT",
-                ),
-            ),
-            (
-                REPO_DIR / "freetoken" / "models",
-                (
-                    "FREETOKEN_CAP_REASONING",
-                    "FREETOKEN_CAP_TOOLS",
-                    "FREETOKEN_CAP_REASONING_MODE",
-                    "FREETOKEN_CAP_DISABLE_MODE",
-                    "FREETOKEN_CAP_SYSTEM_PROMPT",
-                ),
-            ),
         )
         for directory, names in inventories:
             configs = sorted(directory.glob("*.conf"))
@@ -136,13 +106,10 @@ class ModelConfigInventoryTest(unittest.TestCase):
         for directory, name in (
             (REPO_DIR / "lmstudio" / "models", "LMSTUDIO_SAMPLING"),
             (REPO_DIR / "splash" / "models", "SPLASH_SAMPLING"),
-            (REPO_DIR / "vllm" / "models", "VLLM_SAMPLING"),
             (REPO_DIR / "vllm-metal" / "models", "VLLM_SAMPLING"),
             (REPO_DIR / "ollama" / "models", "OLLAMA_SAMPLING"),
             (REPO_DIR / "ds4" / "models", "DS4_SAMPLING"),
             (REPO_DIR / "kapitsa" / "models", "KAPITSA_SAMPLING"),
-            (REPO_DIR / "strata" / "models", "STRATA_SAMPLING"),
-            (REPO_DIR / "freetoken" / "models", "FREETOKEN_SAMPLING"),
         ):
             configs = sorted(directory.glob("*.conf"))
             self.assertTrue(configs, f"no model configs found in {directory}")

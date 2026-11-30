@@ -39,7 +39,7 @@ class SplashTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "immutable"):
                 runtime.config("qwen3.6-35b-a3b")
         with self.assertRaises(ValueError):
-            runtime.config("../vllm/models/qwen3.8-27b")
+            runtime.config("../kapitsa/models/clover-35b-a3b")
 
     def test_installed_assembly_must_match_configured_target_and_draft(self):
         values = runtime.config("qwen3.8-27b")

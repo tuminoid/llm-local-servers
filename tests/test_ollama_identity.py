@@ -217,7 +217,7 @@ class OllamaIdentityTest(unittest.TestCase):
                 )
 
     def test_config_environment_override_wins(self):
-        conf = MODELS_DIR / "saluki-27b.conf"
+        conf = sorted(MODELS_DIR.glob("*.conf"))[0]
         with mock.patch.dict(
             os.environ, {"OLLAMA_EXPECTED_DIGEST": "f" * 64}, clear=False
         ):

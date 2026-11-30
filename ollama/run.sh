@@ -32,7 +32,6 @@ if curl -sf --max-time 2 "${base}/api/version" > /dev/null 2>&1; then
 fi
 
 mkdir -p "${OLLAMA_STATE_DIR}"
-ollama_gpu_mib > "${OLLAMA_BASELINE_GPU_FILE}"
 : > "${OLLAMA_LOG}"
 
 if command -v setsid > /dev/null 2>&1; then

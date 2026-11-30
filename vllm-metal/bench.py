@@ -11,8 +11,7 @@ import urllib.request
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 # The shared harness modules (audit_bench, capability_check) resolve via
 # PYTHONPATH -- the sibling llm-audit-bench checkout's src/, set by the root
-# Makefile -- or, on deployed remote trees, as copies rsynced next to this
-# file.
+# Makefile.
 
 from audit_bench import (
     OpenAIChatAdapter,

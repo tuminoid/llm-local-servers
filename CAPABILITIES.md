@@ -35,18 +35,12 @@ must declare it.
 model. `CAPABILITY_TIME_LIMIT=<minutes>` stops starting samples on a slow
 host; the report keeps what ran and, unless a check already failed, reads
 `undecided`, as does a local run stopped with one SIGINT or SIGTERM (a
-second aborts it). Remote targets run over ssh without a tty, so a Ctrl-C
-there leaves the remote check running: bound remote runs with the time
-limit, or stop the process on the host. A host row follows the protocol
+second aborts it). A host row follows the protocol
 document's projection table.
 
-Local lifecycle:
+Lifecycle:
 
 ```bash
-make vllm-start MODEL=<profile>
-make vllm-capability MODEL=<profile>
-make vllm-stop
-
 make ollama-start MODEL=<profile>
 make ollama-pull MODEL=<profile>
 make ollama-capability MODEL=<profile>
@@ -69,26 +63,6 @@ make kapitsa-capability MODEL=<profile>
 make kapitsa-stop
 ```
 
-Remote lifecycle:
-
-```bash
-make vllm-remote-status HOST=<host>
-make vllm-remote-start HOST=<host> MODEL=<profile>
-make vllm-remote-capability HOST=<host> MODEL=<profile>
-make vllm-remote-stop HOST=<host>
-
-make ollama-remote-status HOST=<host>
-make ollama-remote-start HOST=<host> MODEL=<profile>
-make ollama-remote-pull HOST=<host> MODEL=<profile>
-make ollama-remote-capability HOST=<host> MODEL=<profile>
-make ollama-remote-stop HOST=<host>
-
-make strata-remote-status HOST=<host>
-make strata-remote-start HOST=<host> MODEL=<profile>
-make strata-remote-capability HOST=<host> MODEL=<profile>
-make strata-remote-stop HOST=<host>
-```
-
 Always stop the server afterward and confirm resource release, including
 after a failed check.
 
@@ -98,13 +72,11 @@ A digest mismatch distinguishes two cases, and only one is drift. The
 Ollama adapters consult the registry's manifest header (a few KB, no
 download) before deciding:
 
-- **Stale local store**: the registry still serves the pinned digest --
-  the local tag simply predates an upstream tag move. The adapter pulls
-  through the managed server automatically, landing exactly the
-  already-reviewed artifact, and validates again. No pin changes, no
-  human decision consumed. (This recovered the A100 store twice
-  and blocked the RTX campaign, all manually, before it was
-  automated.)
+- **Stale local store**: the registry still serves the pinned digest -- the
+  local tag simply predates an upstream tag move. The adapter pulls through the
+  managed server automatically, landing exactly the already-reviewed artifact,
+  and validates again. No pin changes, no human decision consumed. (This was
+  recovered by hand more than once before it was automated.)
 - **True drift**: the registry serves something other than the pin. The
   refusal stands and names all three digests (registry, pin, local).
   Drift is never permission to update a pin: retain the failed
