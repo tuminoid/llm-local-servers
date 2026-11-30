@@ -7,11 +7,6 @@ is AuditBench v1 or older, or exploratory, and dated; none is comparable with
 AuditBench v3. The Apple operating-point tables use the retired
 runtime-specific harness.
 
-## A100-SXM4-80GB
-
-Results on this hardware are on its page,
-[NVIDIA A100 SXM4 80GB](../docs/hardware/nvidia-a100-sxm4-80gb.md).
-
 ## Apple M5 Max
 
 Results on this hardware are on its page,

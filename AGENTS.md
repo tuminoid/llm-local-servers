@@ -1,7 +1,8 @@
 # llm-local-servers
 
-Self-hosted inference servers: managed runtimes, portable per-model operating
-points, and the retained measurements for every host in the fleet. Each
+Self-hosted inference servers on Apple Silicon Macs: managed runtimes,
+portable per-model operating points, and the retained measurements for every
+Mac the repository has measured. Each
 runtime directory is one server, driven entirely by Makefile targets from the
 repository root.
 
@@ -55,15 +56,12 @@ What this means in practice:
 
 | Directory | Runtime | Targets |
 | -- | -- | -- |
-| `ollama/` | Ollama native and OpenAI-compatible server | Local lifecycle plus isolated `ollama-remote-*` targets |
-| `vllm/` | vLLM OpenAI-compatible server | Local lifecycle, benchmark and capability targets, plus `vllm-remote-*` |
+| `ollama/` | Ollama native and OpenAI-compatible server | `ollama-{install,pull,start,stop,status,logs,bench,capability}` |
 | `vllm-metal/` | vLLM-Metal plugin server on Apple Silicon | `vllm-metal-{install,pull,start,stop,status,logs,bench,capability}` |
 | `splash/` | Splash native Metal server on Apple Silicon M3+ | `splash-{install,pull,start,stop,status,logs,bench,capability}` |
 | `lmstudio/` | LM Studio service with its Splash and MLX engines | `lmstudio-{install,pull,start,stop,status,logs,bench,capability}` |
 | `ds4/` | ds4 (DwarfStar) native Metal server for large MoE models; interactive use | `ds4-{install,pull,start,stop,status,logs,bench,capability}` |
 | `kapitsa/` | Kapitsa native Metal server for DiffuSpace's Clover block-diffusion MoE | `kapitsa-{install,pull,start,stop,status,logs,bench,capability}` |
-| `strata/` | Strata CUDA server for Qwen3.8-Flash-Next and Inkling 2 Mini, built from source for the host's GPUs | Local lifecycle, benchmark and capability targets, plus `strata-remote-*` |
-| `freetoken/` | FreeToken CUDA MoE server with agent-session prefix caching, from its pinned release wheels | Local lifecycle, benchmark and capability targets, plus `freetoken-remote-*` |
 
 [README.md](README.md) is the front page and links one results page per hardware
 under `docs/hardware/`: the audit ranking, the interactive profiles and the
@@ -90,24 +88,20 @@ records. This repository consumes them and never carries copies:
   results, results-import and opencode-config need it, serving never does.
   The Makefile resolves it via `AUDIT_BENCH_DIR` (default
   `../llm-audit-bench`) and those targets fail fast when it is missing.
-  Local ones import the modules with `PYTHONPATH=$(AUDIT_BENCH_DIR)/src`.
-- The internal remote-harness step of the remote bench and capability verbs
-  rsyncs `audit_bench.py` and `capability_check.py` from that checkout next
-  to the adapters on remote hosts, where they import as adjacent files with
-  no PYTHONPATH.
+  They import the modules with `PYTHONPATH=$(AUDIT_BENCH_DIR)/src`.
+
 - Workload logic -- prompt generation, target sizes, sample counts, stream
   counts, validation, metrics, and the JSON schema -- lives only in the
   harness. Runtime adapters here own transport, model loading, capacity
   discovery, and identity evidence, nothing more.
 - Every run retains its complete JSON on disk before printing, under
   `${XDG_STATE_HOME:-~/.local/state}/auditbench/` for benchmarks and
-  `.../capability-check/` for checks, on whichever host executed it. The
-  bench and capability targets print a human summary; the JSON is the
-  result. Find it with `uv run audit-bench --list` or
-  `uv run capability-check --list` (in the llm-audit-bench checkout)
-  and re-read one with `--show FILE`. `AUDIT_BENCH_OUTPUT_DIR` and
-  `CAPABILITY_OUTPUT_DIR` relocate retention and are forwarded to remote
-  runs. Never transcribe measured numbers from the printed summary.
+  `.../capability-check/` for checks, on whichever host executed it. The bench
+  and capability targets print a human summary; the JSON is the result. Find it
+  with `uv run audit-bench --list` or `uv run capability-check --list` (in the
+  llm-audit-bench checkout) and re-read one with `--show FILE`.
+  `AUDIT_BENCH_OUTPUT_DIR` and `CAPABILITY_OUTPUT_DIR` relocate retention. Never
+  transcribe measured numbers from the printed summary.
 - Protocol changes happen in llm-audit-bench under its amendment rules. A
   change that would alter a canonical workload invalidates cross-host
   comparability; never fork the workload locally to avoid that
@@ -124,12 +118,11 @@ generated opencode provider configs for its own servers, under `opencode/`.
 A server belongs here when it owns a long-running process and GPU or CPU
 resources. A wrapper that merely calls a hosted API does not.
 
-Personal, host-specific values -- above all the remote GPU host's ssh alias
--- are supplied by the environment (`.envrc`, gitignored; see
-`.envrc.example`), never committed in the Makefile or scripts.
+Personal, host-specific values are supplied by the environment (`.envrc`,
+gitignored; see `.envrc.example`), never committed in the Makefile or scripts.
 
 Committed content must contain no PII. Identify measured hosts by hardware
-labels such as Apple M5 Max or A100-SXM4-80GB. Keep personal hostnames,
+labels such as Apple M5 Max. Keep personal hostnames,
 login names, SSH aliases, private addresses and personal absolute paths
 in untracked local configuration or retained evidence, not repository files.
 
@@ -152,8 +145,8 @@ not fail -- it matches GNU Make's built-in `%: %.sh` rule and runs
 copy of the script while stopping nothing. The guard sets
 `MAKEFLAGS += --no-builtin-rules` and uses `.DEFAULT` to fail with the root
 target list instead. Each runtime directory carries its own standalone copy
-rather than sharing an include: `vllm/` and `ollama/` are rsynced to remote
-hosts, where an include path outside the directory would not exist.
+rather than sharing an include, so a runtime directory can be copied to
+another repository as it is.
 
 ### Config per model, not per invocation
 
@@ -186,11 +179,10 @@ about the current pin, which would go stale at the next bump.
 A launcher must degrade rather than fail when an optional host capability
 is missing. Probe for the capability and pick a working fallback.
 
-Concretely: the vLLM launcher derives its attention backend, KV cache dtype
-and memory policy from the GPU's compute capability and VRAM, so one copy of
-the scripts serves a 12 GB laptop card and an 80 GB A100 with no per-host
-branch. Hardcoding the fast path makes the scripts fail at engine init on any
-machine that cannot take it.
+Concretely: the vLLM-Metal launcher derives its memory budget and admitted
+slots from the Mac's unified memory (`sysctl hw.memsize`), so one copy of the
+scripts serves any Mac with no per-host branch. Hardcoding the large-machine
+path makes the scripts fail at load on any Mac that cannot take it.
 
 The corollary is that a model config must stay portable -- model facts only,
 no utilization or backend values. A host setting in a model config is a bug,
@@ -198,16 +190,16 @@ because it will be wrong on the next machine.
 
 The second corollary is a verification duty: a change to host adaptation
 cannot be validated on one machine, since a single host only exercises one
-branch of the derivation. Run the lifecycle on a second GPU generation, and
-check the resolved profile the launcher logs rather than just that the server
-started.
+branch of the derivation. Once a second Mac is measured, run the lifecycle on
+it too, and check the resolved profile the launcher logs rather than just
+that the server started.
 
 ### Install what is pinned, check what is not
 
 A runtime, its Python packages and its model artifacts arrive only through
 the repository's install and pull verbs, at the pins; start never
 downloads. Everything else is the user's to provide -- uv and the other host
-tools, a CUDA driver and toolkit, LM Studio -- and every verb checks the
+tools, LM Studio -- and every verb checks the
 tools it uses, in its recipe with `$(call require,...)` or in the script
 where the need is conditional, naming what is missing. Never assume a host
 tool, and never fall back to a host copy of a pinned runtime.
@@ -238,8 +230,9 @@ group and takes a backgrounded server down with it.
 
 ### Verify teardown, do not assume it
 
-Stop must confirm the resource was actually released -- for GPU servers,
-that VRAM dropped -- and exit non-zero if not. An orphaned worker holding
+Stop must confirm the resource was actually released -- on unified memory,
+that the server's whole process group is gone and its port free -- and exit
+non-zero if not. An orphaned worker holding
 memory breaks the next start with a confusing error far from the cause.
 
 ### Bind to loopback
@@ -248,27 +241,6 @@ Default to `127.0.0.1`. Inference servers commonly default to `0.0.0.0`
 with no authentication, which exposes an unauthenticated endpoint to the
 whole network. Exposing one is a deliberate act: it needs an explicit
 override and an authentication flag.
-
-### Isolate shared remote hosts
-
-A remote runtime must not reuse the host's normal binary, cache, state,
-pidfile, or API port. Give deployed scripts one owned tree and exclude its
-runtime data from later `rsync --delete` operations. Explicitly name the
-managed executable so a missing bootstrap fails instead of falling back to
-`PATH`.
-
-Guard mutations causally, on the live state they would damage, never with a
-ceremonial confirmation variable. Start must fail while the managed pidfile is
-live, the port is claimed, or another GPU compute process is active;
-operations through the server must require the pidfile-owned managed process;
-replacing the installed runtime must require the server stopped; stop signals
-only the pidfile-owned process group. Read-only inspection and
-teardown do not deploy: silently syncing scripts before status or stop mutates
-the host at the moment the operator is trying to inspect or recover it.
-
-Local tunnel ports are runtime-specific and cannot reuse a local server port
-or another runtime's tunnel. Bind them to loopback and fail if forwarding
-cannot be established.
 
 ### Use one benchmark protocol
 
@@ -378,8 +350,8 @@ by hand: change the config, or `opencode/generate.py` for a provider's base
 URL or a runtime rule. A provider is an access path and carries no host
 names; its port is the launcher's default, which the test checks. Split a
 provider by a platform fact of the artifact, never by host: Ollama's MLX
-(safetensors) profiles are their own provider because the fleet runs that
-runner on Apple Silicon only, so a client on a CUDA host never lists them.
+(safetensors) profiles are their own provider because Ollama runs them on its
+MLX runner, not llama.cpp.
 
 ### Diagnose upstream bugs, do not report them
 

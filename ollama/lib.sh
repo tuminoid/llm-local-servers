@@ -5,10 +5,9 @@
 OLLAMA_STATE_DIR="${OLLAMA_STATE_DIR:-${XDG_STATE_HOME:-${HOME}/.local/state}/ollama}"
 OLLAMA_PIDFILE="${OLLAMA_PIDFILE:-${OLLAMA_STATE_DIR}/server.pid}"
 OLLAMA_LOG="${OLLAMA_LOG:-${OLLAMA_STATE_DIR}/server.log}"
-OLLAMA_BASELINE_GPU_FILE="${OLLAMA_BASELINE_GPU_FILE:-${OLLAMA_STATE_DIR}/gpu-baseline-mib}"
 OLLAMA_RUNTIME_ROOT="${OLLAMA_RUNTIME_ROOT:-${XDG_DATA_HOME:-${HOME}/.local/share}/ollama/runtime}"
 # The managed release is the root Makefile's OLLAMA_VERSION; every make
-# target and the remote fixed environment pass it.
+# target passes it.
 OLLAMA_VERSION="${OLLAMA_VERSION:?set by the root Makefile}"
 
 ollama_bin() {
@@ -46,11 +45,6 @@ ollama_pid() {
     [[ "${pid}" =~ ^[0-9]+$ ]] || return 0
     kill -0 "${pid}" 2> /dev/null || return 0
     printf '%s\n' "${pid}"
-}
-
-ollama_gpu_mib() {
-    nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2> /dev/null |
-        awk '{sum += $1} END {print sum + 0}' || true
 }
 
 ollama_api_base() {

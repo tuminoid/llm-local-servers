@@ -29,8 +29,7 @@ not Ollama.
 
 The fleet default runtime is the root Makefile's `OLLAMA_VERSION`, for
 every profile. A profile that needs another release declares it with
-`OLLAMA_RUNTIME_VERSION`, and remote lifecycle calls for it also pass its
-`OLLAMA_VERSION` at the make level. None does now: the M5's MLX profiles
+`OLLAMA_RUNTIME_VERSION`. None does now: the M5's MLX profiles
 left their older release once the MLX memory runaway retest passed on
 0.40.6 ([BENCHMARKS.md](BENCHMARKS.md)).
 
@@ -59,97 +58,6 @@ macOS ships no `setsid`; the detached launcher falls back to bash job
 control, which gives the server its own process group -- the same handle the
 pidfile teardown signals.
 
-## Remote A100 deployment
-
-The isolated deployment was exercised on the shared A100 test host. The
-server was stopped after benchmarking, GPU use returned
-to 0 MiB, and no tunnel was opened. Do not run any remote Ollama write or GPU
-target while vLLM or another compute workload is active.
-
-### Isolation contract
-
-The remote path follows the vLLM deployment pattern but does not share any
-writable runtime path or port:
-
-| Resource | Remote Ollama value |
-| -- | -- |
-| Deployed scripts | `tmp/ollama/` |
-| Pinned binary | `tmp/ollama/runtime/v<OLLAMA_VERSION>/bin/ollama` |
-| Model cache | `tmp/ollama/model-cache/` |
-| Pidfile, log, GPU baseline | `tmp/ollama/state/` |
-| Remote API | `127.0.0.1:11435` |
-| Local tunnel endpoint | `127.0.0.1:11436` |
-
-The remote commands set `OLLAMA_BIN` explicitly, so a missing isolated runtime
-fails instead of falling back to an Ollama binary on `PATH`. Deployment uses
-`rsync --delete` only for deployed files and excludes `runtime/`,
-`model-cache/`, and `state/`. Bootstrap does not write `/usr/local`, configure
-systemd, or use the local managed runtime path under `~/.local/share`.
-
-Ollama has one upstream path that cannot be relocated:
-`~/.ollama/id_ed25519`. Remote startup therefore requires an existing regular,
-readable private/public keypair and refuses to start if either file is absent
-or a symlink. This prevents automatic key generation from writing into the
-host's Ollama installation. The wrapper never assigns `HOME` or an XDG
-variable.
-
-If the account has no keypair, a human may explicitly authorize Ollama's
-normal first-start generation once:
-
-```bash
-make ollama-remote-start MODEL=<config> \
-  HOST=<ssh-host> OLLAMA_REMOTE_ALLOW_KEY_CREATE=1
-```
-
-Omit `OLLAMA_REMOTE_ALLOW_KEY_CREATE` after that first start; its default is
-zero and the existing-key guard is restored. The first A100 startup used this
-explicit authorization; all later starts used the existing-key guard.
-
-The remote guards are causal, keyed on the live state each operation would
-damage. `preflight.sh idle` rejects a start when the isolated pidfile is
-live, anything answers on the isolated endpoint, any NVIDIA compute process
-is active, the GPU cannot be queried, or the keypair is missing; `start.sh`
-separately rejects an active systemd Ollama service. Pull, benchmark, and
-capability require the isolated live pidfile and endpoint before making an
-API request. Bootstrap refuses while the managed server is running: stop it
-first.
-
-The tunnel uses local port 11436, not local Ollama's 11434 or the vLLM
-tunnel's 8001. It uses `ExitOnForwardFailure=yes`, so a bind conflict exits
-instead of leaving a misleading SSH process.
-
-### A100 profiles
-
-The A100 runs on Ollama only the models no vLLM or Strata profile serves there;
-results are on the
-[NVIDIA A100 SXM4 80GB](../docs/hardware/nvidia-a100-sxm4-80gb.md) page:
-
-| Ollama config | Ollama model | Context | Slots |
-| -- | -- | --: | --: |
-| `nemotron-3.5-bolt-74b-a9b-iq2` | `nemotron-3.5-bolt:74b-a9b-iq2` | 262,144 | 1 |
-
-### Remote workflow
-
-Read-only status does not deploy:
-
-```bash
-make ollama-remote-status HOST=<ssh-host>
-```
-
-Only after the host is confirmed idle, the isolated lifecycle is:
-
-```bash
-make ollama-remote-bootstrap HOST=<ssh-host>
-make ollama-remote-start MODEL=nemotron-3.5-bolt-74b-a9b-iq2 HOST=<ssh-host>
-make ollama-remote-pull MODEL=nemotron-3.5-bolt-74b-a9b-iq2 HOST=<ssh-host>
-make ollama-remote-bench MODEL=nemotron-3.5-bolt-74b-a9b-iq2 HOST=<ssh-host>
-make ollama-remote-stop HOST=<ssh-host>
-```
-
-`ollama-remote-bootstrap`, `-start`, `-pull`, `-bench`, and `-capability`
-implicitly deploy the current scripts. Stop, status, logs, and tunnel never
-deploy as a side effect.
-
 ## Artifact identity
 
 Every model config pins a reviewed Ollama registry manifest digest and its
@@ -168,11 +76,11 @@ root. Model blobs stay in Ollama's normal per-user model store.
 
 The launcher binds `127.0.0.1:11434`, enables Flash Attention, uses the
 profile's KV type, keeps one model loaded, and gives llama.cpp a 1024 MiB
-GPU-fit margin, 256 MiB on a CUDA GPU that drives no display. For a quick
+GPU-fit margin. For a quick
 allocation check without the throughput workloads:
 
 ```bash
-make ollama-bench MODEL=saluki-27b OLLAMA_BENCH_LOAD_ONLY=1
+make ollama-bench MODEL=nanbeige4.3-33b-q4km OLLAMA_BENCH_LOAD_ONLY=1
 ```
 
 ### Parallelism limitation
@@ -191,66 +99,12 @@ Upstream issue `ollama/ollama#4165` tracks the limitation. Unmerged PR
 state crash was fixed, but this server stays on an official binary for now.
 These profiles and all their recorded benchmarks therefore use one slot.
 
-## Underdog Saluki 27B
-
-The `saluki-27b` profile is the RTX's fully GPU-resident Qwen3.8-27B: a
-2-bit mixed-precision GGUF (`Underdog-Saluki-27B-1.0-IQ2-mix.gguf`, 7.9 GB,
-`ConwayResearch/Underdog-Saluki-27B-1.0` at the revision and sha256 in the
-conf). It is a local import, so `make ollama-pull` refuses it. Download the
-file into a staging directory of real files, check its sha256 against the
-conf, and put beside it a Modelfile of:
-
-```text
-FROM ./Underdog-Saluki-27B-1.0-IQ2-mix.gguf
-RENDERER qwen3.8
-PARSER qwen3.5
-```
-
-then import it through the managed server and run the lifecycle:
-
-```bash
-make ollama-start MODEL=saluki-27b
-OLLAMA_HOST=127.0.0.1:11434 ~/.local/share/ollama/runtime/v"${OLLAMA_VERSION:?set to the root Makefile OLLAMA_VERSION}"/bin/ollama create saluki:27b-iq2mix -f Modelfile
-make ollama-capability MODEL=saluki-27b
-make ollama-bench MODEL=saluki-27b
-make ollama-stop
-```
-
-The import's manifest digest is pinned in the conf; a different digest
-means a different file or Modelfile. The operating point is 163,840 tokens
-with q4_0 KV, where weights, KV and compute buffer keep all 65 layers on
-the 12 GiB card under the launcher's no-display fit margin. Larger
-contexts move layers to the CPU; measurements are on the
-[RTX PRO 3000 page](../docs/hardware/nvidia-rtx-pro-3000-blackwell-laptop-12gb.md).
-
-## Qwen3.6 35B-A3B REAP-48
-
-The `qwen3.6-35b-a3b-reap48` profile is the RTX's fully GPU-resident
-Qwen3.6-35B-A3B: `Qwen3.6-35B-A3B-REAP-48-v2.gguf` (9.4 GB, 48% of the
-routed experts pruned), from `crucible-labs/Qwen3.6-35B-A3B-REAP-48-v2-GGUF`
-at the revision and sha256 in the conf. It is imported like Saluki, as
-`qwen3.6:35b-a3b-reap48` with the Modelfile in its conf, and runs at
-262,144 with q4_0 KV, weights and KV all on the GPU; measurements are on
-the [RTX PRO 3000 page](../docs/hardware/nvidia-rtx-pro-3000-blackwell-laptop-12gb.md).
-
-## LFM2.5 24B-A2B
-
-The `lfm2.5-24b-a2b` profile is LiquidAI's LFM2.5-24B-A2B (24B total, 2.45B
-active) as unsloth's `LFM2.5-24B-A2B-UD-IQ3_XXS.gguf` (9.0 GB), at the
-revision and sha256 in the conf, imported like Saluki as
-`lfm2.5:24b-a2b-iq3xxs` with the Modelfile in its conf (`RENDERER lfm2`,
-`PARSER lfm2-thinking`). It runs at its native 131,072 with f16 KV, all on
-the GPU. It fails Capability Check v3 compatibility, so it serves
-interactive use and is not an audit profile; measurements are on the
-[RTX PRO 3000 page](../docs/hardware/nvidia-rtx-pro-3000-blackwell-laptop-12gb.md).
-
 ## Using it from opencode
 
-The generated providers `ollama` (`127.0.0.1:11434`) and `ollama-remote`
-(`127.0.0.1:11436`, where `make ollama-remote-tunnel` lands) list every config
-here, keyed by the `OLLAMA_MODEL` tag. The entries declare no reasoning,
-because the capability check verifies Ollama reasoning only on its native
-API, not on `/v1`. See [opencode/README.md](../opencode/README.md).
+The generated providers `ollama` and `ollama-mlx` (`127.0.0.1:11434`) list every
+config here, keyed by the `OLLAMA_MODEL` tag. The entries declare no reasoning,
+because the capability check verifies Ollama reasoning only on its native API,
+not on `/v1`. See [opencode/README.md](../opencode/README.md).
 
 ```bash
 OPENCODE_CONFIG=/path/to/llm-local-servers/opencode/ollama/opencode.json opencode

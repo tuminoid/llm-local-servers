@@ -14,7 +14,7 @@ VLLM_METAL_VENV="${VLLM_METAL_VENV:-${VLLM_METAL_DATA_DIR}/venv}"
 VLLM_METAL_MODELS_DIR="${VLLM_METAL_MODELS_DIR:-${VLLM_METAL_DATA_DIR}/models}"
 
 # Path to the plugin venv's vllm, or empty. Only the override and the managed
-# venv are accepted: a PATH vllm is the CUDA install or the uv tool wrapper,
+# venv are accepted: a PATH vllm is another install or the uv tool wrapper,
 # and running it here would serve without the Metal plugin. A missing venv
 # must fail loudly, not fall back.
 vllm_metal_bin() {

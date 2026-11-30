@@ -13,11 +13,10 @@ in [README.md](README.md); shared server conventions live in
 | `start.sh` | Foreground launcher and environment policy |
 | `run.sh` | Detached launcher and API readiness wait |
 | `pull.sh` | Model pull through the running server |
-| `preflight.sh` | Remote managed-server and idle-GPU guard |
 | `status.sh` | API allocation, CPU/GPU split, RAM, VRAM, and process report |
 | `bench.py` | Ollama adapter, live artifact identity and effective-slot guards for shared AuditBench v3 |
 | `capability.py` | Native Ollama adapter for the shared Capability Check |
-| `stop.sh` | Recorded-process-group teardown and GPU release check |
+| `stop.sh` | Recorded-process-group teardown and release check |
 | `models/*.conf` | Portable model facts |
 | `Makefile` | Guard with no runnable targets |
 
@@ -29,23 +28,8 @@ in [README.md](README.md); shared server conventions live in
 - Keep runtime binaries, models, pidfiles, logs, and benchmark output outside
   the repository.
 - Keep the server on loopback. Ollama has no authentication on this endpoint.
-- Remote Ollama is isolated under `tmp/ollama/`: `runtime/`, `model-cache/`,
-  and `state/`. The fixed remote environment must name `OLLAMA_BIN` explicitly
-  so it cannot fall back to a host installation.
-- Keep remote API port 11435 and local tunnel port 11436 distinct from local
-  Ollama's 11434 and the vLLM tunnel's 8001.
 - Never assign `HOME` or an XDG variable to relocate Ollama. Upstream hardcodes
-  `~/.ollama/id_ed25519`; remote startup requires the existing private/public
-  key files to be regular and readable, and fails rather than generating them.
-  The only exception is a human-authorized first start with
-  `OLLAMA_REMOTE_ALLOW_KEY_CREATE=1`; omit it immediately afterward.
-- Remote guards are causal, never a typed confirmation: start fails when the
-  managed pidfile is live, the port answers, or any NVIDIA compute process is
-  active; pull, benchmark, and capability require the pidfile-owned managed
-  server; bootstrap refuses while it is running; stop signals only the
-  pidfile-owned process group. Do not weaken these on a shared host.
-- Remote deploy excludes `runtime/`, `model-cache/`, and `state/`. Stop,
-  status, logs, and tunnel must never deploy as a side effect.
+  `~/.ollama/id_ed25519`.
 - `pull.sh` must require the pidfile-owned server before contacting the API;
   an unmanaged process must never receive a model pull.
 - On Apple Silicon a GGUF profile carries only tensor types the vendored
@@ -53,11 +37,6 @@ in [README.md](README.md); shared server conventions live in
   NVIDIA's Bolt GGUF) stays on the CPU and the GPU waits on it every layer.
   Check the header's tensor types before adding a profile, and the load
   log's weight buffers (only the token embeddings CPU-mapped) on first start.
-- Do not force `num_gpu`. llama.cpp automatic fit decides which layers and
-  caches reside on the 12 GiB GPU after accounting for the full context slot.
-- An RTX profile runs entirely on the GPU, ahead of context length: a
-  model whose weights spill to the CPU gets a smaller artifact (a lower-bit
-  or expert-pruned GGUF) or leaves the host.
 - Keep every Qwen profile at `OLLAMA_NUM_PARALLEL=1`. Ollama 0.32.14 forced
   both `qwen35` and `qwen35moe` architectures to one request slot, and the
   benchmark's effective-runner check rejected requested 2x and 4x
@@ -81,19 +60,8 @@ in [README.md](README.md); shared server conventions live in
   `OLLAMA_MIN_VERSION`. Profiles run on the root Makefile's default unless
   their conf declares `OLLAMA_RUNTIME_VERSION`. Update a runtime's version
   and all reviewed per-platform GitHub asset digests
-  (`OLLAMA_ARCHIVE_SHA256`, `_LINUX_ARM64`, `_DARWIN`, from the release's
+  (`OLLAMA_ARCHIVE_SHA256_DARWIN`, from the release's
   `sha256sum.txt`) together.
-- The remote deploy (`ollama-remote-*` targets) rsyncs the repo's ollama/
-  directory over `tmp/ollama/` with `--delete`, preserving only `runtime/`,
-  `model-cache/`, and `state/`. Never stage import files or anything else
-  inside `tmp/ollama/` -- a staged 87 GiB GGUF download was silently deleted
-  by the next deploy. Stage local-import sources in the remote home
-  directory instead.
-- A remote profile whose conf declares `OLLAMA_RUNTIME_VERSION` (none
-  today) needs the same `OLLAMA_VERSION` at the make level on remote
-  lifecycle calls: the remote fixed environment
-  resolves `OLLAMA_BIN` before the conf is read; a forgotten override fails
-  loudly at the version guard.
 - 0.40.x keeps a second model index, `manifests-v2/` (one symlink per tag
   to its manifest, stored as a blob), beside `manifests/`, and prefers it.
   0.40.1 rewrote older GGUF tags on first load (a `llamacpp/` runner
@@ -134,15 +102,10 @@ in [README.md](README.md); shared server conventions live in
   and nothing bounds KV growth before the OS dies. Raising any MLX context
   is a supervised experiment with a memory watchdog, never a config
   default.
-- On hosts without `nvidia-smi`, teardown proof is the verified-empty
-  process group: unified memory is owned by the group, and there is no
-  separate VRAM counter. status.sh reports `footprint` phys footprints per
-  group member there. macOS has no `setsid`; run.sh falls back to bash job
-  control for the detached process group.
-- The A100 serves on Ollama only what vLLM cannot there (the profiles are
-  in README.md). The Ollama copies of Qwen3.6, Qwen3.8 27B and
-  Gemma 4 26B lost to their vLLM profiles, and Qwen3 Coder and GLM-4.7-Flash
-  failed the gate on both runtimes; all five were dropped on 2026-10-12.
+- Teardown proof is the verified-empty process group: unified memory is owned by
+  the group, and there is no separate VRAM counter. status.sh reports
+  `footprint` phys footprints per group member. macOS has no `setsid`; run.sh
+  falls back to bash job control for the detached process group.
 - New and replacement measurements follow [AuditBench
   v3](https://github.com/tuminoid/llm-audit-bench). Publish only canonical
   results, imported into the hardware record (`make results-import`) in the same
@@ -193,8 +156,3 @@ near-context capacity submits canonical stream counts up to that effective
 limit at 15/16 of configured context. Gemma concurrency claims require those
 requests to complete in every active slot, not only a successful load-only
 probe. Qwen and MLX profiles remain one-slot results.
-
-While a shared remote GPU is occupied, validation is static only: use
-`make shellcheck`, `make markdownlint`, and `make -n` for the remote recipes.
-Do not invoke SSH, rsync, a remote Make target, bootstrap, start, pull, bench,
-stop, logs, or tunnel merely to validate wiring.

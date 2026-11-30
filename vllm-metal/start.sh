@@ -68,9 +68,8 @@ if [[ ! -f "${MODEL_DIR}/config.json" ]]; then
 fi
 
 # Everything below is host policy, not model facts (AGENTS.md).
-#
 # Loopback only; 8021 is this runtime's reserved port, distinct from
-# Ollama's 11434 and the CUDA vLLM tunnel's 8001.
+# Ollama's 11434.
 VLLM_HOST="${VLLM_HOST:-127.0.0.1}"
 VLLM_PORT="${VLLM_PORT:-8021}"
 
@@ -223,7 +222,7 @@ elif [[ "${VLLM_PREFIX_CACHING}" == "0" ]]; then
 fi
 if [[ -n "${VLLM_HF_OVERRIDES}" ]]; then
     # JSON config patch, e.g. a static YaRN rope_parameters block for a
-    # context-extended profile (same shape as the CUDA 512k conf).
+    # context-extended profile.
     args+=(--hf-overrides "${VLLM_HF_OVERRIDES}")
 fi
 # Structured-output grammar options, e.g.
