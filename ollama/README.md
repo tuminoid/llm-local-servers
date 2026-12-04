@@ -80,7 +80,7 @@ GPU-fit margin. For a quick
 allocation check without the throughput workloads:
 
 ```bash
-make ollama-bench MODEL=nanbeige4.3-33b-q4km OLLAMA_BENCH_LOAD_ONLY=1
+make ollama-bench MODEL=mimo-v2.6-flash-q2ks OLLAMA_BENCH_LOAD_ONLY=1
 ```
 
 ### Parallelism limitation

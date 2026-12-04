@@ -21,7 +21,7 @@ fi
 
 OLLAMA_MODEL="${OLLAMA_MODEL:-}"
 OLLAMA_LOCAL_IMPORT="${OLLAMA_LOCAL_IMPORT:-}"
-# shellcheck source=models/nanbeige4.3-33b-q4km.conf disable=SC1091
+# shellcheck source=models/mimo-v2.6-flash-q2ks.conf disable=SC1091
 source "${CONF_FILE}"
 
 if [[ "${OLLAMA_LOCAL_IMPORT}" == "1" ]]; then
