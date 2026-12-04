@@ -125,16 +125,17 @@ OLLAMA_DIR := ollama
 # Managed Ollama runtimes, all reviewed releases with the digest of the
 # universal ollama-darwin.tgz from the release's sha256sum.txt; ollama-install
 # refuses an unverified archive.
-# Default 0.40.16, for every profile: llama.cpp b12177,
-# past the Metal mul_mat_id fix for nine-expert MoE layers. The M5's MLX
+# Default 0.40.19, for every profile: llama.cpp b12734,
+# past the Metal mul_mat_id fix for nine-expert MoE layers and the first
+# whose Metal backend runs NVFP4 matmuls. The M5's MLX
 # profiles passed the post-prefill commit memory runaway retest on 0.40.6
 # (2026-10-17: three cache-busted deep prefills under a watchdog), which
 # 0.33.2, 0.33.3 and 0.34.2 failed; all four passed it again on 0.40.8
 # (2026-10-23, ollama/BENCHMARKS.md). 0.40.x keeps a second model index,
 # manifests-v2/; 0.40.1's local compat migration rewrote older GGUF tags
 # there, which 0.40.3 and later no longer do on load (ollama/AGENTS.md).
-OLLAMA_VERSION ?= 0.40.16
-OLLAMA_ARCHIVE_SHA256_DARWIN ?= a743717494315da7cd352982b805f6b992d4b4452ca117fd5fbf86c4ee46fca0
+OLLAMA_VERSION ?= 0.40.19
+OLLAMA_ARCHIVE_SHA256_DARWIN ?= c335802128e9ac33fc0599fa9da661c3d44fbe0dc0176bb6a2f4134386205942
 # Expected active runner slots; must match the OLLAMA_NUM_PARALLEL used at start.
 OLLAMA_BENCH_JOBS ?= 1
 OLLAMA_BENCH_LOAD_ONLY ?= 0

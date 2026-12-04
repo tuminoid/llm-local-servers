@@ -607,7 +607,7 @@
     "ollama/gemma4-26b-mlx": {
       "campaign": true,
       "capability": {
-        "artifact": "20261119T145038.089065+0000_ollama_gemma4-26b-mlx.json",
+        "artifact": "20261202T120235.908969+0000_ollama_gemma4-26b-mlx.json",
         "audit_aptitude": {
           "interval": [
             0.276849016499155,
@@ -615,7 +615,7 @@
           ],
           "judged_samples": 8,
           "scored": true,
-          "sound_samples": 7,
+          "sound_samples": 8,
           "vuln_score": 0.6428571428571428
         },
         "clean_rate": 1.0,
@@ -650,30 +650,28 @@
       "role": "interactive",
       "session": {
         "active_slots": 1,
-        "artifact": "20261116T081609.374316+0000_ollama_gemma4-26b-mlx_session.json",
+        "artifact": "20261202T120240.585259+0000_ollama_gemma4-26b-mlx_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 262144,
         "model": "gemma4:26b-nvfp4",
         "model_identity": "f60799545325362bdaa15cbf38694f997514d3d46425c900b4eb06c1d6422d18",
-        "optimal_streams": null,
+        "optimal_streams": 1,
         "optimal_streams_source": "stored",
         "protocol": "audit-v2",
-        "publication_reasons": [
-          "incomplete_sessions"
-        ],
-        "publishable": false,
+        "publication_reasons": [],
+        "publishable": true,
         "reference": null,
         "runtime": "ollama",
         "schema_version": 9,
         "streams": {
           "1": {
-            "output_tokens_per_session": 1723,
-            "prefill_tokens_per_second": 1679.1452383377145,
-            "report_decode_tokens_per_second": 35.01272790721631,
+            "output_tokens_per_session": 2168,
+            "prefill_tokens_per_second": 1705.0014038957238,
+            "report_decode_tokens_per_second": 34.02931281924315,
             "sessions": 3,
-            "sessions_incomplete": 1,
-            "sessions_per_hour": 25.628559411203092
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 24.020165796472703
           }
         },
         "tag": "gemma4-26b-mlx"
@@ -683,15 +681,20 @@
     "ollama/mimo-v2.6-flash-q2ks": {
       "campaign": true,
       "capability": {
-        "artifact": "20261120T042350.276175+0000_ollama_mimo-v2-6-flash-q2ks.json",
+        "artifact": "20261203T114741.830629+0000_ollama_mimo-v2-6-flash-q2ks.json",
         "audit_aptitude": {
-          "scored": false
+          "interval": [
+            0.08125531919709594,
+            0.6687446808029041
+          ],
+          "judged_samples": 8,
+          "scored": true,
+          "sound_samples": 8,
+          "vuln_score": 0.4285714285714286
         },
-        "clean_rate": 0.8518518518518519,
-        "clean_samples": 23,
-        "failed_checks": [
-          "clean_rate"
-        ],
+        "clean_rate": 0.9166666666666666,
+        "clean_samples": 33,
+        "failed_checks": [],
         "features": {
           "json_schema": "supported",
           "streaming_tool_call": "supported",
@@ -700,7 +703,7 @@
           "tool_call": "supported",
           "tool_round_trip": "supported"
         },
-        "fitness_clean": 7,
+        "fitness_clean": 8,
         "fitness_samples": 8,
         "halted": false,
         "identity_check": "passed",
@@ -709,10 +712,10 @@
         "protocol": "capability-v3",
         "reasoning": "passed",
         "runtime": "ollama",
-        "samples": 27,
+        "samples": 36,
         "schema_enforcement": "enforced",
         "schema_version": 8,
-        "status": "failed",
+        "status": "passed",
         "tag": "mimo-v2.6-flash-q2ks",
         "unaided_document": "valid"
       },
@@ -721,7 +724,7 @@
       "role": "audit",
       "session": {
         "active_slots": 1,
-        "artifact": "20261116T010801.194651+0000_ollama_mimo-v2-6-flash-q2ks_session.json",
+        "artifact": "20261203T114800.576260+0000_ollama_mimo-v2-6-flash-q2ks_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 262144,
@@ -737,12 +740,12 @@
         "schema_version": 9,
         "streams": {
           "1": {
-            "output_tokens_per_session": 3720,
-            "prefill_tokens_per_second": 313.71873612380466,
-            "report_decode_tokens_per_second": 22.274979710034618,
-            "sessions": 3,
+            "output_tokens_per_session": 3663.0,
+            "prefill_tokens_per_second": 316.0207980023108,
+            "report_decode_tokens_per_second": 23.45847608657534,
+            "sessions": 2,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 5.2909371130350795
+            "sessions_per_hour": 5.384918364073098
           }
         },
         "tag": "mimo-v2.6-flash-q2ks"
@@ -752,16 +755,16 @@
     "ollama/muse-glimmer-30b-mlx": {
       "campaign": true,
       "capability": {
-        "artifact": "20261119T154421.554447+0000_ollama_muse-glimmer-30b-mlx.json",
+        "artifact": "20261202T102416.295438+0000_ollama_muse-glimmer-30b-mlx.json",
         "audit_aptitude": {
           "interval": [
-            0.28349297163870585,
-            0.8415070283612942
+            0.3580174397081337,
+            0.8919825602918663
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.6428571428571428
+          "vuln_score": 0.7142857142857144
         },
         "clean_rate": 1.0,
         "clean_samples": 36,
@@ -795,7 +798,7 @@
       "role": "audit",
       "session": {
         "active_slots": 1,
-        "artifact": "20261115T163512.190267+0000_ollama_muse-glimmer-30b-mlx_session.json",
+        "artifact": "20261202T102421.905245+0000_ollama_muse-glimmer-30b-mlx_session.json",
         "canonical": true,
         "configured_context": 131072,
         "kv_pool_tokens": 131072,
@@ -811,108 +814,34 @@
         "schema_version": 9,
         "streams": {
           "1": {
-            "output_tokens_per_session": 1514.0,
-            "prefill_tokens_per_second": 698.9987884398122,
-            "report_decode_tokens_per_second": 44.0102866348261,
-            "sessions": 2,
+            "output_tokens_per_session": 1655,
+            "prefill_tokens_per_second": 687.5648099672431,
+            "report_decode_tokens_per_second": 46.70638386056767,
+            "sessions": 3,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 20.119626834823357
+            "sessions_per_hour": 19.92543921401665
           }
         },
         "tag": "muse-glimmer-30b-mlx"
       },
       "tier": "dense"
     },
-    "ollama/nanbeige4.3-33b-q4km": {
-      "campaign": true,
-      "capability": {
-        "artifact": "20261120T163001.592389+0000_ollama_nanbeige4-3-33b-q4km.json",
-        "audit_aptitude": {
-          "interval": [
-            0.05673566410921882,
-            0.6932643358907812
-          ],
-          "judged_samples": 8,
-          "scored": true,
-          "sound_samples": 8,
-          "vuln_score": 0.4285714285714286
-        },
-        "clean_rate": 0.9722222222222222,
-        "clean_samples": 35,
-        "failed_checks": [],
-        "features": {
-          "json_schema": "refused",
-          "streaming_tool_call": "supported",
-          "structured_json": "supported",
-          "thinking_disabled": "supported",
-          "tool_call": "supported",
-          "tool_round_trip": "supported"
-        },
-        "fitness_clean": 8,
-        "fitness_samples": 8,
-        "halted": false,
-        "identity_check": "passed",
-        "model": "nanbeige4.3:33b-q4_k_m",
-        "model_identity": "f630b1711fd6dd31209acc83efd4e5f9967721d836630aa416908eb5e6c18ef0",
-        "protocol": "capability-v3",
-        "reasoning": "passed",
-        "runtime": "ollama",
-        "samples": 36,
-        "schema_enforcement": "unsupported",
-        "schema_version": 8,
-        "status": "passed",
-        "tag": "nanbeige4.3-33b-q4km",
-        "unaided_document": "valid"
-      },
-      "engine": "llama.cpp",
-      "note": null,
-      "role": "audit",
-      "session": {
-        "active_slots": 1,
-        "artifact": "20261115T223449.004542+0000_ollama_nanbeige4-3-33b-q4km_session.json",
-        "canonical": true,
-        "configured_context": 262144,
-        "kv_pool_tokens": 262144,
-        "model": "nanbeige4.3:33b-q4_k_m",
-        "model_identity": "f630b1711fd6dd31209acc83efd4e5f9967721d836630aa416908eb5e6c18ef0",
-        "optimal_streams": 1,
-        "optimal_streams_source": "stored",
-        "protocol": "audit-v2",
-        "publication_reasons": [],
-        "publishable": true,
-        "reference": null,
-        "runtime": "ollama",
-        "schema_version": 9,
-        "streams": {
-          "1": {
-            "output_tokens_per_session": 9242.0,
-            "prefill_tokens_per_second": 128.3594975604434,
-            "report_decode_tokens_per_second": 6.04902073506401,
-            "sessions": 2,
-            "sessions_incomplete": 0,
-            "sessions_per_hour": 1.4704109309739843
-          }
-        },
-        "tag": "nanbeige4.3-33b-q4km"
-      },
-      "tier": "dense"
-    },
     "ollama/nemotron-3.5-bolt-74b-a9b-q3kxl": {
       "campaign": true,
       "capability": {
-        "artifact": "20261120T025423.974659+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json",
+        "artifact": "20261202T171047.962888+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json",
         "audit_aptitude": {
           "interval": [
-            -0.010154396181115077,
-            0.635154396181115
+            -0.1521476805087884,
+            0.5271476805087885
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.3571428571428572
+          "vuln_score": 0.2142857142857144
         },
-        "clean_rate": 0.9722222222222222,
-        "clean_samples": 35,
+        "clean_rate": 0.9166666666666666,
+        "clean_samples": 33,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -943,7 +872,7 @@
       "role": "audit",
       "session": {
         "active_slots": 1,
-        "artifact": "20261115T183056.692043+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json",
+        "artifact": "20261202T171053.384369+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 262144,
@@ -959,12 +888,12 @@
         "schema_version": 9,
         "streams": {
           "1": {
-            "output_tokens_per_session": 6056.5,
-            "prefill_tokens_per_second": 743.0193992743643,
-            "report_decode_tokens_per_second": 32.239350037940795,
-            "sessions": 2,
+            "output_tokens_per_session": 5706,
+            "prefill_tokens_per_second": 707.3833076787322,
+            "report_decode_tokens_per_second": 32.32847015552841,
+            "sessions": 3,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 9.086557099491184
+            "sessions_per_hour": 9.405678431752964
           }
         },
         "tag": "nemotron-3.5-bolt-74b-a9b-q3kxl"
@@ -974,19 +903,19 @@
     "ollama/nemotron-3.5-lightning-30b-mlx": {
       "campaign": true,
       "capability": {
-        "artifact": "20261119T153335.892402+0000_ollama_nemotron-3-5-lightning-30b-mlx.json",
+        "artifact": "20261202T112059.916295+0000_ollama_nemotron-3-5-lightning-30b-mlx.json",
         "audit_aptitude": {
           "interval": [
-            0.001690195819050777,
-            0.6233098041809493
+            0.08125531919709594,
+            0.6687446808029041
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 6,
-          "vuln_score": 0.3571428571428572
+          "vuln_score": 0.4285714285714286
         },
-        "clean_rate": 0.9722222222222222,
-        "clean_samples": 35,
+        "clean_rate": 0.9444444444444444,
+        "clean_samples": 34,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1017,7 +946,7 @@
       "role": "audit",
       "session": {
         "active_slots": 1,
-        "artifact": "20261115T174450.386607+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json",
+        "artifact": "20261202T112105.520949+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 262144,
@@ -1029,19 +958,19 @@
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 3371.7272331626464,
-          "tg128": 178.74339028213595
+          "pp512": 3432.829295808859,
+          "tg128": 178.01553345964152
         },
         "runtime": "ollama",
         "schema_version": 9,
         "streams": {
           "1": {
-            "output_tokens_per_session": 6104,
-            "prefill_tokens_per_second": 2330.835154856764,
-            "report_decode_tokens_per_second": 123.29007716247085,
-            "sessions": 3,
+            "output_tokens_per_session": 5840.5,
+            "prefill_tokens_per_second": 2345.9369273669354,
+            "report_decode_tokens_per_second": 129.07625793453207,
+            "sessions": 2,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 31.073606426953074
+            "sessions_per_hour": 32.067483986518
           }
         },
         "tag": "nemotron-3.5-lightning-30b-mlx"
@@ -1051,19 +980,19 @@
     "ollama/nemotron-3.5-super-mlx": {
       "campaign": true,
       "capability": {
-        "artifact": "20261120T000927.447388+0000_ollama_nemotron-3-5-super-mlx.json",
+        "artifact": "20261203T134952.273592+0000_ollama_nemotron-3-5-super-mlx.json",
         "audit_aptitude": {
           "interval": [
-            0.21271203471081496,
-            0.7872879652891851
+            0.20307960873324982,
+            0.7969203912667502
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.5714285714285716
+          "vuln_score": 0.5714285714285714
         },
-        "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_rate": 0.9722222222222222,
+        "clean_samples": 35,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1094,7 +1023,7 @@
       "role": "audit",
       "session": {
         "active_slots": 1,
-        "artifact": "20261115T170024.380238+0000_ollama_nemotron-3-5-super-mlx_session.json",
+        "artifact": "20261202T133108.902823+0000_ollama_nemotron-3-5-super-mlx_session.json",
         "canonical": true,
         "configured_context": 524288,
         "kv_pool_tokens": 524288,
@@ -1110,12 +1039,12 @@
         "schema_version": 9,
         "streams": {
           "1": {
-            "output_tokens_per_session": 5961,
-            "prefill_tokens_per_second": 939.369480684019,
-            "report_decode_tokens_per_second": 55.27966765050331,
+            "output_tokens_per_session": 6890,
+            "prefill_tokens_per_second": 930.2089003804272,
+            "report_decode_tokens_per_second": 44.26996856903434,
             "sessions": 3,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 12.785032969169952
+            "sessions_per_hour": 11.864083797121888
           }
         },
         "tag": "nemotron-3.5-super-mlx"
