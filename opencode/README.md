@@ -23,15 +23,18 @@ opencode run -m splash/mlx-community/Qwen3.8-27B-4bit "Summarise the auth flow."
 - Do not point `OPENCODE_CONFIG_DIR` at these directories: opencode writes
   its plugin files into that directory.
 
-| Provider | Base URL | Config | Reasoning field |
-| -- | -- | -- | -- |
-| `vllm-metal` | `http://127.0.0.1:8021/v1` | [vllm-metal/opencode.json](vllm-metal/opencode.json) | `reasoning` |
-| `splash` | `http://127.0.0.1:8022/v1` | [splash/opencode.json](splash/opencode.json) | `reasoning` |
-| `lmstudio` | `http://127.0.0.1:1234/v1` | [lmstudio/opencode.json](lmstudio/opencode.json) | `reasoning_content` |
-| `ollama` | `http://127.0.0.1:11434/v1` | [ollama/opencode.json](ollama/opencode.json) | not declared |
-| `ollama-mlx` | `http://127.0.0.1:11434/v1` | [ollama-mlx/opencode.json](ollama-mlx/opencode.json) | not declared |
-| `ds4` | `http://127.0.0.1:8023/v1` | [ds4/opencode.json](ds4/opencode.json) | `reasoning_content` |
-| `kapitsa` | `http://127.0.0.1:8024/v1` | [kapitsa/opencode.json](kapitsa/opencode.json) | `reasoning_content` |
+Each provider's base URL is loopback on its launcher's default port, set
+in `generate.py`.
+
+| Provider | Config | Reasoning field |
+| -- | -- | -- |
+| `vllm-metal` | [vllm-metal/opencode.json](vllm-metal/opencode.json) | `reasoning` |
+| `splash` | [splash/opencode.json](splash/opencode.json) | `reasoning` |
+| `lmstudio` | [lmstudio/opencode.json](lmstudio/opencode.json) | `reasoning_content` |
+| `ollama` | [ollama/opencode.json](ollama/opencode.json) | not declared |
+| `ollama-mlx` | [ollama-mlx/opencode.json](ollama-mlx/opencode.json) | not declared |
+| `ds4` | [ds4/opencode.json](ds4/opencode.json) | `reasoning_content` |
+| `kapitsa` | [kapitsa/opencode.json](kapitsa/opencode.json) | `reasoning_content` |
 
 ## How the files are generated
 

@@ -45,7 +45,7 @@ at 4-bit weights:
 | Qwen3.8 27B | 16 of 48 full | 64 KiB/tok | 16 GiB |
 | Qwen3.6 35B A3B | 10 of 40 full, rest GDN | 20 KiB/tok | 5 GiB |
 
-Same context, an 17x spread in rent. This is why "does model X fit" has no
+Same context, a 17x spread in rent. This is why "does model X fit" has no
 answer without also asking "at what context, and how many at once".
 
 ## Attention architectures: the rent-reduction tricks
@@ -62,12 +62,17 @@ answer without also asking "at what context, and how many at once".
   Mamba2): these layers keep a fixed-size running summary regardless of
   context length -- a notebook that gets rewritten, not a pile that grows.
   Zero growing rent; only the few true attention layers grow. This is how
-  a 35B model fits five whole 262k conversations in ~53 GiB.
+  a 35B model fits five whole 262k conversations in ~50 GiB.
 - **Mixture of Experts** (MoE, the `A3B` suffix: ~3B active): the MLP
   weights are split into many experts and each token routes through a few.
   MoE does not reduce KV rent or resident memory -- all experts must sit
   in RAM -- it reduces *bandwidth* per token, which is a speed trick
   (below).
+- **Embedding lookup tables** (Qwen4's per-layer token embeddings,
+  Flash Next's n-gram table): large tables a token only indexes, reading a
+  few rows per step. They cost memory or disk, not bandwidth -- a third of
+  a Qwen4 file is one -- and some engines leave them in the file on SSD
+  instead of RAM.
 
 A caution that follows: architectural recall is not free either way.
 Sliding-window and state-space layers compress far-away context; whether
@@ -97,7 +102,7 @@ bandwidth divided by active bytes:
 
 Three corollaries that spec sheets hide:
 
-- **Bits buy decode, never prefill.** Halving weight bits roughly doubles
+- **Weight bits buy decode, not prefill.** Halving weight bits roughly doubles
   decode (Qwen3.8 went 18.1 -> 32.5 tok/s from 8-bit to 4-bit) while
   prefill stays identical, because the multiply happens after dequant.
 - **Decode slows as resident context grows**, because each token also
@@ -108,12 +113,16 @@ Three corollaries that spec sheets hide:
 - **Speculation buys decode, never prefill.** During bandwidth-bound
   decode the arithmetic units are mostly idle, so a small draft model
   can propose several tokens and the target verifies them all in the
-  same weight sweep. The gain shrinks as batching or resident
-  context consume the idle margin (neutral by ~131k resident), prefill
-  is untouched, and greedy output stays byte-identical because the
-  target vetoes every wrong guess. Beware: some runtimes enable a
-  packaged draft head silently, so a published decode rate is not
-  always a plain rate.
+  same weight sweep. The measured gain shrinks with batching and with
+  resident context (neutral by ~131k resident here), as verification work
+  and draft cost grow with depth; prefill is untouched. The target vetoes
+  every wrong guess, so output matches plain decode in distribution, and
+  under greedy decoding token for token, short of batch-shape numeric
+  differences. The draft is either a separate small
+  model trained for one family (DFlash 2) or extra prediction layers built
+  into the checkpoint (MTP); a runtime may use one and ignore the other.
+  Beware: some runtimes enable a packaged draft head silently, so a
+  published decode rate is not always a plain rate.
 
 **Batching is where dense and MoE trade places.** Concurrent dense streams
 share one weight read per step, so concurrency is nearly free until the
@@ -123,6 +132,16 @@ streams (~315 tok/s aggregate) and more streams only dilute per-stream
 speed. Neither effect improves a prefill-dominated workload: for 32k-in /
 1k-out audit calls, measured calls/hour is flat from 1 to 4 streams --
 concurrency buys burst absorption, not throughput.
+
+**Prefill batch size is a knob, rarely a lever.** Engines feed a prompt to
+the GPU in chunks: llama.cpp's `n_batch`/`n_ubatch`, vLLM's
+`--max-num-batched-tokens`, a `--prefill-chunk` elsewhere. Larger chunks
+mean fewer, bigger matrix multiplies and more scratch memory. A 2026-12-05
+probe on the M5 Max moved vLLM-Metal, Kapitsa and ds4 by under 6% across a
+4-16x range of chunk sizes: the Metal kernels saturate early. The exception
+is an engine that shrinks the chunk on its own: Ollama picked 512 for a
+99 GiB model to save memory, and 4,096 read a 50k prompt 34% faster.
+Ollama offers no server-side override for that pick, so the defaults stay.
 
 ## Fitting math on a real host
 
@@ -137,7 +156,7 @@ need = weights + ~5 GiB engine overhead + slots x context x KV rate
 and refuses to start when it does not fit. Worked examples:
 
 - **Qwen3.6 35B A3B**: 19.5 GiB weights + 5 GiB + 5 slots x 262k x
-  20 KiB = ~53 GiB. Five full-context requests, comfortably.
+  20 KiB = ~50 GiB. Five full-context requests, comfortably.
 - **Devstral 2 123B**: 65 GiB weights + 5 GiB + one 131k context at
   352 KiB = ~114 GiB. Over the limit before a single full request --
   the model is servable on this host only at reduced context (~64k).
@@ -235,8 +254,8 @@ Alternatives, roughly in order of preference for this fleet:
    a client problem wearing a serving costume.
 3. **Cut the cost of depth instead of raising the ceiling.** Automatic
    prefix caching does not extend context, but it makes a growing
-   conversation affordable -- worth 6.1x end to end on qwen3.8 (see
-   README).
+   conversation affordable: a 15k shared prefix went from 4.09 s to
+   0.11 s to first token on vLLM-Metal (vllm-metal/BENCHMARKS.md).
 4. **Choose a cheaper KV architecture.** A model at 20 KiB/token
    affords far more real depth than one at 64 KiB/token, with no
    scaling at all.
@@ -269,7 +288,8 @@ the previous one lacked:
    before the answer. It pays on multi-hop problems (tracing
    reachability, interacting constraints) and buys nothing on retrieval
    or formatting. The trace costs *decode tokens*, the expensive currency
-   on every host in this tree, and is dropped from context between turns.
+   on every host in this tree. Many templates drop it from the context
+   between turns; interleaved-thinking models need it resent.
 4. **Domain tunes** (Coder, cyber, medical): continued pretraining or
    extra SFT on a domain mix. The reflexes improve; the risk is that the
    tune *destroys* earlier-stage machinery. Both failure shapes have been
@@ -326,7 +346,7 @@ matrix. Quality is a question of where the noise lands.
 | 6 / 5-bit | Insurance tier; barely worse than 8, slimmer. |
 | 4-bit | The sweet spot with a good method. Most of this fleet. |
 | 3-bit | The cliff edge; visible brittleness begins. |
-| 2-bit | Desperation. Loads, then fails subtly everywhere. |
+| 2-bit | Desperation for mid-size models; only very large MoE models (hundreds of billions of weights) survive it, and only measurement says which. |
 | 1/1.58-bit | Not a conversion; such models are trained that way. |
 
 **Why naive rounding fails**: weight matrices are mostly small values plus
@@ -342,19 +362,68 @@ what matters:
   leaves prefill unchanged.
 - **GPTQ**: rounds column by column and nudges the remaining weights to
   cancel each rounding error.
-- **K-quants** (GGUF `Q4_K_M`): mixed precision inside one file --
-  sensitive tensors get more bits.
+- **K-quants and i-quants** (GGUF `Q4_K_M`, `IQ4_XS`): two-level block
+  scales, and a recipe that gives sensitive tensors more bits (decoded
+  below).
 - **NVFP4 / MXFP4**: 4-bit floating point with per-block scales; float
   spacing is dense near zero, matching weight distributions, and the
-  format is hardware-native on recent NVIDIA GPUs.
+  format is hardware-native on NVIDIA Blackwell GPUs.
 - **QAT** (quantization-aware training): the author simulates rounding
   *during* training so the network learns weights that sit comfortably on
   the coarse grid. 4-bit QAT typically measures near bf16 -- it moves the
   cliff down a bit-level or two. Only the model's author can do it; when
   an official QAT artifact exists at the same bits, prefer it.
 
-Embeddings, layernorms, and the output head stay high precision in all of
-these -- they are few bytes and disproportionately damaging to round.
+Layernorms stay unquantized, and most recipes keep the embeddings and the
+output head above the body's bits -- they are few bytes and
+disproportionately damaging to round -- though some converters quantize
+them at the body's precision.
+
+### Reading GGUF quant names
+
+A name such as `UD-Q4_K_M` reads left to right:
+
+| Part | Meaning |
+| -- | -- |
+| `Q<n>` | Quantized at a nominal n bits per weight; block scales add a little, so `Q4_K` costs about 4.5. |
+| `_0`, `_1` | The original block formats: 32 weights per block with one scale (`_0`), or a scale and an offset (`_1`). `Q8_0` is near-lossless. |
+| `_K` | K-quants: 256-weight super-blocks split into sub-blocks, each with its own quantized scale, so precision follows the values. |
+| `_S`, `_M`, `_L` | The file's recipe: which tensors are bumped to a higher type (`Q4_K_M` keeps some attention and feed-forward tensors at `Q6_K`). |
+| `_XL` | Not a llama.cpp type: Unsloth's label for a larger bump than `_L`. |
+| `IQ<n>` | I-quants: non-uniform value grids and, at 2-3 bits, shared lattice codebooks. Clearly better below 4 bits, level at 4, and can decode slower. |
+| `XXS` ... `M`, `NL` | Size steps within an i-quant level; `NL` is the non-linear 4-bit grid in plain 32-weight blocks, for tensors whose rows do not divide into 256. |
+| `UD-` | Unsloth Dynamic: each tensor's type chosen from a measurement rather than the fixed recipe, so one file mixes several types. |
+| `MXFP4`, `NVFP4` | 4-bit floats with a shared scale per block of 32 or 16 weights. |
+| `TQ1_0`, `TQ2_0` | Ternary weights (-1, 0, +1), for models trained that way. |
+
+I-quants and dynamic quants rely on an *importance matrix* (imatrix), and
+k-quants benefit from one: calibration text is
+run through the full model to record how large the input to each weight
+column gets, and rounding then spends its error where inputs are small.
+
+### What counts as sensitive
+
+A tensor is sensitive when rounding it moves the model's output. Methods
+estimate that at four levels, cheapest first:
+
+- **By role**: the fixed recipes protect attention values, feed-forward
+  down projections (they write straight into the residual stream, under
+  outlier activations), the embeddings, the output head and the first and
+  last layers.
+- **By importance** (imatrix, AWQ): within a tensor, weights fed by large
+  activations are rounded more carefully.
+- **By measured drift** (dynamic quants): quantize one tensor at a time,
+  measure how far the next-token distribution moves (KL divergence), and
+  give bits to the worst offenders under a size budget.
+- **By loss curvature** (GPTQ, HAWQ): second-order information says where
+  a small weight error costs the most.
+
+In an MoE the always-active parts -- attention, router, shared experts --
+are small and cheap to keep at 8 bits; the routed experts hold most of the
+bytes and see too little calibration text to rank well, so they absorb the
+savings. Every estimate is relative to its calibration text, and drift is
+not ability: a low-drift file can still lose tool-call format, which is
+why the fleet gates on the Capability Check instead.
 
 **The KV cache can be quantized too**, independently of weights: q8 KV is
 near-free; q4 KV specifically erodes long-range retrieval -- noise in the
@@ -367,7 +436,7 @@ conservative here.
 per-token error rates, and long-context retrieval suffers before short
 chat does. This is why models here are gated on demonstrated tool-call
 correctness and workload behavior, not on a perplexity chart -- and why
-2-bit "it loads!" artifacts are stunts, not serving profiles.
+a 2-bit "it loads!" artifact is a stunt until it passes that gate.
 
 ## Formats: how the same weights get packaged
 
@@ -384,13 +453,15 @@ incompatible packagings:
 - **MLX checkpoints**: safetensors arranged for Apple's MLX arrays plus a
   config, typically group-scale affine 4/8-bit from `mlx-community`.
   What vLLM-Metal and mlx-lm consume.
-- **NVFP4 safetensors**: block-scaled 4-bit float artifacts. Hardware
-  native on recent NVIDIA GPUs; on this Mac they exist only as the Ollama
-  registry's special MLX-runner artifacts, and the plain mlx-lm loader
-  cannot read the NVIDIA-published ones at all.
+- **NVFP4**: block-scaled 4-bit float artifacts, hardware native on
+  NVIDIA Blackwell GPUs. On a Mac they run through Ollama -- its registry's
+  MLX-runner safetensors and, since Ollama 0.40.19, NVFP4 GGUF on the
+  Metal GPU -- while the plain mlx-lm loader cannot read the
+  NVIDIA-published safetensors at all.
 
 Format is not quality: a Q4_K_M GGUF, an MLX 4-bit, an AWQ, and an NVFP4
-of the same model are all one quality tier. Format is *compatibility*,
+of the same model sit in roughly one quality tier, though bits per weight
+and outlier handling differ, so each is measured. Format is *compatibility*,
 and every conversion is a separate artifact that needs its own pinned
 revision -- one model, four different sha-addressable things.
 
@@ -402,10 +473,13 @@ and multi-request throughput come from:
 
 | Engine | Eats | Scheduling and memory |
 | -- | -- | -- |
-| llama.cpp (inside Ollama) | GGUF | Static per-slot KV allocation; can split layers CPU/GPU when VRAM runs out; N parallel slots multiply the allocation |
+| llama.cpp (llama-server inside Ollama) | GGUF | Static per-slot KV allocation; can split layers CPU/GPU when VRAM runs out; Ollama multiplies the context by its parallel slots; Ollama picks the prefill batch |
 | Ollama MLX runner | registry NVFP4 safetensors | Fast single stream on Apple Silicon; serializes requests to one slot; memory grows with the request, unbounded |
 | vLLM (CUDA) | HF safetensors: bf16, FP8, AWQ, GPTQ | Paged KV pool shared across requests, continuous batching, chunked prefill; the production-server feature set |
 | vLLM-Metal | MLX checkpoints | vLLM's scheduler and paged KV with MLX as the execution backend; whole footprint planned at startup |
+| Splash | MLX, GGUF, with a pinned family draft | Native Metal; fixed slots inside a planned memory budget, Q8 KV, prefix and state caching, DFlash 2 speculative decode |
+| ds4 | its project's GGUFs | Native C/Metal for a few large MoE models; one slot by default, disk KV checkpoints, MTP, tables read from the file |
+| Kapitsa | converted Qwen3.5-family checkpoints | Native Metal; prefix reuse and self-speculative block-diffusion decode (Clover) |
 | LM Studio / mlx-lm | MLX, GGUF | Interactive single-user serving |
 
 The load-bearing distinctions:
@@ -419,7 +493,7 @@ The load-bearing distinctions:
   footprint before serving; the same near-full-context workload that a
   growing-memory runner turned into a host reset completes inside a flat,
   pre-declared budget.
-- **CPU offload** exists only on the llama.cpp path, and it is a cliff,
+- **CPU offload** is, among these engines, a llama.cpp path, and it is a cliff,
   not a slope: a 27B that fits 26 of 66 layers on a 12 GiB card decodes
   at ~5.7 tok/s -- it runs, but at CPU speed.
 
@@ -438,8 +512,8 @@ tenants are exactly the ones this tree converged on: MoE models (tiny
 active set, decode stays fast), state-space/sliding hybrids (tiny KV rent,
 huge contexts), and capacity experiments a 12-80 GiB card cannot attempt.
 Unified memory also means no CPU/GPU copy and no "fits in RAM but not VRAM"
-gap -- the whole budget is the GPU's. A smaller Mac keeps the same shape
-with less of everything.
+gap -- the GPU can use most of it, up to Metal's working-set limit. A
+smaller Mac keeps the same shape with less of everything.
 
 One rule of thumb ties it together: **memory size gates what loads,
 bandwidth gates decode, compute gates prefill** -- and the engine decides

@@ -13,7 +13,7 @@ in [README.md](README.md); shared server conventions live in
 | `start.sh` | Foreground launcher and environment policy |
 | `run.sh` | Detached launcher and API readiness wait |
 | `pull.sh` | Model pull through the running server |
-| `status.sh` | API allocation, CPU/GPU split, RAM, VRAM, and process report |
+| `status.sh` | API allocation, CPU/GPU split, RAM, and per-process footprint report |
 | `bench.py` | Ollama adapter, live artifact identity and effective-slot guards for shared AuditBench v3 |
 | `capability.py` | Native Ollama adapter for the shared Capability Check |
 | `stop.sh` | Recorded-process-group teardown and release check |
@@ -33,15 +33,17 @@ in [README.md](README.md); shared server conventions live in
 - `pull.sh` must require the pidfile-owned server before contacting the API;
   an unmanaged process must never receive a model pull.
 - On Apple Silicon a GGUF profile carries only tensor types the vendored
-  llama.cpp's Metal backend computes: one it refuses (NVFP4 matmul, as in
-  NVIDIA's Bolt GGUF) stays on the CPU and the GPU waits on it every layer.
-  Check the header's tensor types before adding a profile, and the load
-  log's weight buffers (only the token embeddings CPU-mapped) on first start.
-- Keep every Qwen profile at `OLLAMA_NUM_PARALLEL=1`. Ollama 0.32.14 forced
-  both `qwen35` and `qwen35moe` architectures to one request slot, and the
-  benchmark's effective-runner check rejected requested 2x and 4x
-  profiles; no later release has been tested for more. Do not claim
-  multi-slot Qwen support without repeating full-context correctness tests.
+  llama.cpp's Metal backend computes: one it refuses (NVFP4 matmul before
+  Ollama 0.40.19, as in NVIDIA's Bolt GGUF) stays on the CPU and the GPU
+  waits on it every layer. Check the header's tensor types before adding a
+  profile, and the load log's weight buffers (only the token embeddings
+  CPU-mapped) on first start.
+- A Qwen3.5-family profile (`qwen35`, `qwen35moe`) stays at
+  `OLLAMA_NUM_PARALLEL=1`. Ollama 0.32.14 forced both architectures to one
+  request slot, and the benchmark's effective-runner check rejected
+  requested 2x and 4x profiles; no later release has been tested for more.
+  Do not claim multi-slot support without repeating full-context
+  correctness tests.
 - Ollama 0.40.7 runs the `nemotron_h_moe` runner (Nemotron 3.5 Bolt) on
   one slot: a start with `OLLAMA_NUM_PARALLEL=4` served one, and the
   effective-runner check refused the 4x bench.
@@ -143,16 +145,16 @@ Run the complete lifecycle:
 ```bash
 make lint
 make ollama-install
-make ollama-start MODEL=saluki-27b
+make ollama-start MODEL=nemotron-3.5-lightning-30b-mlx
 make ollama-status
-make ollama-capability MODEL=saluki-27b
-make ollama-bench MODEL=saluki-27b
+make ollama-capability MODEL=nemotron-3.5-lightning-30b-mlx
+make ollama-bench MODEL=nemotron-3.5-lightning-30b-mlx
 make ollama-stop
 ```
 
 `OLLAMA_BENCH_JOBS` must match the effective `OLLAMA_NUM_PARALLEL`; the adapter
 rejects a mislabeled operating point before AuditBench starts. Canonical
 near-context capacity submits canonical stream counts up to that effective
-limit at 15/16 of configured context. Gemma concurrency claims require those
+limit at 15/16 of configured context. A multi-slot claim requires those
 requests to complete in every active slot, not only a successful load-only
-probe. Qwen and MLX profiles remain one-slot results.
+probe. MLX profiles are one-slot results.

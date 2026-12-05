@@ -20,11 +20,46 @@ canonical protocol documents); this repository holds the runtime
 adapters, model configs, and results.
 
 New to local serving? [docs/INTRODUCTION.md](docs/INTRODUCTION.md) explains
-the concepts these documents assume.
+the concepts these documents assume. Before serving private code, read
+[docs/SAFETY.md](docs/SAFETY.md): what leaves the machine, what stays on
+disk, and the model supply chain.
+
+## Quickstart
+
+On an Apple Silicon Mac (M3 or newer, macOS 26.4 or newer, 36 GB or more
+of unified memory) with `uv` installed, this serves one model with Splash
+and points opencode at it. The model is an example; the measured choices
+are under [Results by hardware](#results-by-hardware).
+
+```bash
+git clone https://github.com/tuminoid/llm-local-servers
+cd llm-local-servers
+make splash-install                      # pinned runtime, digest verified
+make splash-pull MODEL=qwen3.6-35b-a3b   # pinned weights; a large download
+make splash-start MODEL=qwen3.6-35b-a3b
+make splash-status                       # running, with which model
+
+export OPENCODE_CONFIG="$PWD/opencode/splash/opencode.json"
+opencode models splash                   # the model id to pick
+# now run opencode in your own project; when done, back in this directory:
+make splash-stop
+```
+
+When something goes wrong:
+
+- Every target checks the host tools it uses and names any missing one.
+- `make status` shows which runtimes run and with which model;
+  `make splash-logs` follows the server log. A failed start or stop keeps
+  its log under `~/.local/state/<runtime>/` as evidence.
+- Splash refuses a start whose memory plan does not fit the Mac instead of
+  loading; quit memory-heavy apps or serve a smaller model.
+- Only the model the server was started with answers; take its id from
+  `opencode models <provider>`.
+- Stop one server before starting another on the same runtime.
 
 ## Setup
 
-1. For bench, capability and development targets, clone
+1. Optional, only for bench, capability and development targets: clone
    [llm-audit-bench](https://github.com/tuminoid/llm-audit-bench) beside
    this repository, or point `AUDIT_BENCH_DIR` at an existing checkout.
    The harness is standard-library Python; there is nothing to install.
@@ -65,14 +100,19 @@ host that ran it. In the llm-audit-bench checkout, `uv run audit-bench
 --list` and `uv run capability-check --list` index them, and `--show FILE`
 re-prints one.
 
-Servers bind loopback only; reach one from another machine through an ssh
-tunnel.
+Servers bind loopback by default; reach one from another machine through
+an ssh tunnel. Exposing one is a deliberate override that needs
+authentication (see the runtime's README).
 
 ## Using the servers from opencode
 
 Each provider has a generated opencode config; usage, the provider
 table and how the files are generated are in
 [opencode/README.md](opencode/README.md).
+
+## Contributing
+
+Issues, not pull requests: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Results by hardware
 

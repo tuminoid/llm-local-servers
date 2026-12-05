@@ -6,8 +6,8 @@ fleet has no hardware large enough to run audit campaigns on DeepSeek and
 GLM, so they are never tuned for, ranked by, or promoted on audit
 throughput, and their AuditBench results are diagnostics.
 `qwen3.8-flash-next-q4` fits the M5 Max resident and is measured
-canonically, but Splash serves the same model for audits several times
-faster, so it is not ranked either. Capability Check runs on every model
+canonically, but Splash serves the same model for audits about three
+times faster, so it is not ranked either. Capability Check runs on every model
 and its failures are recorded.
 
 Usage and knobs are in [README.md](README.md), measurements and verdicts
@@ -52,9 +52,10 @@ in [BENCHMARKS.md](BENCHMARKS.md).
   smaller context (`ds4_kvstore.c` skips only larger ones). A change to a
   config's YaRN factor therefore needs its checkpoint directory cleared;
   the same text under different positions would load silently.
-- The checkpoint budget is per config: one is saved every 20,480 tokens of
-  a session, so the budget must hold a full-context chain of the model's
-  checkpoint size, or deep checkpoints are evicted before their first hit.
+- The checkpoint budget is per config: ds4 saves one at a fixed token
+  interval through a session, so the budget must hold a full-context
+  chain of the model's checkpoint size, or deep checkpoints are evicted
+  before their first hit.
 - One slot by default. Concurrent sessions interleave prefill in 128-token
   chunks with decode and lost on every measured model.
 - Metal kernels load relative to the build tree; `start.sh` changes into
