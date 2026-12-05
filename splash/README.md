@@ -47,15 +47,18 @@ sources are checked against the config.
 
 ## Serving settings
 
-| Setting | Default | Purpose |
-| -- | -- | -- |
-| `SPLASH_HOST` | `127.0.0.1` | Bind address; a non-loopback address requires `SPLASH_API_KEY` |
-| `SPLASH_PORT` | `8022` | Separate from Ollama and vLLM-Metal |
-| `SPLASH_MAX_MEMORY` | the conf's `SPLASH_MEMORY_GIB`; a need above 64 is cut to host RAM minus 30 GiB, never below 64 | Native engine memory ceiling, including weights, KV and cached states |
-| `SPLASH_REQUEST_TIMEOUT` | `7200` | Allows the dense model's four-way deep prefills to complete |
-| `SPLASH_START_TIMEOUT` | `600` | Readiness deadline in seconds |
-| `SPLASH_DATA_DIR` | XDG data root + `/splash` | Versioned runtime and model links |
-| `SPLASH_STATE_DIR` | XDG state root + `/splash` | Managed pidfile and current log |
+Defaults are in `runtime.py`; the memory ceiling starts from the conf's
+`SPLASH_MEMORY_GIB`.
+
+| Setting | Purpose |
+| -- | -- |
+| `SPLASH_HOST` | Bind address; a non-loopback address requires `SPLASH_API_KEY` |
+| `SPLASH_PORT` | Separate from Ollama and vLLM-Metal |
+| `SPLASH_MAX_MEMORY` | Native engine memory ceiling, including weights, KV and cached states |
+| `SPLASH_REQUEST_TIMEOUT` | Allows the dense model's four-way deep prefills to complete |
+| `SPLASH_START_TIMEOUT` | Readiness deadline in seconds |
+| `SPLASH_DATA_DIR` | Versioned runtime and model links |
+| `SPLASH_STATE_DIR` | Managed pidfile and current log |
 
 Host settings can be exported or prefixed to `make`. Model facts live in
 `models/<name>.conf`: immutable target and draft revisions,
@@ -80,7 +83,7 @@ stream counts that fit both scheduler width and this capacity bound.
 
 ## Agent API and measurement
 
-The OpenAI-compatible endpoint is `http://127.0.0.1:8022/v1`. Thinking is
+The OpenAI-compatible endpoint is the server's `/v1`. Thinking is
 enabled by default; top-level `reasoning_effort: "none"` disables it.
 The capability adapter preserves this wire format rather than sending
 vLLM's nested `chat_template_kwargs` option. See the measured reasoning,
@@ -100,7 +103,8 @@ the model's default thinking behavior.
 An explicit `AUDIT_BENCH_REASONING_EFFORT=none` control is recorded in
 the result and changes the operating point.
 Both shared profiles are available through `AUDIT_BENCH_PROFILE`.
-With the existing laptop power gate:
+With the repository's laptop power gate, which lives in `vllm-metal/` and
+works for any runtime:
 
 ```bash
 AUDIT_BENCH_GATE_CMD=vllm-metal/battery-gate.sh \

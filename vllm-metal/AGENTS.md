@@ -45,15 +45,15 @@ Serving measurements follow
   read-only. Before AuditBench, `bench.py` also checks the Hugging Face
   metadata for config, tokenizer, chat template, index, and every weight shard;
   all served files must name the configured revision.
-- Keep the server on loopback port 8021 (phase 0 reservation).
-- The memory budget default at >= 96 GiB is 0.91 with 5 admitted
-  sequences: the measured four-full-context pool for the retired qwen3.8
+- Keep the server on loopback, on the launcher's own port.
+- The large-host memory budget and admission defaults in `start.sh` are
+  the measured four-full-context pool for the retired qwen3.8
   8-bit checkpoint on the 128 GB M5 Max (1,061,760 tokens, 98 GB
   footprint, ~28 GB left, pressure nominal; in BENCHMARKS.md's git history),
   and the measured decode sweet spot on it (5 streams beat both
   4 and 6; 6 measured consistently below 5 -- a batch-shape effect, so do
   not "round up" the cap without re-measuring).
-  Below 96 GiB the default is 0.50 with 2 sequences. The fraction resolves
+  Smaller hosts get a lower fraction and fewer sequences. The fraction resolves
   against Metal's ~106 GB working-set limit and buys KV capacity only --
   rates measured identical at 0.60, 0.80, and 0.91. vLLM plans the paged
   KV pool from it up front and refuses an unfittable `--max-model-len` at
@@ -70,7 +70,7 @@ Serving measurements follow
   and port are host policy in `start.sh`. When a config declares
   `VLLM_KV_BYTES_PER_TOKEN`, the launcher computes the utilization that
   fits `max-num-seqs` full-native-context requests (weights measured from
-  the pulled directory, Metal limit queried from MLX, flat 5 GB engine
+  the pulled directory, Metal limit queried from MLX, a flat engine
   overhead), rounded up to the next 0.01 and clamped to the host cap; an
   explicit `VLLM_GPU_UTIL` still wins.
 - Prefix caching is a pinned per-model operating point: every conf sets

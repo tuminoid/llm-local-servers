@@ -190,6 +190,9 @@ fi
 # The venv's bin must be on PATH, not merely used to locate the entry point.
 PATH="$(dirname "${VLLM_EXE}"):${PATH}"
 export PATH
+# vLLM's usage statistics go to its project from the CUDA and XPU workers;
+# the Metal worker sends none today. Off regardless: nothing leaves the host.
+export VLLM_NO_USAGE_STATS=1
 
 args=(
     serve "${MODEL_DIR}"

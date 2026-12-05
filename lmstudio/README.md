@@ -10,10 +10,10 @@ the native runtimes serving the same weights.
 
 One config per artifact; the artifact decides the engine.
 
-| Host | Engine | Configs |
+| Host | Engine | Configs in `models/` |
 | -- | -- | -- |
-| Apple Silicon M3 or newer, macOS 26.4+ | Splash | `qwen3.6-35b-a3b-splash`, `qwen3.8-27b-splash` |
-| Other Apple Silicon | MLX (mlx-llm) | `qwen3.6-35b-a3b-mlx`, `qwen3.8-27b-mlx` |
+| Apple Silicon M3 or newer, macOS 26.4+ | Splash | named `*-splash` |
+| Other Apple Silicon | MLX (mlx-llm) | named `*-mlx` |
 | Linux, Windows | llama.cpp (GGUF) | none yet |
 
 The Splash configs load the Splash packages [splash/](../splash/README.md)
@@ -67,14 +67,14 @@ follow symlinks.
 
 Start coexists with the operator's LM Studio: their loaded models stay loaded,
 and a server already running on the port is reused as configured. Otherwise
-start starts one on `127.0.0.1:1234` and confirms LM Studio recorded loopback
-without CORS. It loads the pulled copy at the configured context under the
-key LM Studio currently lists for its path and checks the live load against
-the record. Stop unloads that identifier, and stops the server only when
-start started it; without a record it touches nothing. Bench and capability
-need the model alone in LM Studio. Just-in-time loading stays on, since
-LM Studio 0.4.25 exposes no switch for it: a request naming another
-downloaded model loads it, and stop leaves such loads.
+start starts one on loopback at LM Studio's default port and confirms it
+recorded loopback without CORS. It loads the pulled copy at the configured
+context under the key LM Studio currently lists for its path and checks the
+live load against the record. Stop unloads that identifier, and stops the
+server only when start started it; without a record it touches nothing. Bench
+and capability need the model alone in LM Studio. Just-in-time loading stays
+on, since LM Studio exposed no switch for it as of 0.4.25 (2026-11): a request
+naming another downloaded model loads it, and stop leaves such loads.
 
 Admission: LM Studio ignores `--parallel` for the Splash engine and serves its
 requests one at a time, so Splash configs admit one stream; the MLX engine

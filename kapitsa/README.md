@@ -38,20 +38,22 @@ Pull downloads the pinned Hugging Face revision (a host `hf`, else a
 pinned `huggingface_hub` through uv) into `~/.local/share/kapitsa/work/`,
 runs the release's converter (`KAPITSA_CONVERTER`) on it into the engine's
 own store, `~/.local/share/kapitsa/home/models/`, and deletes the download
-once the pack verifies; a failed pull keeps it to resume. Clover's BF16
-checkpoint is 69 GB, its pack 19.5 GB. Startup never downloads: before
+once the pack verifies; a failed pull keeps it to resume. The pack is a
+fraction of the BF16 download. Startup never downloads: before
 launch and measurement every file is checked against the conversion record
 with full content hashes.
 
 ## Serving settings
 
-| Setting | Default | Purpose |
-| -- | -- | -- |
-| `KAPITSA_PORT` | `8024` | Separate from the other Apple Silicon runtimes |
-| `KAPITSA_DISK_CACHE` | `0` | SSD prefix cache size; off so a run never reads an earlier run's prompts |
-| `KAPITSA_START_TIMEOUT` | `600` | Readiness deadline in seconds |
-| `KAPITSA_DATA_DIR` | XDG data root + `/kapitsa` | Versioned runtime, source and the engine's home |
-| `KAPITSA_STATE_DIR` | XDG state root + `/kapitsa` | Managed pidfile and current log |
+Defaults are in `runtime.py`.
+
+| Setting | Purpose |
+| -- | -- |
+| `KAPITSA_PORT` | Separate from the other Apple Silicon runtimes |
+| `KAPITSA_DISK_CACHE` | SSD prefix cache size; off so a run never reads an earlier run's prompts |
+| `KAPITSA_START_TIMEOUT` | Readiness deadline in seconds |
+| `KAPITSA_DATA_DIR` | Versioned runtime, source and the engine's home |
+| `KAPITSA_STATE_DIR` | Managed pidfile and current log |
 
 The server listens on loopback only and stays out of Bonjour (`--private`);
 reach it from another machine through an ssh tunnel. Slots and the

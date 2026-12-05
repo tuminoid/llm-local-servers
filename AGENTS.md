@@ -204,6 +204,14 @@ tools it uses, in its recipe with `$(call require,...)` or in the script
 where the need is conditional, naming what is missing. Never assume a host
 tool, and never fall back to a host copy of a pinned runtime.
 
+### Review a model before pinning it
+
+Model hubs have carried malware ([docs/SAFETY.md](docs/SAFETY.md)). Before
+a new artifact gets a config: take it from its publisher or a known
+quantizer, read its chat template for anything beyond formatting (commands,
+URLs, trigger phrases), check its tensor header, and never enable remote
+code or load pickle weights.
+
 ### Runtime state outside the repo
 
 Pidfiles, logs, and caches go to `${XDG_STATE_HOME:-~/.local/state}/<server>/`.
@@ -224,9 +232,12 @@ whose command line contains the pattern, including the shell that invokes
 the `pkill`, so it kills the caller. This is not hypothetical -- it
 happened three times while building the vLLM scripts.
 
-Detach with `setsid`, not `nohup` alone. `nohup` only ignores SIGHUP; a
-Ctrl-C in the invoking shell sends SIGINT to the whole foreground process
-group and takes a backgrounded server down with it.
+Detach into a process group of its own, not with `nohup` alone. `nohup`
+only ignores SIGHUP; a Ctrl-C in the invoking shell sends SIGINT to the
+whole foreground process group and takes a backgrounded server down with
+it. macOS ships no `setsid`, so the shell launchers use it where present
+and fall back to bash job control (`set -m`), which gives the child its
+own group -- the handle the pidfile teardown signals.
 
 ### Verify teardown, do not assume it
 
@@ -368,15 +379,20 @@ explicitly asks for it.
    described above.
 2. Put shared paths and helpers in `lib.sh`. It is sourced, never
    executed, and defines the state dir, pidfile, and log paths.
-3. Add `make <name>-{start,stop,status,logs,bench}` targets plus a
-   `<NAME>_MODEL_CONF` variable, and list them in `make help`.
+3. Add `make <name>-{start,stop,status,logs,bench}` targets that take
+   `MODEL=<conf name>`, and list them in `make help`.
 4. Write `<name>/README.md` for usage and host-tuning rationale, and
    `<name>/AGENTS.md` for the file inventory, invariants, and the
    gotchas that a future change could reintroduce.
-5. Update the inventory table above, and import the server's results into
-   the hardware records.
+5. Update the inventory table above, register the runtime wherever the
+   existing ones are (the root Makefile's variables, `help`, `status` and
+   `pycompile`; `opencode/generate.py`; `docs/hardware/runtimes.json`;
+   `tests/`), and import the server's results into the hardware records.
 6. `make lint`, then exercise the full cycle: start, status, bench, a
    real request, stop. Confirm the resource is released at the end.
+
+A server whose upstream owns the process (LM Studio's service) may skip
+the scripts it cannot own; argue each omission in its AGENTS.md.
 
 ## Verification expectations
 

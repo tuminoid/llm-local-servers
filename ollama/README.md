@@ -10,8 +10,7 @@ Ollama operating points still require
 
 ## macOS MLX baseline
 
-The same scripts run the local Apple Silicon baseline (M5 Max, 128 GB
-unified memory, macOS 26). `make ollama-install` selects the official
+On Apple Silicon, `make ollama-install` selects the official
 universal `ollama-darwin.tgz` for the pinned version, verifies its own
 reviewed digest (`OLLAMA_ARCHIVE_SHA256_DARWIN`), and recreates the Linux
 `bin/` plus `lib/ollama/` layout under the managed runtime root -- the binary
@@ -24,14 +23,13 @@ Runner selection is an artifact fact, not a host or env setting: a registry
 tag whose manifest is `model_format: safetensors` (for example
 `nemotron-3.5-lightning:30b-a3b-mlx`) is dispatched to the MLX runner, while
 GGUF tags keep using llama.cpp. The MLX profiles are named for the artifact
-with an `-mlx` suffix. On the M5, Qwen3.6 and Qwen3.8 are served by Splash,
-not Ollama.
+with an `-mlx` suffix.
 
 The fleet default runtime is the root Makefile's `OLLAMA_VERSION`, for
 every profile. A profile that needs another release declares it with
-`OLLAMA_RUNTIME_VERSION`. None does now: the M5's MLX profiles
-left their older release once the MLX memory runaway retest passed on
-0.40.6 ([BENCHMARKS.md](BENCHMARKS.md)).
+`OLLAMA_RUNTIME_VERSION`; the M5's MLX profiles left their older release
+once the MLX memory runaway retest passed on 0.40.6
+([BENCHMARKS.md](BENCHMARKS.md)).
 
 Install a per-profile runtime with the reviewed digests recorded beside it in
 the root Makefile.
@@ -45,7 +43,7 @@ environment. Concurrent requests queue; they must not be reported as
 parallel execution, and the benchmark's effective-runner check enforces one
 job.
 
-Status on this host reports the runner (`mlx` with engine version and
+Status reports the runner (`mlx` with engine version and
 device, or `llama.cpp` with slots), the `/api/ps` allocation and context,
 process RSS, and each group member's `footprint` phys footprint, which is
 the process-owned unified-memory total including Metal allocations. With
@@ -74,34 +72,18 @@ artifact change is intentional.
 under `${XDG_DATA_HOME:-~/.local/share}/ollama/runtime/`; it does not need
 root. Model blobs stay in Ollama's normal per-user model store.
 
-The launcher binds `127.0.0.1:11434`, enables Flash Attention, uses the
-profile's KV type, keeps one model loaded, and gives llama.cpp a 1024 MiB
-GPU-fit margin. For a quick
+The launcher binds loopback on Ollama's default port, enables Flash
+Attention, uses the profile's KV type, keeps one model loaded, and gives
+llama.cpp a GPU-fit margin; the values are in `start.sh`. For a quick
 allocation check without the throughput workloads:
 
 ```bash
 make ollama-bench MODEL=mimo-v2.6-flash-q2ks OLLAMA_BENCH_LOAD_ONLY=1
 ```
 
-### Parallelism limitation
-
-Qwen3.8 (Saluki) declares the internal `qwen35` architecture, and Qwen3.6
-and Ornith `qwen35moe`. Ollama's scheduler blocklists both families
-from parallel requests and forces `-np 1` even when `OLLAMA_NUM_PARALLEL=2`:
-
-```text
-model architecture does not currently support parallel requests
-architecture=qwen35
-```
-
-Upstream issue `ollama/ollama#4165` tracks the limitation. Unmerged PR
-`ollama/ollama#17144` removes the guard after the original llama.cpp recurrent
-state crash was fixed, but this server stays on an official binary for now.
-These profiles and all their recorded benchmarks therefore use one slot.
-
 ## Using it from opencode
 
-The generated providers `ollama` and `ollama-mlx` (`127.0.0.1:11434`) list every
+The generated providers `ollama` and `ollama-mlx` list every
 config here, keyed by the `OLLAMA_MODEL` tag. The entries declare no reasoning,
 because the capability check verifies Ollama reasoning only on its native API,
 not on `/v1`. See [opencode/README.md](../opencode/README.md).
@@ -112,7 +94,7 @@ OPENCODE_CONFIG=/path/to/llm-local-servers/opencode/ollama/opencode.json opencod
 
 ## Runtime state
 
-Pidfile, log, and the pre-start GPU baseline live under
-`${XDG_STATE_HOME:-~/.local/state}/ollama/`. The detached launcher uses a new
-process group. Stop signals only that recorded group, then verifies that GPU
-memory returned to within 512 MiB of the baseline.
+Pidfile and log live under `${XDG_STATE_HOME:-~/.local/state}/ollama/`. The
+detached launcher uses a new process group. Stop signals only that recorded
+group, verifies the group is empty -- on unified memory that is the release
+proof -- and empties the pidfile and log.
