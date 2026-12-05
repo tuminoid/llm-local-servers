@@ -18,6 +18,11 @@ config:
     style: leading_and_trailing
   no-duplicate-heading:
     siblings_only: true
+  # Rendered results pages collapse their long tables.
+  no-inline-html:
+    allowed_elements:
+    - details
+    - summary
 
 globs:
 - "**/*.md"
