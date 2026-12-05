@@ -285,8 +285,9 @@ hardware, and are rendered into its page: import each retained session or
 capability JSON with `make results-import` in the same change as the run,
 set the record's hand fields, and let the import render the page. Never edit
 a rendered table or type a measured number into a record. Pages show the
-data and make no picks; a row ranks only when it passes Capability Check
-compatibility. Pages carry no
+data and make no hand picks: the usage picks a page shows are rendered by
+fixed rules from its record, and only for hardware it measured. A row
+ranks only when it passes Capability Check compatibility. Pages carry no
 local retention paths and no history: the record, the artifact names and
 git hold them.
 Committed files never cite a commit of this repository or of
