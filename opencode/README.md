@@ -54,7 +54,8 @@ in `generate.py`.
   context.
 - The display name is derived from the config name.
 - `limit.context` is the config's launch context, and `limit.output` is
-  a quarter of it.
+  a quarter of it, capped at the output limit of the major cloud
+  1M-context models.
 - `reasoning` is declared only where the model reasons with no request
   control, since opencode sends no thinking toggle. `tool_call` follows
   the config's tool expectation.

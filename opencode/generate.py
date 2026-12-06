@@ -15,6 +15,9 @@ from capability_check import resolve_shell_config
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "opencode"
 SCHEMA = "https://opencode.ai/config.json"
+# A quarter of the context, capped at the output limit of the major cloud
+# 1M-context models.
+OUTPUT_CAP = 131072
 
 # Runtime: served-id variable (None: the config name is the id), context
 # variable, config prefix, and the response field reasoning streams in. Ollama's
@@ -82,7 +85,7 @@ def model(runtime, conf):
     if declared:
         entry.update(reasoning=True, interleaved={"field": field})
     entry["tool_call"] = values[tools] == "required"
-    entry["limit"] = {"context": context, "output": context // 4}
+    entry["limit"] = {"context": context, "output": min(context // 4, OUTPUT_CAP)}
     if declared and values[efforts]:
         entry["variants"] = {effort: {"reasoningEffort": effort}
                              for effort in values[efforts].split()}
