@@ -61,6 +61,13 @@ class OpencodeConfigTest(unittest.TestCase):
             with self.subTest(conf=conf.name):
                 self.assertEqual(listed, expected)
 
+    def test_output_is_a_quarter_of_context_capped_at_128k(self):
+        for provider in generate.providers().values():
+            for model in provider["models"].values():
+                with self.subTest(model=model["name"]):
+                    limit = model["limit"]
+                    self.assertEqual(limit["output"], min(limit["context"] // 4, 131072))
+
     def test_shared_ids_take_the_smallest_context_and_shortest_name(self):
         # The shorter name carries the larger context, so the two choices
         # cannot come from one config; both orders must agree.
