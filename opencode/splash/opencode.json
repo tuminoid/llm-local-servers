@@ -132,6 +132,17 @@
           "limit": {
             "context": 1048576,
             "output": 131072
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
           }
         },
         "unsloth/flint-GGUF:UD-Q4_K_XL": {
