@@ -5,6 +5,18 @@
 Results on this hardware are on its page,
 [Apple M5 Max, 128 GB](../docs/hardware/apple-m5-max-128gb.md).
 
+### Splash 1.8.0 against Splash 1.7.6, Qwen4 (2026-12-09)
+
+Two noncanonical `AUDIT_BENCH_STREAMS=1,4` runs of `qwen4-35b-a3b` on
+1.8.0 (llm-audit-bench 3.2.0, whose session workload is 3.1.0's; macOS
+27.2.1), every session complete: 1x 71.31 and 62.15, 4x 83.09 and 79.74.
+Against the canonical 1.7.6 row of 2026-12-04 (1x 61.44, 4x 76.86) four
+streams gain 4-8% and one stream 1-16%. Capability Check passed both times
+(36/36, then 35/36 with one prose verdict). Inco's long-context DFlash2 draft,
+run beside it, accepted about 5% more tokens per cycle but measured the same
+sessions/h (1x 67.88 and 66.12, 4x 78.73 and 81.85), so the RadixArk draft
+stays until a canonical run shows a difference.
+
 ### Stream ladder against four streams (2026-10-31)
 
 Two streams gain 6% (IQ3_S), 5% (Bonsai 2) and -1% (Ornith) over
