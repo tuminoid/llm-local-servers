@@ -20,26 +20,22 @@ its own.
 
 <!-- results:picks -->
 
-- **Many agents in parallel:** `qwen4-35b-a3b` (Splash), 76.86 sessions/h at 4
-  streams.
-- **One agent at a time, fastest:** `qwen4-35b-a3b` (Splash), 61.44 sessions/h
-  at one stream.
-- **One agent at a time, best audit score:** `qwen3.8-flash-next-iq3s`
-  (Splash), +0.79 [+0.44, +0.94], 29.71 sessions/h at one stream; same score:
-  `qwen3.8-27b-splash` (LM Studio), `inkling-2-mini` (Splash).
+No ranked profile yet.
 
 <!-- /results:picks -->
 
 ## Audit ranking
 
-The [AuditBench v3](https://github.com/tuminoid/llm-audit-bench) `session`
-profile at each conf's declared sampling: tool steps from 32k evidence, 16
-at 262,144 and above and 9 at 131,072, then a report at depth. The harness
-climbs 1, 2, 4 and 8 streams while each rung completes every session and
-gains 10%.
+The [AuditBench v4](https://github.com/tuminoid/llm-audit-bench) `session`
+profile at each conf's declared sampling: a 52k opening, ten 2k evidence
+files read through tool calls, then a report the model writes at depth,
+every call capped at a quarter of the context. Each batch drains a queue
+of at least four sessions. The harness climbs 1, 2, 4 and 8 streams while
+at least 3/4 of a rung's sessions complete and it gains 10%.
 
 - A row ranks when it passes Capability Check v3 and publishes a stream
-  count whose sessions all completed. `=n` marks a row whose measured
+  count at which at least 3/4 of the sessions completed. Sessions/h counts
+  completed sessions only. `=n` marks a row whose measured
   range reaches the row above it.
 - Sessions/h is the median at that stream count, Range the lowest and
   highest of its two or three samples, 1x the median at one stream.
@@ -54,56 +50,56 @@ gains 10%.
 
 | # | Profile | Runtime | Tier | Sessions/h | Range | 1x | Vuln score [95% CI] | Measured |
 | --: | -- | -- | -- | --: | -- | --: | -- | -- |
-| 1 | `qwen4-35b-a3b` | Splash | MoE | 76.86 @4x | 76.10-77.62 | 61.44 | +0.50 [+0.15, +0.73] | 2026-12-04 |
-| 2 | `ornith1.5-35b-a3b` | Splash | MoE | 38.55 @1x | 36.71-40.39 | 38.55 | +0.43 [+0.06, +0.69] | 2026-12-04 |
-| 3 | `nemotron-3.5-lightning-30b-mlx` | Ollama | hybrid MoE | 32.07 @1x | 31.14-33.00 | 32.07 | +0.43 [+0.08, +0.67] | 2026-12-02 |
-| 4 | `qwen3.8-flash-next-iq3s` | Splash | MoE | 29.71 @1x | 29.06-30.37 | 29.71 | +0.79 [+0.44, +0.94] | 2026-12-04 |
-| =4 | `inkling-2-mini` | Splash | MoE | 29.40 @2x | 28.67-30.12 | 25.75 | +0.79 [+0.44, +0.94] | 2026-12-04 |
-| 6 | `clover-35b-a3b` | Kapitsa | MoE | 27.58 @1x | 26.03-27.60 | 27.58 | +0.36 [+0.00, +0.62] | 2026-11-15 |
-| =6 | `qwen3.6-35b-a3b` | Splash | MoE | 26.10 @1x | 24.76-26.73 | 26.10 | +0.36 [+0.02, +0.60] | 2026-12-04 |
-| 8 | `flint-gguf` | Splash | MoE | 22.57 @1x | 21.21-23.92 | 22.57 | +0.36 [-0.01, +0.64] | 2026-12-04 |
-| 9 | `muse-glimmer-30b-mlx` | Ollama | dense | 19.93 @1x | 16.76-20.93 | 19.93 | +0.71 [+0.36, +0.89] | 2026-12-02 |
-| =9 | `qwen3.6-35b-a3b-splash` | LM Studio | MoE | 19.59 @1x | 19.41-20.94 | 19.59 | +0.43 [+0.08, +0.67] | 2026-11-25 |
-| 11 | `nemotron-3.5-super-mlx` | Ollama | hybrid MoE | 11.86 @1x | 10.87-12.54 | 11.86 | +0.57 [+0.20, +0.80] | 2026-12-02 |
-| =11 | `qwen3.8-27b` | Splash | dense | 11.77 @2x | 11.60-11.91 | 10.24 | +0.64 [+0.28, +0.84] | 2026-12-04 |
-| 13 | `bonsai2.5-27b-pq2` | Splash | dense | 10.73 @2x | 10.03-11.43 | 9.51 | +0.71 [+0.37, +0.88] | 2026-12-04 |
-| 14 | `qwen3.8-27b-splash` | LM Studio | dense | 9.42 @1x | 9.18-9.43 | 9.42 | +0.79 [+0.44, +0.94] | 2026-11-25 |
-| =14 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama | hybrid MoE | 9.41 @1x | 8.57-9.46 | 9.41 | +0.21 [-0.15, +0.53] | 2026-12-02 |
-| 16 | `mimo-v2.6-flash-q2ks` | Ollama | MoE | 5.38 @1x | 5.33-5.44 | 5.38 | +0.43 [+0.08, +0.67] | 2026-12-03 |
-| 17 | `granite4.2-30b-4bit` | vLLM-Metal | hybrid MoE | 2.94 @2x | 2.75-3.14 | 2.62 | +0.57 [+0.21, +0.79] | 2026-11-25 |
 
 Not ranked:
 
 | Profile | Runtime | Sessions/h | Why |
 | -- | -- | --: | -- |
-| `qwen3.6-35b-a3b-mlx` | LM Studio | 16.05 @1x | not publishable (noncanonical_settings) |
+| `clover-35b-a3b` | Kapitsa | 27.58 @1x | measured under audit-v2; re-measure |
+| `qwen3.6-35b-a3b-mlx` | LM Studio | 16.05 @1x | measured under audit-v2; re-measure |
+| `qwen3.6-35b-a3b-splash` | LM Studio | 19.59 @1x | measured under audit-v2; re-measure |
 | `qwen3.8-27b-mlx` | LM Studio | -- | Capability Check failed (clean_rate) |
+| `qwen3.8-27b-splash` | LM Studio | 9.42 @1x | measured under audit-v2; re-measure |
+| `mimo-v2.6-flash-q2ks` | Ollama | 5.38 @1x | measured under audit-v2; re-measure |
+| `muse-glimmer-30b-mlx` | Ollama | 19.93 @1x | measured under audit-v2; re-measure |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama | 9.41 @1x | measured under audit-v2; re-measure |
+| `nemotron-3.5-lightning-30b-mlx` | Ollama | 32.07 @1x | measured under audit-v2; re-measure |
+| `nemotron-3.5-super-mlx` | Ollama | 11.86 @1x | measured under audit-v2; re-measure |
+| `bonsai2.5-27b-pq2` | Splash | 10.73 @2x | measured under audit-v2; re-measure |
+| `flint-gguf` | Splash | 22.57 @1x | measured under audit-v2; re-measure |
+| `inkling-2-mini` | Splash | 29.40 @2x | measured under audit-v2; re-measure |
 | `ornith1.5-122b` | Splash | 11.87 @1x | Capability Check failed (clean_rate) |
+| `ornith1.5-35b-a3b` | Splash | 38.55 @1x | measured under audit-v2; re-measure |
+| `qwen3.6-35b-a3b` | Splash | 26.10 @1x | measured under audit-v2; re-measure |
+| `qwen3.8-27b` | Splash | 11.77 @2x | measured under audit-v2; re-measure |
+| `qwen3.8-flash-next-iq3s` | Splash | 29.71 @1x | measured under audit-v2; re-measure |
+| `qwen4-35b-a3b` | Splash | 76.86 @4x | measured under audit-v2; re-measure |
+| `granite4.2-30b-4bit` | vLLM-Metal | 2.94 @2x | measured under audit-v2; re-measure |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
 
 | Profile | Model | Engine | Context | Slots | KV pool | Complete |
 | -- | -- | -- | --: | --: | --: | -- |
-| `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 1,048,576 | 4 | 3,719,168 | 1x 3/3, 2x 6/6, 4x 8/8 |
-| `ornith1.5-35b-a3b` | `ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` | Splash | 262,144 | 4 | 4,472,832 | 1x 2/2, 2x 6/6 |
-| `nemotron-3.5-lightning-30b-mlx` | `nemotron-3.5-lightning:30b-a3b-mlx` | MLX | 262,144 | 1 | 262,144 allocated | 2/2 |
-| `qwen3.8-flash-next-iq3s` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S` | Splash | 262,144 | 4 | 3,293,184 | 1x 2/2, 2x 6/6 |
-| `inkling-2-mini` | `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M` | Splash | 262,144 | 4 | 2,859,872 | 1x 2/2, 2x 4/4, 4x 12/12 |
 | `clover-35b-a3b` | `clover-35b-a3b` | Kapitsa, Metal | 262,144 | 4 | 4,367,951 | 1x 3/3, 2x 6/6 |
-| `qwen3.6-35b-a3b` | `mlx-community/Qwen3.6-35B-A3B-4bit` | Splash | 262,144 | 4 | 4,382,720 | 1x 3/3, 2x 5/6 |
-| `flint-gguf` | `unsloth/flint-GGUF:UD-Q4_K_XL` | Splash | 262,144 | 4 | 2,810,272 | 1x 2/2, 2x 5/6 |
-| `muse-glimmer-30b-mlx` | `muse-glimmer:30b-mlx` | MLX | 131,072 | 1 | 131,072 allocated | 3/3 |
-| `qwen3.6-35b-a3b-splash` | `qwen3.6-35b-a3b-splash` | Splash | 262,144 | 1 | 262,144 | 3/3 |
-| `nemotron-3.5-super-mlx` | `nemotron-3.5-super:120b-a12b-nvfp4` | MLX | 524,288 | 1 | 524,288 allocated | 3/3 |
-| `qwen3.8-27b` | `mlx-community/Qwen3.8-27B-4bit` | Splash | 262,144 | 4 | 1,425,408 | 1x 2/2, 2x 6/6, 4x 12/12 |
-| `bonsai2.5-27b-pq2` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0` | Splash | 262,144 | 4 | 1,683,456 | 1x 3/3, 2x 4/4, 4x 8/8 |
-| `qwen3.8-27b-splash` | `qwen3.8-27b-splash` | Splash | 262,144 | 1 | 262,144 | 3/3 |
-| `nemotron-3.5-bolt-74b-a9b-q3kxl` | `nemotron-3.5-bolt:74b-a9b-q3kxl` | llama.cpp | 262,144 | 1 | 262,144 allocated | 3/3 |
-| `mimo-v2.6-flash-q2ks` | `mimo-v2.6-flash:q2_k_s` | llama.cpp | 262,144 | 1 | 262,144 allocated | 2/2 |
-| `granite4.2-30b-4bit` | `granite-4.2-30b-mlx` | vLLM, MLX | 131,072 | 5 | 331,584 | 1x 2/2, 2x 4/4 |
 | `qwen3.6-35b-a3b-mlx` | `qwen3.6-35b-a3b-mlx` | MLX | 262,144 | 4 | 1,048,576 | 1x 2/2, 2x 3/4 |
+| `qwen3.6-35b-a3b-splash` | `qwen3.6-35b-a3b-splash` | Splash | 262,144 | 1 | 262,144 | 3/3 |
+| `qwen3.8-27b-splash` | `qwen3.8-27b-splash` | Splash | 262,144 | 1 | 262,144 | 3/3 |
+| `mimo-v2.6-flash-q2ks` | `mimo-v2.6-flash:q2_k_s` | llama.cpp | 262,144 | 1 | 262,144 allocated | 2/2 |
+| `muse-glimmer-30b-mlx` | `muse-glimmer:30b-mlx` | MLX | 131,072 | 1 | 131,072 allocated | 3/3 |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | `nemotron-3.5-bolt:74b-a9b-q3kxl` | llama.cpp | 262,144 | 1 | 262,144 allocated | 3/3 |
+| `nemotron-3.5-lightning-30b-mlx` | `nemotron-3.5-lightning:30b-a3b-mlx` | MLX | 262,144 | 1 | 262,144 allocated | 2/2 |
+| `nemotron-3.5-super-mlx` | `nemotron-3.5-super:120b-a12b-nvfp4` | MLX | 524,288 | 1 | 524,288 allocated | 3/3 |
+| `bonsai2.5-27b-pq2` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0` | Splash | 262,144 | 4 | 1,683,456 | 1x 3/3, 2x 4/4, 4x 8/8 |
+| `flint-gguf` | `unsloth/flint-GGUF:UD-Q4_K_XL` | Splash | 262,144 | 4 | 2,810,272 | 1x 2/2, 2x 5/6 |
+| `inkling-2-mini` | `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M` | Splash | 262,144 | 4 | 2,859,872 | 1x 2/2, 2x 4/4, 4x 12/12 |
 | `ornith1.5-122b` | `ornith-ai/Ornith-1.5-122B-MLX-4bit` | Splash | 262,144 | 4 | 1,974,272 | 1x 2/2, 2x 4/4 |
+| `ornith1.5-35b-a3b` | `ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` | Splash | 262,144 | 4 | 4,472,832 | 1x 2/2, 2x 6/6 |
+| `qwen3.6-35b-a3b` | `mlx-community/Qwen3.6-35B-A3B-4bit` | Splash | 262,144 | 4 | 4,382,720 | 1x 3/3, 2x 5/6 |
+| `qwen3.8-27b` | `mlx-community/Qwen3.8-27B-4bit` | Splash | 262,144 | 4 | 1,425,408 | 1x 2/2, 2x 6/6, 4x 12/12 |
+| `qwen3.8-flash-next-iq3s` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S` | Splash | 262,144 | 4 | 3,293,184 | 1x 2/2, 2x 6/6 |
+| `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 1,048,576 | 4 | 3,719,168 | 1x 3/3, 2x 6/6, 4x 8/8 |
+| `granite4.2-30b-4bit` | `granite-4.2-30b-mlx` | vLLM, MLX | 131,072 | 5 | 331,584 | 1x 2/2, 2x 4/4 |
 
 </details>
 
@@ -112,25 +108,25 @@ Not ranked:
 
 | Profile | Out tok/session | Prefill tok/s | Report decode tok/s | pp512 / tg128 |
 | -- | --: | --: | --: | -- |
-| `qwen4-35b-a3b` | 3,395 | 4,098.6 | 184.4 | 3,877 / 250.8 |
-| `ornith1.5-35b-a3b` | 6,552 | 2,587.7 | 191.3 | 6,464 / 333.1 |
-| `nemotron-3.5-lightning-30b-mlx` | 5,840 | 2,345.9 | 129.1 | 3,433 / 178.0 |
-| `qwen3.8-flash-next-iq3s` | 5,160 | 2,018.5 | 123.4 | 2,082 / 236.6 |
-| `inkling-2-mini` | 5,043 | 1,739.5 | 96.8 | 2,991 / 149.8 |
 | `clover-35b-a3b` | 3,900 | 1,787.1 | 84.4 | -- |
-| `qwen3.6-35b-a3b` | 6,084 | 2,473.9 | 279.7 | 6,518 / 474.8 |
-| `flint-gguf` | 12,545 | 1,934.5 | 165.3 | 5,232 / 306.1 |
-| `muse-glimmer-30b-mlx` | 1,655 | 687.6 | 46.7 | -- |
-| `qwen3.6-35b-a3b-splash` | 5,552 | -- | 196.2 | 3,784 / 411.5 |
-| `nemotron-3.5-super-mlx` | 6,890 | 930.2 | 44.3 | -- |
-| `qwen3.8-27b` | 8,342 | 716.4 | 63.4 | 1,459 / 149.8 |
-| `bonsai2.5-27b-pq2` | 8,670 | 619.2 | 77.7 | 1,018 / 209.2 |
-| `qwen3.8-27b-splash` | 3,967 | -- | 56.3 | -- |
-| `nemotron-3.5-bolt-74b-a9b-q3kxl` | 5,706 | 707.4 | 32.3 | -- |
-| `mimo-v2.6-flash-q2ks` | 3,663 | 316.0 | 23.5 | -- |
-| `granite4.2-30b-4bit` | 14,529 | 351.5 | 10.8 | 856 / 30.7 |
 | `qwen3.6-35b-a3b-mlx` | 4,440 | -- | 71.6 | 2,754 / 148.8 |
+| `qwen3.6-35b-a3b-splash` | 5,552 | -- | 196.2 | 3,784 / 411.5 |
+| `qwen3.8-27b-splash` | 3,967 | -- | 56.3 | -- |
+| `mimo-v2.6-flash-q2ks` | 3,663 | 316.0 | 23.5 | -- |
+| `muse-glimmer-30b-mlx` | 1,655 | 687.6 | 46.7 | -- |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | 5,706 | 707.4 | 32.3 | -- |
+| `nemotron-3.5-lightning-30b-mlx` | 5,840 | 2,345.9 | 129.1 | 3,433 / 178.0 |
+| `nemotron-3.5-super-mlx` | 6,890 | 930.2 | 44.3 | -- |
+| `bonsai2.5-27b-pq2` | 8,670 | 619.2 | 77.7 | 1,018 / 209.2 |
+| `flint-gguf` | 12,545 | 1,934.5 | 165.3 | 5,232 / 306.1 |
+| `inkling-2-mini` | 5,043 | 1,739.5 | 96.8 | 2,991 / 149.8 |
 | `ornith1.5-122b` | 6,254 | 744.2 | 73.5 | 1,807 / 170.1 |
+| `ornith1.5-35b-a3b` | 6,552 | 2,587.7 | 191.3 | 6,464 / 333.1 |
+| `qwen3.6-35b-a3b` | 6,084 | 2,473.9 | 279.7 | 6,518 / 474.8 |
+| `qwen3.8-27b` | 8,342 | 716.4 | 63.4 | 1,459 / 149.8 |
+| `qwen3.8-flash-next-iq3s` | 5,160 | 2,018.5 | 123.4 | 2,082 / 236.6 |
+| `qwen4-35b-a3b` | 3,395 | 4,098.6 | 184.4 | 3,877 / 250.8 |
+| `granite4.2-30b-4bit` | 14,529 | 351.5 | 10.8 | 856 / 30.7 |
 
 </details>
 
@@ -139,25 +135,25 @@ Not ranked:
 
 | Profile | Session JSON |
 | -- | -- |
-| `qwen4-35b-a3b` | `20261204T101408.437085+0000_splash_qwen4-35b-a3b_session.json` |
-| `ornith1.5-35b-a3b` | `20261204T110528.624418+0000_splash_ornith1-5-35b-a3b_session.json` |
-| `nemotron-3.5-lightning-30b-mlx` | `20261202T112105.520949+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json` |
-| `qwen3.8-flash-next-iq3s` | `20261204T133049.076728+0000_splash_qwen3-8-flash-next-iq3s_session.json` |
-| `inkling-2-mini` | `20261204T114811.380690+0000_splash_inkling-2-mini_session.json` |
 | `clover-35b-a3b` | `20261115T155501.941627+0000_kapitsa_clover-35b-a3b_session.json` |
-| `qwen3.6-35b-a3b` | `20261204T141146.417715+0000_splash_qwen3-6-35b-a3b_session.json` |
-| `flint-gguf` | `20261204T145910.779162+0000_splash_flint-gguf_session.json` |
-| `muse-glimmer-30b-mlx` | `20261202T102421.905245+0000_ollama_muse-glimmer-30b-mlx_session.json` |
-| `qwen3.6-35b-a3b-splash` | `20261125T051059.051941+0000_lmstudio_qwen3-6-35b-a3b-splash_session.json` |
-| `nemotron-3.5-super-mlx` | `20261202T133108.902823+0000_ollama_nemotron-3-5-super-mlx_session.json` |
-| `qwen3.8-27b` | `20261204T161926.594750+0000_splash_qwen3-8-27b_session.json` |
-| `bonsai2.5-27b-pq2` | `20261204T193346.842407+0000_splash_bonsai2-5-27b-pq2_session.json` |
-| `qwen3.8-27b-splash` | `20261125T054544.743268+0000_lmstudio_qwen3-8-27b-splash_session.json` |
-| `nemotron-3.5-bolt-74b-a9b-q3kxl` | `20261202T171053.384369+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json` |
-| `mimo-v2.6-flash-q2ks` | `20261203T114800.576260+0000_ollama_mimo-v2-6-flash-q2ks_session.json` |
-| `granite4.2-30b-4bit` | `20261125T021927.129766+0000_vllm-metal_granite4-2-30b-4bit_session.json` |
 | `qwen3.6-35b-a3b-mlx` | `20261125T013213.017922+0000_lmstudio_qwen3-6-35b-a3b-mlx_session.json` |
+| `qwen3.6-35b-a3b-splash` | `20261125T051059.051941+0000_lmstudio_qwen3-6-35b-a3b-splash_session.json` |
+| `qwen3.8-27b-splash` | `20261125T054544.743268+0000_lmstudio_qwen3-8-27b-splash_session.json` |
+| `mimo-v2.6-flash-q2ks` | `20261203T114800.576260+0000_ollama_mimo-v2-6-flash-q2ks_session.json` |
+| `muse-glimmer-30b-mlx` | `20261202T102421.905245+0000_ollama_muse-glimmer-30b-mlx_session.json` |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | `20261202T171053.384369+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json` |
+| `nemotron-3.5-lightning-30b-mlx` | `20261202T112105.520949+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json` |
+| `nemotron-3.5-super-mlx` | `20261202T133108.902823+0000_ollama_nemotron-3-5-super-mlx_session.json` |
+| `bonsai2.5-27b-pq2` | `20261204T193346.842407+0000_splash_bonsai2-5-27b-pq2_session.json` |
+| `flint-gguf` | `20261204T145910.779162+0000_splash_flint-gguf_session.json` |
+| `inkling-2-mini` | `20261204T114811.380690+0000_splash_inkling-2-mini_session.json` |
 | `ornith1.5-122b` | `20261031T125002.145677+0000_splash_ornith1-5-122b_session.json` |
+| `ornith1.5-35b-a3b` | `20261204T110528.624418+0000_splash_ornith1-5-35b-a3b_session.json` |
+| `qwen3.6-35b-a3b` | `20261204T141146.417715+0000_splash_qwen3-6-35b-a3b_session.json` |
+| `qwen3.8-27b` | `20261204T161926.594750+0000_splash_qwen3-8-27b_session.json` |
+| `qwen3.8-flash-next-iq3s` | `20261204T133049.076728+0000_splash_qwen3-8-flash-next-iq3s_session.json` |
+| `qwen4-35b-a3b` | `20261204T101408.437085+0000_splash_qwen4-35b-a3b_session.json` |
+| `granite4.2-30b-4bit` | `20261125T021927.129766+0000_vllm-metal_granite4-2-30b-4bit_session.json` |
 
 </details>
 
@@ -252,7 +248,9 @@ row's live model identity matched its config's pin.
 | Runtime | Profile | Compatibility | Clean samples | Exceptions | Audit aptitude |
 | -- | -- | -- | -- | -- | -- |
 | Kapitsa | `clover-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | schema unsupported (refused) | sound 8 of 8 |
+| LM Studio | `qwen3.6-35b-a3b-mlx` | passed | 36 of 36; fitness 8 of 8 | thinking off untested; schema ignored (broken) | sound 8 of 8 |
 | LM Studio | `qwen3.6-35b-a3b-splash` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
+| LM Studio | `qwen3.8-27b-mlx` | failed (clean_rate) | 24 of 31; fitness 7 of 8 | thinking off untested; schema ignored (broken) | not scored |
 | LM Studio | `qwen3.8-27b-splash` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Ollama | `mimo-v2.6-flash-q2ks` | passed | 33 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Ollama | `muse-glimmer-30b-mlx` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
@@ -262,20 +260,18 @@ row's live model identity matched its config's pin.
 | Splash | `bonsai2.5-27b-pq2` | passed | 35 of 36; fitness 7 of 8 | none | sound 7 of 7 |
 | Splash | `flint-gguf` | passed | 35 of 36; fitness 7 of 8 | thinking off untested; schema whitespace_runaway (broken) | sound 6 of 7 |
 | Splash | `inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
+| Splash | `ornith1.5-122b` | failed (clean_rate) | 16 of 20; fitness 8 of 8 | none | not scored |
 | Splash | `ornith1.5-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `qwen3.6-35b-a3b` | passed | 35 of 36; fitness 8 of 8 | none | sound 7 of 8 |
 | Splash | `qwen3.8-27b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | vLLM-Metal | `granite4.2-30b-4bit` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| LM Studio | `qwen3.6-35b-a3b-mlx` | passed | 36 of 36; fitness 8 of 8 | thinking off untested; schema ignored (broken) | sound 8 of 8 |
-| LM Studio | `qwen3.8-27b-mlx` | failed (clean_rate) | 24 of 31; fitness 7 of 8 | thinking off untested; schema ignored (broken) | not scored |
-| Splash | `ornith1.5-122b` | failed (clean_rate) | 16 of 20; fitness 8 of 8 | none | not scored |
+| ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 6 of 7 |
+| ds4 | `deepseek-v4.1-flash-q2` | passed | 34 of 36; fitness 8 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 8 of 8 |
 | ds4 | `glm5.3-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.64 [+0.28, +0.84]; sound 7 of 7 |
 | ds4 | `qwen3.8-flash-next-q4` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
 | Ollama | `gemma4-26b-mlx` | passed | 36 of 36; fitness 8 of 8 | schema whitespace_runaway (broken) | +0.64 [+0.28, +0.85]; sound 8 of 8 |
-| ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 6 of 7 |
-| ds4 | `deepseek-v4.1-flash-q2` | passed | 34 of 36; fitness 8 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 8 of 8 |
 
 <details>
 <summary>Campaign, identity and capability JSON per row</summary>
@@ -283,7 +279,9 @@ row's live model identity matched its config's pin.
 | Profile | Campaign | Model identity | Measured | Capability JSON |
 | -- | -- | -- | -- | -- |
 | `clover-35b-a3b` | yes | `4b0402b65e52` | 2026-11-19 | `20261119T160555.416930+0000_kapitsa_clover-35b-a3b.json` |
+| `qwen3.6-35b-a3b-mlx` | yes | `38740b847e4c` | 2026-11-20 | `20261120T170233.333159+0000_lmstudio_qwen3-6-35b-a3b-mlx.json` |
 | `qwen3.6-35b-a3b-splash` | yes | `0f4714b2db37` | 2026-11-25 | `20261125T051058.649609+0000_lmstudio_qwen3-6-35b-a3b-splash.json` |
+| `qwen3.8-27b-mlx` | yes | `10c35caafbb8` | 2026-11-20 | `20261120T185445.662511+0000_lmstudio_qwen3-8-27b-mlx.json` |
 | `qwen3.8-27b-splash` | yes | `9d27070b71f7` | 2026-11-25 | `20261125T054544.352552+0000_lmstudio_qwen3-8-27b-splash.json` |
 | `mimo-v2.6-flash-q2ks` | yes | `aecb7b7e21a4` | 2026-12-03 | `20261203T114741.830629+0000_ollama_mimo-v2-6-flash-q2ks.json` |
 | `muse-glimmer-30b-mlx` | yes | `015fa21845be` | 2026-12-02 | `20261202T102416.295438+0000_ollama_muse-glimmer-30b-mlx.json` |
@@ -293,20 +291,18 @@ row's live model identity matched its config's pin.
 | `bonsai2.5-27b-pq2` | yes | `28a7093cc25b` | 2026-12-04 | `20261204T193330.510812+0000_splash_bonsai2-5-27b-pq2.json` |
 | `flint-gguf` | yes | `20468edfc38a` | 2026-12-04 | `20261204T145849.238382+0000_splash_flint-gguf.json` |
 | `inkling-2-mini` | yes | `8078d149286e` | 2026-12-04 | `20261204T114754.040284+0000_splash_inkling-2-mini.json` |
+| `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-05 | `20261205T004847.856774+0000_splash_ornith1-5-122b.json` |
 | `ornith1.5-35b-a3b` | yes | `19504d912fa8` | 2026-12-04 | `20261204T110509.950775+0000_splash_ornith1-5-35b-a3b.json` |
 | `qwen3.6-35b-a3b` | yes | `38740b847e4c` | 2026-12-04 | `20261204T141122.845453+0000_splash_qwen3-6-35b-a3b.json` |
 | `qwen3.8-27b` | yes | `10c35caafbb8` | 2026-12-04 | `20261204T161854.104620+0000_splash_qwen3-8-27b.json` |
 | `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-04 | `20261204T132943.508908+0000_splash_qwen3-8-flash-next-iq3s.json` |
 | `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-04 | `20261204T101339.246460+0000_splash_qwen4-35b-a3b.json` |
 | `granite4.2-30b-4bit` | yes | `d3f143b44006` | 2026-11-19 | `20261119T175225.897910+0000_vllm-metal_granite4-2-30b-4bit.json` |
-| `qwen3.6-35b-a3b-mlx` | yes | `38740b847e4c` | 2026-11-20 | `20261120T170233.333159+0000_lmstudio_qwen3-6-35b-a3b-mlx.json` |
-| `qwen3.8-27b-mlx` | yes | `10c35caafbb8` | 2026-11-20 | `20261120T185445.662511+0000_lmstudio_qwen3-8-27b-mlx.json` |
-| `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-05 | `20261205T004847.856774+0000_splash_ornith1-5-122b.json` |
+| `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-11-20 | `20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json` |
+| `deepseek-v4.1-flash-q2` | no | `9dcee51692e6` | 2026-11-22 | `20261122T023508.810868+0000_ds4_deepseek-v4-1-flash-q2.json` |
 | `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-11-26 | `20261126T215646.241610+0000_ds4_glm5-3-flash-q2.json` |
 | `qwen3.8-flash-next-q4` | yes | `d600fe1a43d2` | 2026-11-19 | `20261119T225509.672284+0000_ds4_qwen3-8-flash-next-q4.json` |
 | `gemma4-26b-mlx` | yes | `f60799545325` | 2026-12-02 | `20261202T120235.908969+0000_ollama_gemma4-26b-mlx.json` |
-| `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-11-20 | `20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json` |
-| `deepseek-v4.1-flash-q2` | no | `9dcee51692e6` | 2026-11-22 | `20261122T023508.810868+0000_ds4_deepseek-v4-1-flash-q2.json` |
 
 </details>
 

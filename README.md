@@ -12,7 +12,7 @@ Capability Check v3 and then the AuditBench session rate. LM Studio is kept
 beside it as the entry-level option, since it installs cleanly on every
 platform.
 
-Serving performance is measured with AuditBench v3, and engine and model
+Serving performance is measured with AuditBench v4, and engine and model
 compatibility (API semantics and clean audit-shaped work) is gated with
 Capability Check v3. Both live in the sibling [llm-audit-bench](https://github.com/tuminoid/llm-audit-bench)
 repository (`docs/PROTOCOL.md` and `docs/CAPABILITY.md` are the
@@ -85,7 +85,7 @@ prints the full list. The lifecycle verbs are uniform across runtimes:
 | `make <runtime>-stop` | Stop by pidfile, verify the GPU or process group was released |
 | `make <runtime>-status` | Process, memory split, context allocation, KV sizing |
 | `make <runtime>-logs` | Follow the server log |
-| `make <runtime>-bench MODEL=<name>` | Run AuditBench v3 |
+| `make <runtime>-bench MODEL=<name>` | Run AuditBench v4 |
 | `make <runtime>-capability MODEL=<name>` | Run Capability Check v3 |
 
 where `<runtime>` is a runtime directory's name, plus its `install` and
@@ -117,7 +117,7 @@ Issues, not pull requests: see [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Results by hardware
 
 Each page ranks the measured profiles by completed audit sessions per hour
-(AuditBench v3, at the optimal stream count, gated by Capability Check v3),
+(AuditBench v4, at the optimal stream count, gated by Capability Check v3),
 lists the interactive profiles, and gives every profile's capability
 verdict. Each Mac has one page under [docs/hardware/](docs/hardware/), such
 as [Apple M5 Max, 128 GB](docs/hardware/apple-m5-max-128gb.md).

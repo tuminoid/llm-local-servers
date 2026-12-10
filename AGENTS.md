@@ -30,10 +30,11 @@ metric.
 What this means in practice:
 
 - Sessions/hour on the AuditBench agent session, at the optimal operating
-  point, is the primary metric: the fastest measured stream count whose
-  sessions all completed. One stream qualifies as much as N; on the M5
-  concurrency rarely beats one stream. A model or setting that wins a
-  short-prompt decode sweep but loses sessions/hour loses, period.
+  point, is the primary metric: the fastest measured stream count at
+  which at least 3/4 of the sessions completed. One stream qualifies as
+  much as N; on the M5 concurrency rarely beats one stream. A model or
+  setting that wins a short-prompt decode sweep but loses sessions/hour
+  loses, period.
 - Deep context is the product, not an edge case. Survivable context
   depth is proven per model and per artifact digest; a config that
   parses 262k but cannot serve repeated deep prefills is broken, not
@@ -77,7 +78,7 @@ measurements, and never feed a hardware record.
 
 ## The shared harness
 
-AuditBench v3 (the serving benchmark) and Capability Check v3 (the model gate)
+AuditBench v4 (the serving benchmark) and Capability Check v3 (the model gate)
 are defined and implemented in the sibling
 [llm-audit-bench](https://github.com/tuminoid/llm-audit-bench) repository:
 `docs/PROTOCOL.md`, `docs/CAPABILITY.md`, and the stdlib-only modules under
@@ -256,19 +257,17 @@ override and an authentication flag.
 ### Use one benchmark protocol
 
 All new and replacement measurements use
-[AuditBench v3](https://github.com/tuminoid/llm-audit-bench), the session
-benchmark of llm-audit-bench 3.x. A result is v3 when its recorded harness
-hash is a 3.x release's; its stored `protocol` is still `audit-v2`, so never
-reject one for that. AuditBench v1 rows are history: never compare them with
-later rows.
+[AuditBench v4](https://github.com/tuminoid/llm-audit-bench), the session
+benchmark of llm-audit-bench 4.x, stored as `protocol` `audit-v4`. Earlier
+rows are history: never compare them with v4 rows.
 Runtime adapters may implement transport,
 model loading, and residency checks, but prompt generation, target sizes,
 sample count, stream counts, validation, metrics, and JSON schema belong only
 in the shared harness.
 
 A publishable result has `canonical: true` and publishes its optimal
-operating point (`optimal_streams`); a stream count with an incomplete
-session is reported, never published as a serving rate. Exploratory
+operating point (`optimal_streams`); a stream count at which fewer than 3/4
+of the sessions completed is reported, never published as a serving rate. Exploratory
 overrides are for finding the memory and concurrency operating point; rerun
 the canonical protocol after freezing it. Never combine a retired-harness
 rate with an AuditBench result or derive a missing scalar from another

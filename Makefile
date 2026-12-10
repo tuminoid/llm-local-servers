@@ -28,7 +28,7 @@ MAKEFLAGS += --no-builtin-rules
 	$(MAKE) --no-print-directory help >&2; \
 	exit 1
 
-# The AuditBench v3 and Capability Check v3 harnesses live in the sibling
+# The AuditBench v4 and Capability Check v3 harnesses live in the sibling
 # llm-audit-bench repository, with the results_record renderer. Bench,
 # capability, test and results targets import them via PYTHONPATH.
 AUDIT_BENCH_DIR ?= $(abspath ../llm-audit-bench)
@@ -38,7 +38,7 @@ AUDIT_BENCH_SRC := $(AUDIT_BENCH_DIR)/src
 # config in the runtime's models directory. A silent default once launched the
 # wrong model in a way run.sh could not see, costing a full readiness timeout.
 MODEL           ?=
-# AuditBench v3 canonical settings. Override streams with 1,N per candidate
+# AuditBench v4 canonical settings. Override streams with 1,N per candidate
 # N while locating a host's serving concurrency; publish the canonical run.
 # Sampling is a model fact: each model config declares <PREFIX>_SAMPLING.
 AUDIT_BENCH_STREAMS ?= 1,2,4,8
@@ -160,7 +160,7 @@ help:
 	@echo "  make all         - Run lint and test"
 	@echo "  make clean       - Remove Python bytecode and editor droppings"
 	@echo ""
-	@echo "  AuditBench v3 and Capability Check v3 run from the sibling"
+	@echo "  AuditBench v4 and Capability Check v3 run from the sibling"
 	@echo "  llm-audit-bench checkout: AUDIT_BENCH_DIR=$(AUDIT_BENCH_DIR)"
 	@echo ""
 	@echo "  Usage: make <runtime>-<verb> [MODEL=<name>]"
@@ -172,7 +172,7 @@ help:
 	@echo "    start       Start the server detached and load the model"
 	@echo "    status      Show process, identity, context and memory"
 	@echo "    logs        Follow the server log"
-	@echo "    bench       Run AuditBench v3"
+	@echo "    bench       Run AuditBench v4"
 	@echo "    capability  Check engine and model compatibility, score audit aptitude"
 	@echo "    stop        Stop and verify the GPU, memory and port were released"
 	@echo ""
