@@ -343,12 +343,13 @@ every platform. ds4 is the other: its profiles are interactive-only
 (see its AGENTS.md) and stay when another runtime serves the same model for
 audits.
 
-### Interactive tier for models that do not fit
+### Interactive tier for models that do not fit or are too slow
 
-A model whose served quant and full-context KV do not fit entirely in the
-host's GPU memory is an interactive profile on that host: role
-`interactive`, never ranked for audits, and its goal is one stream.
-It runs admission 1 and passes Capability Check v3 at concurrency 1 like
+A model is an interactive profile on a host when its served quant and
+full-context KV do not fit entirely in the host's GPU memory, or when it
+is too slow for audit work there: role `interactive`, never ranked for
+audits, and its goal is one stream. One that does not fit runs at
+admission 1. Either kind passes Capability Check v3 at concurrency 1 like
 any other profile. Its session is measured at one stream; higher stream
 counts are recorded when they complete and never disqualify it. The
 best-provider rule judges it at one stream.
