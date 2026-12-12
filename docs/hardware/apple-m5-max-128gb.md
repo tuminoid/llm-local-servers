@@ -189,7 +189,6 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | -- | -- | -- | -- | -- |
 | `glm5.3-flash-q2` | ds4 | MoE | 1x 4.86 | 2026-11-26 |
 | `qwen3.8-flash-next-q4` | ds4 | MoE | 1x 7.80 | 2026-12-10 |
-| `gemma4-26b-mlx` | Ollama | MoE | 1x 24.02 | 2026-12-02 |
 | `granite4.2-30b-4bit` | vLLM-Metal | dense | 1x 1.08, 2x 1.63 | 2026-12-11 |
 
 <details>
@@ -199,7 +198,6 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | -- | -- | -- | --: | --: | --: | -- |
 | `glm5.3-flash-q2` | `glm-5.3-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 2/2 |
 | `qwen3.8-flash-next-q4` | `qwen3.8-flash-next` | ds4, Metal | 524,288 | 1 | 524,288 | 8/8 |
-| `gemma4-26b-mlx` | `gemma4:26b-nvfp4` | MLX | 262,144 | 1 | 262,144 allocated | 3/3 |
 | `granite4.2-30b-4bit` | `granite-4.2-30b-mlx` | vLLM, MLX | 131,072 | 5 | 331,584 | 1x 7/8, 2x 11/12 |
 
 </details>
@@ -211,7 +209,6 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | -- | --: | --: | --: | -- |
 | `glm5.3-flash-q2` | 2,558 | 365.6 | 26.9 | 352 / 35.1 |
 | `qwen3.8-flash-next-q4` | 24,414 | 1,247.1 | 65.8 | -- |
-| `gemma4-26b-mlx` | 2,168 | 1,705.0 | 34.0 | -- |
 | `granite4.2-30b-4bit` | 33,708 | 356.2 | 11.3 | 853 / 30.4 |
 
 </details>
@@ -223,7 +220,6 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | -- | -- |
 | `glm5.3-flash-q2` | `20261126T215646.522189+0000_ds4_glm5-3-flash-q2_session.json` |
 | `qwen3.8-flash-next-q4` | `20261210T222708.608919+0000_ds4_qwen3-8-flash-next-q4_session.json` |
-| `gemma4-26b-mlx` | `20261202T120240.585259+0000_ollama_gemma4-26b-mlx_session.json` |
 | `granite4.2-30b-4bit` | `20261211T154618.571737+0000_vllm-metal_granite4-2-30b-4bit_session.json` |
 
 </details>
@@ -235,10 +231,8 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
   because ds4 cannot rewind its live state to a shared prefix.
 - ds4 `deepseek-v4-flash-q2` and `deepseek-v4.1-flash-q2` have no
   session; their capability rows are below.
-- `glm5.3-flash-q2` and `gemma4-26b-mlx` rates are AuditBench v3 sessions
-  (2026-11-26 and 2026-12-02), not comparable with the v4 rows. GLM failed
-  its v4-campaign Capability Check, and every v4 run of gemma4 ended when a
-  runaway session outgrew the 262,144 context.
+- The `glm5.3-flash-q2` rate is an AuditBench v3 session (2026-11-26), not
+  comparable with the v4 rows; GLM failed its v4-campaign Capability Check.
 - `granite4.2-30b-4bit` is interactive because it is too slow for audit
   work on this hardware.
 
@@ -277,7 +271,6 @@ row's live model identity matched its config's pin.
 | ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 6 of 7 |
 | ds4 | `deepseek-v4.1-flash-q2` | passed | 34 of 36; fitness 8 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 8 of 8 |
 | ds4 | `glm5.3-flash-q2` | failed (clean_rate) | 25 of 29; fitness 7 of 8 | schema ignored (broken) | not scored |
-| Ollama | `gemma4-26b-mlx` | passed | 36 of 36; fitness 8 of 8 | schema whitespace_runaway (broken) | +0.64 [+0.28, +0.85]; sound 8 of 8 |
 
 <details>
 <summary>Campaign, identity and capability JSON per row</summary>
@@ -307,7 +300,6 @@ row's live model identity matched its config's pin.
 | `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-11-20 | `20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json` |
 | `deepseek-v4.1-flash-q2` | no | `9dcee51692e6` | 2026-11-22 | `20261122T023508.810868+0000_ds4_deepseek-v4-1-flash-q2.json` |
 | `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-11 | `20261211T022534.227855+0000_ds4_glm5-3-flash-q2.json` |
-| `gemma4-26b-mlx` | yes | `f60799545325` | 2026-12-02 | `20261202T120235.908969+0000_ollama_gemma4-26b-mlx.json` |
 
 </details>
 
