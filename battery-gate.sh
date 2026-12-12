@@ -12,7 +12,7 @@
 # also counts as full.
 # Arguments override per run for campaigns with shorter batches. Inserts
 # wait time only; never touches the benchmark. Use via:
-#   AUDIT_BENCH_GATE_CMD="vllm-metal/battery-gate.sh [floor] [resume]"
+#   AUDIT_BENCH_GATE_CMD="battery-gate.sh [floor] [resume]"
 #
 # Besides charge, every batch requires a negotiated adapter contract of at
 # least 140 W. Twice a weaker supply has contaminated results while macOS

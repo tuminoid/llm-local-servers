@@ -34,16 +34,6 @@ class ModelConfigInventoryTest(unittest.TestCase):
                 ),
             ),
             (
-                REPO_DIR / "vllm-metal" / "models",
-                (
-                    "VLLM_CAP_REASONING",
-                    "VLLM_CAP_TOOLS",
-                    "VLLM_CAP_REASONING_MODE",
-                    "VLLM_CAP_DISABLE_MODE",
-                    "VLLM_CAP_SYSTEM_PROMPT",
-                ),
-            ),
-            (
                 REPO_DIR / "ollama" / "models",
                 (
                     "OLLAMA_CAP_REASONING",
@@ -95,7 +85,6 @@ class ModelConfigInventoryTest(unittest.TestCase):
         # without a declared temperature is not canonical.
         for directory, name in (
             (REPO_DIR / "splash" / "models", "SPLASH_SAMPLING"),
-            (REPO_DIR / "vllm-metal" / "models", "VLLM_SAMPLING"),
             (REPO_DIR / "ollama" / "models", "OLLAMA_SAMPLING"),
             (REPO_DIR / "ds4" / "models", "DS4_SAMPLING"),
             (REPO_DIR / "kapitsa" / "models", "KAPITSA_SAMPLING"),

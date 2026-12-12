@@ -2,6 +2,5 @@
   "ds4": {"label": "ds4"},
   "kapitsa": {"label": "Kapitsa"},
   "ollama": {"label": "Ollama", "kv_pool": "allocated"},
-  "splash": {"label": "Splash"},
-  "vllm-metal": {"label": "vLLM-Metal"}
+  "splash": {"label": "Splash"}
 }
