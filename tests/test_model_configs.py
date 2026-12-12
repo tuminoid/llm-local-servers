@@ -24,16 +24,6 @@ class ModelConfigInventoryTest(unittest.TestCase):
     def test_every_model_declares_capability_expectations(self):
         inventories = (
             (
-                REPO_DIR / "lmstudio" / "models",
-                (
-                    "LMSTUDIO_CAP_REASONING",
-                    "LMSTUDIO_CAP_TOOLS",
-                    "LMSTUDIO_CAP_REASONING_MODE",
-                    "LMSTUDIO_CAP_DISABLE_MODE",
-                    "LMSTUDIO_CAP_SYSTEM_PROMPT",
-                ),
-            ),
-            (
                 REPO_DIR / "splash" / "models",
                 (
                     "SPLASH_CAP_REASONING",
@@ -104,7 +94,6 @@ class ModelConfigInventoryTest(unittest.TestCase):
         # AuditBench decodes at the checkpoint's own sampling, and a run
         # without a declared temperature is not canonical.
         for directory, name in (
-            (REPO_DIR / "lmstudio" / "models", "LMSTUDIO_SAMPLING"),
             (REPO_DIR / "splash" / "models", "SPLASH_SAMPLING"),
             (REPO_DIR / "vllm-metal" / "models", "VLLM_SAMPLING"),
             (REPO_DIR / "ollama" / "models", "OLLAMA_SAMPLING"),

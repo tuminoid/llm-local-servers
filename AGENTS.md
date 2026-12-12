@@ -60,7 +60,6 @@ What this means in practice:
 | `ollama/` | Ollama native and OpenAI-compatible server | `ollama-{install,pull,start,stop,status,logs,bench,capability}` |
 | `vllm-metal/` | vLLM-Metal plugin server on Apple Silicon | `vllm-metal-{install,pull,start,stop,status,logs,bench,capability}` |
 | `splash/` | Splash native Metal server on Apple Silicon M3+ | `splash-{install,pull,start,stop,status,logs,bench,capability}` |
-| `lmstudio/` | LM Studio service with its Splash and MLX engines | `lmstudio-{install,pull,start,stop,status,logs,bench,capability}` |
 | `ds4/` | ds4 (DwarfStar) native Metal server for large MoE models; interactive use | `ds4-{install,pull,start,stop,status,logs,bench,capability}` |
 | `kapitsa/` | Kapitsa native Metal server for DiffuSpace's Clover block-diffusion MoE | `kapitsa-{install,pull,start,stop,status,logs,bench,capability}` |
 
@@ -200,9 +199,9 @@ that the server started.
 A runtime, its Python packages and its model artifacts arrive only through
 the repository's install and pull verbs, at the pins; start never
 downloads. Everything else is the user's to provide -- uv and the other host
-tools, LM Studio -- and every verb checks the
-tools it uses, in its recipe with `$(call require,...)` or in the script
-where the need is conditional, naming what is missing. Never assume a host
+tools -- and every verb checks the tools it uses, in its recipe with
+`$(call require,...)` or in the script where the need is conditional,
+naming what is missing. Never assume a host
 tool, and never fall back to a host copy of a pinned runtime.
 
 ### Review a model before pinning it
@@ -337,9 +336,7 @@ Capability Check v3 first and the AuditBench session rate second. When a
 second runtime on the same host serves the same model, drop the losing
 profile with its config, its hardware record entry and its generated provider
 entries; launcher rationale that rests on its measurements stays, marked as
-from a dropped profile. LM Studio is the exception: its profiles stay beside
-the best provider as the entry-level option, because it installs cleanly on
-every platform. ds4 is the other: its profiles are interactive-only
+from a dropped profile. ds4 is the exception: its profiles are interactive-only
 (see its AGENTS.md) and stay when another runtime serves the same model for
 audits.
 
@@ -392,8 +389,8 @@ explicitly asks for it.
 6. `make lint`, then exercise the full cycle: start, status, bench, a
    real request, stop. Confirm the resource is released at the end.
 
-A server whose upstream owns the process (LM Studio's service) may skip
-the scripts it cannot own; argue each omission in its AGENTS.md.
+A server whose upstream owns the process may skip the scripts it cannot
+own; argue each omission in its AGENTS.md.
 
 ## Verification expectations
 

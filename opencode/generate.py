@@ -19,13 +19,12 @@ SCHEMA = "https://opencode.ai/config.json"
 # 1M-context models.
 OUTPUT_CAP = 131072
 
-# Runtime: served-id variable (None: the config name is the id), context
-# variable, config prefix, and the response field reasoning streams in. Ollama's
-# reasoning is verified only on its native API, so its entries declare none.
+# Runtime: served-id variable, context variable, config prefix, and the
+# response field reasoning streams in. Ollama's reasoning is verified only on
+# its native API, so its entries declare none.
 RUNTIMES = {
     "vllm-metal": ("VLLM_SERVED_NAME", "VLLM_MAX_LEN", "VLLM", "reasoning"),
     "splash": ("SPLASH_MODEL_REPO", "SPLASH_MAX_LEN", "SPLASH", "reasoning"),
-    "lmstudio": (None, "LMSTUDIO_CONTEXT", "LMSTUDIO", "reasoning_content"),
     "ollama": ("OLLAMA_MODEL", "OLLAMA_CONTEXT_LENGTH", "OLLAMA", None),
     "ds4": ("DS4_SERVED_NAME", "DS4_CTX", "DS4", "reasoning_content"),
     "kapitsa": ("KAPITSA_SERVED_NAME", "KAPITSA_CTX", "KAPITSA", "reasoning_content"),
@@ -38,7 +37,6 @@ RUNTIMES = {
 PROVIDERS = {
     "vllm-metal": ("vllm-metal", "vLLM-Metal", "http://127.0.0.1:8021/v1", None),
     "splash": ("splash", "Splash", "http://127.0.0.1:8022/v1", None),
-    "lmstudio": ("lmstudio", "LM Studio", "http://127.0.0.1:1234/v1", None),
     "ollama": ("ollama", "Ollama", "http://127.0.0.1:11434/v1", "gguf"),
     "ollama-mlx": ("ollama", "Ollama MLX", "http://127.0.0.1:11434/v1",
                    "safetensors"),
@@ -89,7 +87,7 @@ def model(runtime, conf):
     if declared and values[efforts]:
         entry["variants"] = {effort: {"reasoningEffort": effort}
                              for effort in values[efforts].split()}
-    return values[id_var] if id_var else conf.stem, entry
+    return values[id_var], entry
 
 
 def add(models, key, name, entry):

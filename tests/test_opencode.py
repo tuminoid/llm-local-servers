@@ -17,7 +17,6 @@ spec.loader.exec_module(generate)
 PORTS = {
     "vllm-metal": ("vllm-metal/start.sh", 'VLLM_PORT="${VLLM_PORT:-8021}"'),
     "splash": ("splash/runtime.py", 'os.environ.get("SPLASH_PORT", "8022")'),
-    "lmstudio": ("lmstudio/runtime.py", 'os.environ.get("LMSTUDIO_PORT", "1234")'),
     "ollama": ("ollama/start.sh", 'OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"'),
     "ollama-mlx": ("ollama/start.sh", 'OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"'),
     "ds4": ("ds4/lib.sh", 'DS4_PORT="${DS4_PORT:-8023}"'),

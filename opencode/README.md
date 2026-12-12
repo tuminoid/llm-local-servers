@@ -30,7 +30,6 @@ in `generate.py`.
 | -- | -- | -- |
 | `vllm-metal` | [vllm-metal/opencode.json](vllm-metal/opencode.json) | `reasoning` |
 | `splash` | [splash/opencode.json](splash/opencode.json) | `reasoning` |
-| `lmstudio` | [lmstudio/opencode.json](lmstudio/opencode.json) | `reasoning_content` |
 | `ollama` | [ollama/opencode.json](ollama/opencode.json) | not declared |
 | `ollama-mlx` | [ollama-mlx/opencode.json](ollama-mlx/opencode.json) | not declared |
 | `ds4` | [ds4/opencode.json](ds4/opencode.json) | `reasoning_content` |
@@ -48,8 +47,7 @@ in `generate.py`.
   [docs/hardware/](../docs/hardware/) list which configs run on which hardware.
 - The id is `VLLM_SERVED_NAME`, the `OLLAMA_MODEL` tag, the
   `SPLASH_MODEL_REPO` repository, `DS4_SERVED_NAME`,
-  `KAPITSA_SERVED_NAME`, or for LM Studio the config
-  name.
+  or `KAPITSA_SERVED_NAME`.
   Configs that share a served id become one model, with the smaller
   context.
 - The display name is derived from the config name.
