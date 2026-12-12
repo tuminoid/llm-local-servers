@@ -34,7 +34,7 @@ OLLAMA_KV_CACHE_TYPE="${OLLAMA_KV_CACHE_TYPE:-}"
 OLLAMA_RUNTIME_VERSION="${OLLAMA_RUNTIME_VERSION:-}"
 OLLAMA_CACHE_RAM="${OLLAMA_CACHE_RAM:-}"
 
-# shellcheck source=models/mimo-v2.6-flash-q2ks.conf disable=SC1091
+# shellcheck source=models/nemotron-3.5-bolt-74b-a9b-q3kxl.conf disable=SC1091
 source "${CONF_FILE}"
 
 # Per-profile managed runtime pin. lib.sh takes OLLAMA_VERSION from the root
