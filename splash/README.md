@@ -53,7 +53,7 @@ Defaults are in `runtime.py`; the memory ceiling starts from the conf's
 | Setting | Purpose |
 | -- | -- |
 | `SPLASH_HOST` | Bind address; a non-loopback address requires `SPLASH_API_KEY` |
-| `SPLASH_PORT` | Separate from Ollama and vLLM-Metal |
+| `SPLASH_PORT` | Separate from the other runtimes' ports |
 | `SPLASH_MAX_MEMORY` | Native engine memory ceiling, including weights, KV and cached states |
 | `SPLASH_REQUEST_TIMEOUT` | Allows the dense model's four-way deep prefills to complete |
 | `SPLASH_START_TIMEOUT` | Readiness deadline in seconds |
@@ -103,11 +103,10 @@ the model's default thinking behavior.
 An explicit `AUDIT_BENCH_REASONING_EFFORT=none` control is recorded in
 the result and changes the operating point.
 Both shared profiles are available through `AUDIT_BENCH_PROFILE`.
-With the repository's laptop power gate, which lives in `vllm-metal/` and
-works for any runtime:
+With the repository's laptop power gate, which works for any runtime:
 
 ```bash
-AUDIT_BENCH_GATE_CMD=vllm-metal/battery-gate.sh \
+AUDIT_BENCH_GATE_CMD=battery-gate.sh \
   make splash-bench MODEL=qwen3.6-35b-a3b
 ```
 

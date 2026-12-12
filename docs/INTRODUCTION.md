@@ -146,8 +146,8 @@ Ollama offers no server-side override for that pick, so the defaults stay.
 ## Fitting math on a real host
 
 macOS gives the GPU a recommended working-set limit below physical RAM
-(~106 GiB on a 128 GB M5 Max). The vLLM-Metal launcher plans the whole
-footprint up front:
+(~106 GiB on a 128 GB M5 Max). A planning runtime such as vLLM-Metal works
+out the whole footprint up front:
 
 ```text
 need = weights + ~5 GiB engine overhead + slots x context x KV rate
@@ -255,7 +255,7 @@ Alternatives, roughly in order of preference for this fleet:
 3. **Cut the cost of depth instead of raising the ceiling.** Automatic
    prefix caching does not extend context, but it makes a growing
    conversation affordable: a 15k shared prefix went from 4.09 s to
-   0.11 s to first token on vLLM-Metal (vllm-metal/BENCHMARKS.md).
+   0.11 s to first token on vLLM-Metal.
 4. **Choose a cheaper KV architecture.** A model at 20 KiB/token
    affords far more real depth than one at 64 KiB/token, with no
    scaling at all.

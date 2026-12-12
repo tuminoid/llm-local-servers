@@ -2,9 +2,6 @@
 .PHONY: audit-bench-check
 .PHONY: ollama-model-check ollama-install ollama-start ollama-pull
 .PHONY: ollama-stop ollama-status ollama-logs ollama-bench ollama-capability
-.PHONY: vllm-metal-model-check vllm-metal-install vllm-metal-pull
-.PHONY: vllm-metal-start vllm-metal-stop vllm-metal-status vllm-metal-logs
-.PHONY: vllm-metal-bench vllm-metal-capability
 .PHONY: splash-model-check splash-install splash-pull splash-start splash-stop
 .PHONY: splash-status splash-logs splash-bench splash-capability
 .PHONY: ds4-model-check ds4-install ds4-pull ds4-start ds4-stop ds4-status ds4-logs
@@ -82,17 +79,6 @@ export HF_HUB_VERSION
 # fails naming every one missing from PATH.
 require = missing=; for t in $(1); do command -v $$t >/dev/null 2>&1 || missing="$$missing $$t"; done; \
 	test -z "$$missing" || { echo "error: missing required tool(s):$$missing" >&2; exit 1; };
-
-VLLM_METAL_DIR := vllm-metal
-# vLLM-Metal runs on Apple Silicon only. The plugin paired with the prebuilt
-# vLLM macOS arm64 wheel of the same version; the plugin wheel pins an exact
-# mlx (ABI-locked), an mlx-lm git SHA and a Transformers range. Digests match
-# the GitHub release assets and are verified by install.sh. The plugin loads
-# the HF processor at startup, so confs pin processor-compatible revisions.
-VLLM_METAL_VERSION ?= 0.31.0
-VLLM_METAL_WHEEL_SHA256 ?= e2ab31296f8c42d8b65c8d5f5490f160087d1070178444870a5672e44aaacf6e
-VLLM_METAL_VLLM_VERSION ?= 0.31.0
-VLLM_METAL_VLLM_WHEEL_SHA256 ?= 21378516a51ff15029f71168e827b94660e21b39484eb52277166f01ac7dd686
 
 SPLASH_DIR := splash
 DS4_DIR := ds4
@@ -172,9 +158,6 @@ help:
 	@echo "        MLX:"
 	@$(call print_names,$(ollama_mlx),1)
 	@echo ""
-	@echo "    vllm-metal  vLLM-Metal on Apple Silicon, port 8021"
-	@$(call print_models,$(VLLM_METAL_DIR))
-	@echo ""
 	@echo "    splash      Splash on Apple Silicon M3+, port 8022"
 	@$(call print_models,$(SPLASH_DIR))
 	@echo ""
@@ -188,7 +171,7 @@ help:
 # Every local runtime's server and model lines, one after another; a failing
 # one does not hide the rest, but fails the target.
 status:
-	@rc=0; for r in vllm-metal splash ollama ds4 kapitsa; do \
+	@rc=0; for r in splash ollama ds4 kapitsa; do \
 		echo "== $$r"; out="$$($(MAKE) --no-print-directory $$r-status)" || rc=1; \
 		printf '%s\n' "$$out" | grep -E '^(server|model): '; \
 	done; exit $$rc
@@ -221,7 +204,7 @@ markdownlint:
 
 pycompile:
 	@$(call require,python3)
-	@python3 -m compileall -q $(OLLAMA_DIR) $(VLLM_METAL_DIR) $(SPLASH_DIR) \
+	@python3 -m compileall -q $(OLLAMA_DIR) $(SPLASH_DIR) \
 		$(KAPITSA_DIR) $(DS4_DIR) opencode tests
 
 # --- Test ---
@@ -318,61 +301,6 @@ ollama-capability: ollama-model-check audit-bench-check
 	@$(call require,python3)
 	@$(CAPABILITY_ENV) PYTHONPATH="$(AUDIT_BENCH_SRC)" \
 		python3 ./$(OLLAMA_DIR)/capability.py $(MODEL)
-
-# --- vLLM-Metal (Apple Silicon) ---
-#
-# The official vLLM plugin serving MLX-format models on Metal, loopback port
-# 8021. Pinned release; see vllm-metal/AGENTS.md.
-vllm-metal-model-check:
-	@test -n "$(MODEL)" || { \
-		echo "error: set MODEL=<name>" >&2; \
-		echo "available:" >&2; \
-		echo "  $(patsubst $(VLLM_METAL_DIR)/models/%.conf,%,$(wildcard $(VLLM_METAL_DIR)/models/*.conf))" >&2; \
-		exit 1; }
-	@test -f "$(VLLM_METAL_DIR)/models/$(MODEL).conf" || { \
-		echo "error: no such vLLM-Metal model config: $(MODEL)" >&2; \
-		echo "MODEL names models/<name>.conf, not the served model ID" >&2; \
-		echo "available:" >&2; \
-		echo "  $(patsubst $(VLLM_METAL_DIR)/models/%.conf,%,$(wildcard $(VLLM_METAL_DIR)/models/*.conf))" >&2; \
-		exit 1; }
-
-vllm-metal-install:
-	@$(call require,curl)
-	@VLLM_METAL_VERSION=$(VLLM_METAL_VERSION) \
-		VLLM_METAL_WHEEL_SHA256=$(VLLM_METAL_WHEEL_SHA256) \
-		VLLM_METAL_VLLM_VERSION=$(VLLM_METAL_VLLM_VERSION) \
-		VLLM_METAL_VLLM_WHEEL_SHA256=$(VLLM_METAL_VLLM_WHEEL_SHA256) \
-		./$(VLLM_METAL_DIR)/install.sh
-
-vllm-metal-pull: vllm-metal-model-check
-	@./$(VLLM_METAL_DIR)/pull.sh $(MODEL)
-
-vllm-metal-start: vllm-metal-model-check
-	@VLLM_METAL_VERSION=$(VLLM_METAL_VERSION) \
-		VLLM_METAL_VLLM_VERSION=$(VLLM_METAL_VLLM_VERSION) \
-		./$(VLLM_METAL_DIR)/run.sh $(MODEL)
-
-vllm-metal-stop:
-	@./$(VLLM_METAL_DIR)/stop.sh
-
-vllm-metal-status:
-	@$(call require,curl python3)
-	@./$(VLLM_METAL_DIR)/status.sh
-
-vllm-metal-logs:
-	@tail -f "$${XDG_STATE_HOME:-$${HOME}/.local/state}/vllm-metal/server.log"
-
-vllm-metal-bench: vllm-metal-model-check audit-bench-check
-	@$(call require,python3)
-	@VLLM_METAL_VERSION=$(VLLM_METAL_VERSION) \
-		VLLM_METAL_VLLM_VERSION=$(VLLM_METAL_VLLM_VERSION) \
-		$(AUDIT_BENCH_ENV) PYTHONPATH="$(AUDIT_BENCH_SRC)" \
-		./$(VLLM_METAL_DIR)/bench.py $(MODEL)
-
-vllm-metal-capability: vllm-metal-model-check audit-bench-check
-	@$(call require,python3)
-	@$(CAPABILITY_ENV) PYTHONPATH="$(AUDIT_BENCH_SRC)" \
-		python3 ./$(VLLM_METAL_DIR)/capability.py $(MODEL)
 
 # --- Splash (Apple Silicon M3+) ---
 

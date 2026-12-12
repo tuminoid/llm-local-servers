@@ -28,7 +28,6 @@ in `generate.py`.
 
 | Provider | Config | Reasoning field |
 | -- | -- | -- |
-| `vllm-metal` | [vllm-metal/opencode.json](vllm-metal/opencode.json) | `reasoning` |
 | `splash` | [splash/opencode.json](splash/opencode.json) | `reasoning` |
 | `ollama` | [ollama/opencode.json](ollama/opencode.json) | not declared |
 | `ollama-mlx` | [ollama-mlx/opencode.json](ollama-mlx/opencode.json) | not declared |
@@ -45,9 +44,8 @@ in `generate.py`.
   runner, so they are `ollama-mlx` models and stay off `ollama`, which lists
   the GGUF configs. The hardware pages under
   [docs/hardware/](../docs/hardware/) list which configs run on which hardware.
-- The id is `VLLM_SERVED_NAME`, the `OLLAMA_MODEL` tag, the
-  `SPLASH_MODEL_REPO` repository, `DS4_SERVED_NAME`,
-  or `KAPITSA_SERVED_NAME`.
+- The id is the `OLLAMA_MODEL` tag, the `SPLASH_MODEL_REPO` repository,
+  `DS4_SERVED_NAME` or `KAPITSA_SERVED_NAME`.
   Configs that share a served id become one model, with the smaller
   context.
 - The display name is derived from the config name.
@@ -59,5 +57,5 @@ in `generate.py`.
   the config's tool expectation.
 - Ollama entries declare no reasoning, because the capability check
   verifies Ollama reasoning only on its native API.
-- `<PREFIX>_REASONING_EFFORTS` in a config, such as `VLLM_REASONING_EFFORTS`,
+- `<PREFIX>_REASONING_EFFORTS` in a config, such as `SPLASH_REASONING_EFFORTS`,
   becomes `reasoningEffort` variants on an entry that declares reasoning.

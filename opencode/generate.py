@@ -23,7 +23,6 @@ OUTPUT_CAP = 131072
 # response field reasoning streams in. Ollama's reasoning is verified only on
 # its native API, so its entries declare none.
 RUNTIMES = {
-    "vllm-metal": ("VLLM_SERVED_NAME", "VLLM_MAX_LEN", "VLLM", "reasoning"),
     "splash": ("SPLASH_MODEL_REPO", "SPLASH_MAX_LEN", "SPLASH", "reasoning"),
     "ollama": ("OLLAMA_MODEL", "OLLAMA_CONTEXT_LENGTH", "OLLAMA", None),
     "ds4": ("DS4_SERVED_NAME", "DS4_CTX", "DS4", "reasoning_content"),
@@ -35,7 +34,6 @@ RUNTIMES = {
 # tags to its MLX runner, so those profiles are their own provider and stay
 # off the GGUF one.
 PROVIDERS = {
-    "vllm-metal": ("vllm-metal", "vLLM-Metal", "http://127.0.0.1:8021/v1", None),
     "splash": ("splash", "Splash", "http://127.0.0.1:8022/v1", None),
     "ollama": ("ollama", "Ollama", "http://127.0.0.1:11434/v1", "gguf"),
     "ollama-mlx": ("ollama", "Ollama MLX", "http://127.0.0.1:11434/v1",

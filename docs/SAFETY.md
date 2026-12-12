@@ -16,11 +16,6 @@ an offline audit of a client's codebase.
   never downloads, so serving works with the network off once the pull is
   done.
 - Telemetry, as checked on 2026-12-05:
-  - vLLM's anonymous usage statistics (hardware, model architecture and
-    engine settings, never prompts) are sent from its CUDA and XPU workers
-    only. The vLLM-Metal plugin runs its own worker, which does not report,
-    and no vLLM-Metal run here has written the local copy vLLM keeps of each
-    report. The launcher sets `VLLM_NO_USAGE_STATS=1` regardless.
   - The Ollama launcher sets `OLLAMA_NO_CLOUD=1`, which turns off Ollama's
     cloud models.
   - No telemetry is known for Splash, ds4 or Kapitsa; this repository has

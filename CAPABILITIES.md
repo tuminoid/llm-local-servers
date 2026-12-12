@@ -46,10 +46,6 @@ make ollama-pull MODEL=<profile>
 make ollama-capability MODEL=<profile>
 make ollama-stop
 
-make vllm-metal-start MODEL=<profile>
-make vllm-metal-capability MODEL=<profile>
-make vllm-metal-stop
-
 make splash-start MODEL=<profile>
 make splash-capability MODEL=<profile>
 make splash-stop

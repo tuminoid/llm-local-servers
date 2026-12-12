@@ -15,7 +15,6 @@ spec.loader.exec_module(generate)
 
 # Where each provider's port is the launcher's default.
 PORTS = {
-    "vllm-metal": ("vllm-metal/start.sh", 'VLLM_PORT="${VLLM_PORT:-8021}"'),
     "splash": ("splash/runtime.py", 'os.environ.get("SPLASH_PORT", "8022")'),
     "ollama": ("ollama/start.sh", 'OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"'),
     "ollama-mlx": ("ollama/start.sh", 'OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"'),
@@ -30,7 +29,7 @@ ENTRY = {"name": "Qwen3.8 27B", "tool_call": True,
 class OpencodeConfigTest(unittest.TestCase):
     def test_committed_files_are_current(self):
         # An exported model variable must not reach the output.
-        with mock.patch.dict(os.environ, {"VLLM_MAX_LEN": "4096"}):
+        with mock.patch.dict(os.environ, {"SPLASH_MAX_LEN": "4096"}):
             expected = generate.files()
         committed = {path.relative_to(generate.OUT).as_posix(): path.read_text()
                      for path in generate.OUT.rglob("*.json")}

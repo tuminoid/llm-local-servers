@@ -47,7 +47,7 @@ What this means in practice:
 - Repeated-prefix reuse matters because audit clients resend the whole
   growing conversation every step. Trading a flat decode percentage for
   a large warm-prefix prefill win is the correct trade for this
-  workload (see the qwen3.6 vLLM-Metal APC decision).
+  workload.
 - Linear context filling, small-context benchmarks, and synthetic
   decode-only leaderboards are diagnostics at best. Do not tune for
   them, do not select models by them, and do not present them as
@@ -58,7 +58,6 @@ What this means in practice:
 | Directory | Runtime | Targets |
 | -- | -- | -- |
 | `ollama/` | Ollama native and OpenAI-compatible server | `ollama-{install,pull,start,stop,status,logs,bench,capability}` |
-| `vllm-metal/` | vLLM-Metal plugin server on Apple Silicon | `vllm-metal-{install,pull,start,stop,status,logs,bench,capability}` |
 | `splash/` | Splash native Metal server on Apple Silicon M3+ | `splash-{install,pull,start,stop,status,logs,bench,capability}` |
 | `ds4/` | ds4 (DwarfStar) native Metal server for large MoE models; interactive use | `ds4-{install,pull,start,stop,status,logs,bench,capability}` |
 | `kapitsa/` | Kapitsa native Metal server for DiffuSpace's Clover block-diffusion MoE | `kapitsa-{install,pull,start,stop,status,logs,bench,capability}` |
@@ -179,9 +178,10 @@ about the current pin, which would go stale at the next bump.
 A launcher must degrade rather than fail when an optional host capability
 is missing. Probe for the capability and pick a working fallback.
 
-Concretely: the vLLM-Metal launcher derives its memory budget and admitted
-slots from the Mac's unified memory (`sysctl hw.memsize`), so one copy of the
-scripts serves any Mac with no per-host branch. Hardcoding the large-machine
+Concretely: the ds4 launcher compares the model's resident size with the
+Mac's unified memory (`sysctl hw.memsize`) and streams the weights from SSD
+when they would not fit, so one copy of the scripts serves any Mac with no
+per-host branch. Hardcoding the large-machine
 path makes the scripts fail at load on any Mac that cannot take it.
 
 The corollary is that a model config must stay portable -- model facts only,
