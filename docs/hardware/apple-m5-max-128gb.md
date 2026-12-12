@@ -150,11 +150,10 @@ Not ranked:
   structural twin; `qwen4-35b-a3b` and `inkling-2-mini` with their own.
   Qwen4's template thinks adaptively: most tool steps stream no reasoning.
 - `clover-35b-a3b` decodes self-speculatively on Kapitsa.
-- ds4 serves `qwen3.8-flash-next` for interactive use (below).
 
-Sessions, by runtime: Splash 1.8.0 on 2026-12-10/11, ds4 `0aaea5a` on
-2026-12-10, Ollama 0.40.19 and Kapitsa 0.2.36 on 2026-12-11, vLLM-Metal
-0.31.0 on 2026-12-11/12, all on llm-audit-bench 4.0.0 and macOS 27.2.1.
+Sessions, by runtime: Splash 1.8.0 on 2026-12-10/11, Ollama 0.40.19 and
+Kapitsa 0.2.36 on 2026-12-11, vLLM-Metal 0.31.0 on 2026-12-11/12, all on
+llm-audit-bench 4.0.0 and macOS 27.2.1.
 
 ## Interactive profiles
 
@@ -166,7 +165,6 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | Profile | Runtime | Tier | Sessions/h by streams | Measured |
 | -- | -- | -- | -- | -- |
 | `glm5.3-flash-q2` | ds4 | MoE | 1x 4.86 | 2026-11-26 |
-| `qwen3.8-flash-next-q4` | ds4 | MoE | 1x 7.80 | 2026-12-10 |
 | `granite4.2-30b-4bit` | vLLM-Metal | dense | 1x 1.08, 2x 1.63 | 2026-12-11 |
 
 <details>
@@ -175,7 +173,6 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | Profile | Model | Engine | Context | Slots | KV pool | Complete |
 | -- | -- | -- | --: | --: | --: | -- |
 | `glm5.3-flash-q2` | `glm-5.3-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 2/2 |
-| `qwen3.8-flash-next-q4` | `qwen3.8-flash-next` | ds4, Metal | 524,288 | 1 | 524,288 | 8/8 |
 | `granite4.2-30b-4bit` | `granite-4.2-30b-mlx` | vLLM, MLX | 131,072 | 5 | 331,584 | 1x 7/8, 2x 11/12 |
 
 </details>
@@ -186,7 +183,6 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | Profile | Out tok/session | Prefill tok/s | Report decode tok/s | pp512 / tg128 |
 | -- | --: | --: | --: | -- |
 | `glm5.3-flash-q2` | 2,558 | 365.6 | 26.9 | 352 / 35.1 |
-| `qwen3.8-flash-next-q4` | 24,414 | 1,247.1 | 65.8 | -- |
 | `granite4.2-30b-4bit` | 33,708 | 356.2 | 11.3 | 853 / 30.4 |
 
 </details>
@@ -197,16 +193,12 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | Profile | Session JSON |
 | -- | -- |
 | `glm5.3-flash-q2` | `20261126T215646.522189+0000_ds4_glm5-3-flash-q2_session.json` |
-| `qwen3.8-flash-next-q4` | `20261210T222708.608919+0000_ds4_qwen3-8-flash-next-q4_session.json` |
 | `granite4.2-30b-4bit` | `20261211T154618.571737+0000_vllm-metal_granite4-2-30b-4bit_session.json` |
 
 </details>
 
 <!-- /results:interactive -->
 
-- `qwen3.8-flash-next-q4` on ds4 runs at 524,288 (YaRN); 76-81% of each
-  session's prompt tokens come from cache, against about 90% on Splash,
-  because ds4 cannot rewind its live state to a shared prefix.
 - ds4 `deepseek-v4-flash-q2` and `deepseek-v4.1-flash-q2` have no
   session; their capability rows are below.
 - The `glm5.3-flash-q2` rate is an AuditBench v3 session (2026-11-26), not
@@ -240,7 +232,6 @@ row's live model identity matched its config's pin.
 | Splash | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `qwen4-35b-a3b` | passed | 34 of 36; fitness 7 of 8 | none | sound 7 of 7 |
 | Splash | `ornith1.5-122b` | failed (clean_rate) | 15 of 19; fitness 8 of 8 | none | not scored |
-| ds4 | `qwen3.8-flash-next-q4` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.64 [+0.28, +0.85]; sound 8 of 8 |
 | vLLM-Metal | `granite4.2-30b-4bit` | passed | 36 of 36; fitness 8 of 8 | none | +0.57 [+0.21, +0.79]; sound 8 of 8 |
 | ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 6 of 7 |
 | ds4 | `deepseek-v4.1-flash-q2` | passed | 34 of 36; fitness 8 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 8 of 8 |
@@ -265,7 +256,6 @@ row's live model identity matched its config's pin.
 | `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-10 | `20261210T083338.011396+0000_splash_qwen3-8-flash-next-iq3s.json` |
 | `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-10 | `20261210T055220.683188+0000_splash_qwen4-35b-a3b.json` |
 | `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-11 | `20261211T054210.002640+0000_splash_ornith1-5-122b.json` |
-| `qwen3.8-flash-next-q4` | yes | `d600fe1a43d2` | 2026-12-10 | `20261210T222659.828612+0000_ds4_qwen3-8-flash-next-q4.json` |
 | `granite4.2-30b-4bit` | yes | `d3f143b44006` | 2026-11-19 | `20261119T175225.897910+0000_vllm-metal_granite4-2-30b-4bit.json` |
 | `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-11-20 | `20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json` |
 | `deepseek-v4.1-flash-q2` | no | `9dcee51692e6` | 2026-11-22 | `20261122T023508.810868+0000_ds4_deepseek-v4-1-flash-q2.json` |

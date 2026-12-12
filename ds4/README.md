@@ -14,8 +14,8 @@ JSON schema: ds4 does not implement `response_format`.
 
 ```bash
 make ds4-install                              # clone and build the pinned commit
-make ds4-pull MODEL=qwen3.8-flash-next-q4     # pinned GGUF into the HF cache
-make ds4-start MODEL=qwen3.8-flash-next-q4    # loopback only
+make ds4-pull MODEL=deepseek-v4.1-flash-q2    # pinned GGUF into the HF cache
+make ds4-start MODEL=deepseek-v4.1-flash-q2   # loopback only
 make ds4-status
 make ds4-stop
 ```
@@ -29,7 +29,7 @@ diagnosis only.
 
 From opencode, use the `ds4` provider in
 [opencode/ds4/opencode.json](../opencode/ds4/opencode.json); the model id
-is the served name, for example `ds4/qwen3.8-flash-next`.
+is the served name, for example `ds4/deepseek-v4.1-flash`.
 
 ## Knobs
 
