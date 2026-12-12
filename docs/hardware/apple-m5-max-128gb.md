@@ -78,7 +78,6 @@ Not ranked:
 | -- | -- | --: | -- |
 | `qwen3.6-35b-a3b-mlx` | LM Studio | 16.05 @1x | measured under audit-v2; re-measure |
 | `qwen3.8-27b-mlx` | LM Studio | -- | Capability Check failed (clean_rate) |
-| `mimo-v2.6-flash-q2ks` | Ollama | 5.38 @1x | measured under audit-v2; re-measure |
 | `ornith1.5-122b` | Splash | 11.87 @1x | Capability Check failed (clean_rate) |
 
 <details>
@@ -102,7 +101,6 @@ Not ranked:
 | `qwen3.8-27b-splash` | `qwen3.8-27b-splash` | Splash | 262,144 | 1 | 262,144 | 8/8 |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | `nemotron-3.5-bolt:74b-a9b-q3kxl` | llama.cpp | 262,144 | 1 | 262,144 allocated | 8/8 |
 | `qwen3.6-35b-a3b-mlx` | `qwen3.6-35b-a3b-mlx` | MLX | 262,144 | 4 | 1,048,576 | 1x 2/2, 2x 3/4 |
-| `mimo-v2.6-flash-q2ks` | `mimo-v2.6-flash:q2_k_s` | llama.cpp | 262,144 | 1 | 262,144 allocated | 2/2 |
 | `ornith1.5-122b` | `ornith-ai/Ornith-1.5-122B-MLX-4bit` | Splash | 262,144 | 4 | 1,974,272 | 1x 2/2, 2x 4/4 |
 
 </details>
@@ -128,7 +126,6 @@ Not ranked:
 | `qwen3.8-27b-splash` | 23,960 | -- | 79.2 | -- |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | 16,850 | 908.8 | 38.1 | -- |
 | `qwen3.6-35b-a3b-mlx` | 4,440 | -- | 71.6 | 2,754 / 148.8 |
-| `mimo-v2.6-flash-q2ks` | 3,663 | 316.0 | 23.5 | -- |
 | `ornith1.5-122b` | 6,254 | 744.2 | 73.5 | 1,807 / 170.1 |
 
 </details>
@@ -154,7 +151,6 @@ Not ranked:
 | `qwen3.8-27b-splash` | `20261211T125826.718844+0000_lmstudio_qwen3-8-27b-splash_session.json` |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | `20261211T104551.080273+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json` |
 | `qwen3.6-35b-a3b-mlx` | `20261125T013213.017922+0000_lmstudio_qwen3-6-35b-a3b-mlx_session.json` |
-| `mimo-v2.6-flash-q2ks` | `20261203T114800.576260+0000_ollama_mimo-v2-6-flash-q2ks_session.json` |
 | `ornith1.5-122b` | `20261031T125002.145677+0000_splash_ornith1-5-122b_session.json` |
 
 </details>
@@ -176,9 +172,6 @@ Not ranked:
   noncanonical by design. It has no v4 session: LM Studio had selected
   mlx-llm 1.16.0 over the pinned 1.14.0, which returns exact counts, and
   the allowance failed its warmup.
-- Ollama `mimo-v2.6-flash-q2ks` has no v4 session: it held 4-6 GiB
-  available through its first session's decode and crossed the 4 GiB
-  memory guard.
 
 Sessions, by runtime: Splash 1.8.0 on 2026-12-10/11, ds4 `0aaea5a` on
 2026-12-10, Ollama 0.40.19, LM Studio 0.4.25+1 (Splash engine 1.3.0) and
@@ -278,7 +271,6 @@ row's live model identity matched its config's pin.
 | Splash | `qwen4-35b-a3b` | passed | 34 of 36; fitness 7 of 8 | none | sound 7 of 7 |
 | LM Studio | `qwen3.6-35b-a3b-mlx` | passed | 36 of 36; fitness 8 of 8 | thinking off untested; schema ignored (broken) | sound 8 of 8 |
 | LM Studio | `qwen3.8-27b-mlx` | failed (clean_rate) | 24 of 31; fitness 7 of 8 | thinking off untested; schema ignored (broken) | not scored |
-| Ollama | `mimo-v2.6-flash-q2ks` | passed | 33 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `ornith1.5-122b` | failed (clean_rate) | 15 of 19; fitness 8 of 8 | none | not scored |
 | ds4 | `qwen3.8-flash-next-q4` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.64 [+0.28, +0.85]; sound 8 of 8 |
 | vLLM-Metal | `granite4.2-30b-4bit` | passed | 36 of 36; fitness 8 of 8 | none | +0.57 [+0.21, +0.79]; sound 8 of 8 |
@@ -309,7 +301,6 @@ row's live model identity matched its config's pin.
 | `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-10 | `20261210T055220.683188+0000_splash_qwen4-35b-a3b.json` |
 | `qwen3.6-35b-a3b-mlx` | yes | `38740b847e4c` | 2026-11-20 | `20261120T170233.333159+0000_lmstudio_qwen3-6-35b-a3b-mlx.json` |
 | `qwen3.8-27b-mlx` | yes | `10c35caafbb8` | 2026-11-20 | `20261120T185445.662511+0000_lmstudio_qwen3-8-27b-mlx.json` |
-| `mimo-v2.6-flash-q2ks` | yes | `aecb7b7e21a4` | 2026-12-03 | `20261203T114741.830629+0000_ollama_mimo-v2-6-flash-q2ks.json` |
 | `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-11 | `20261211T054210.002640+0000_splash_ornith1-5-122b.json` |
 | `qwen3.8-flash-next-q4` | yes | `d600fe1a43d2` | 2026-12-10 | `20261210T222659.828612+0000_ds4_qwen3-8-flash-next-q4.json` |
 | `granite4.2-30b-4bit` | yes | `d3f143b44006` | 2026-11-19 | `20261119T175225.897910+0000_vllm-metal_granite4-2-30b-4bit.json` |

@@ -78,7 +78,7 @@ llama.cpp a GPU-fit margin; the values are in `start.sh`. For a quick
 allocation check without the throughput workloads:
 
 ```bash
-make ollama-bench MODEL=mimo-v2.6-flash-q2ks OLLAMA_BENCH_LOAD_ONLY=1
+make ollama-bench MODEL=nemotron-3.5-bolt-74b-a9b-q3kxl OLLAMA_BENCH_LOAD_ONLY=1
 ```
 
 ## Using it from opencode
