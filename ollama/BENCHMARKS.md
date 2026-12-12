@@ -4,7 +4,7 @@ Investigations and dated evidence behind the script-managed Ollama
 deployments. Current results are on the hardware pages, linked from the
 [README](../README.md#results-by-hardware). Every measurement section here
 is AuditBench v1 or older, or exploratory, and dated; none is comparable with
-AuditBench v3. The Apple operating-point tables use the retired
+AuditBench v4. The Apple operating-point tables use the retired
 runtime-specific harness.
 
 ## Apple M5 Max

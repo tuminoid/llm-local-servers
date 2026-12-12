@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run AuditBench v3 against the vLLM-Metal server."""
+"""Run AuditBench v4 against the vLLM-Metal server."""
 
 import json
 import os

@@ -14,7 +14,7 @@ in [README.md](README.md); shared server conventions live in
 | `run.sh` | Detached launcher and API readiness wait |
 | `pull.sh` | Model pull through the running server |
 | `status.sh` | API allocation, CPU/GPU split, RAM, and per-process footprint report |
-| `bench.py` | Ollama adapter, live artifact identity and effective-slot guards for shared AuditBench v3 |
+| `bench.py` | Ollama adapter, live artifact identity and effective-slot guards for shared AuditBench v4 |
 | `capability.py` | Native Ollama adapter for the shared Capability Check |
 | `stop.sh` | Recorded-process-group teardown and release check |
 | `models/*.conf` | Portable model facts |
