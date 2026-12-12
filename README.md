@@ -8,9 +8,7 @@ The workload everything is tuned for is deep-context security-audit calls;
 [AGENTS.md](AGENTS.md) states the mission and the invariants.
 
 Each hardware keeps the best provider per model: one runtime, chosen by
-Capability Check v3 and then the AuditBench session rate. LM Studio is kept
-beside it as the entry-level option, since it installs cleanly on every
-platform.
+Capability Check v3 and then the AuditBench session rate.
 
 Serving performance is measured with AuditBench v4, and engine and model
 compatibility (API semantics and clean audit-shaped work) is gated with

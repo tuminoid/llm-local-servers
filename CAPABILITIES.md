@@ -54,10 +54,6 @@ make splash-start MODEL=<profile>
 make splash-capability MODEL=<profile>
 make splash-stop
 
-make lmstudio-start MODEL=<profile>
-make lmstudio-capability MODEL=<profile>
-make lmstudio-stop
-
 make kapitsa-start MODEL=<profile>
 make kapitsa-capability MODEL=<profile>
 make kapitsa-stop

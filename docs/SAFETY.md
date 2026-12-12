@@ -23,8 +23,6 @@ an offline audit of a client's codebase.
     report. The launcher sets `VLLM_NO_USAGE_STATS=1` regardless.
   - The Ollama launcher sets `OLLAMA_NO_CLOUD=1`, which turns off Ollama's
     cloud models.
-  - LM Studio is a desktop application with online features of its own
-    (updates, the model catalogue); its settings govern them.
   - No telemetry is known for Splash, ds4 or Kapitsa; this repository has
     not audited their binaries.
 
@@ -44,7 +42,7 @@ they or state derived from them can land:
 | Splash SSD cache | KV pages and states of cached prompts | an engine option, on with an automatic quota in Splash 1.7.6; not kept across restarts unless made persistent |
 | Kapitsa SSD prefix cache | cached prompt states | off by default |
 | `~/.local/state/auditbench/`, `.../capability-check/` | bench and check results | kept; their prompts are synthetic, never your code |
-| the client (opencode, LM Studio's chat) | conversations | per the client's own settings |
+| the client (opencode) | conversations | per the client's own settings |
 
 Delete ds4 checkpoints only with the server stopped.
 

@@ -7,8 +7,6 @@
 .PHONY: vllm-metal-bench vllm-metal-capability
 .PHONY: splash-model-check splash-install splash-pull splash-start splash-stop
 .PHONY: splash-status splash-logs splash-bench splash-capability
-.PHONY: lmstudio-model-check lmstudio-install lmstudio-pull lmstudio-start
-.PHONY: lmstudio-stop lmstudio-status lmstudio-logs lmstudio-bench lmstudio-capability
 .PHONY: ds4-model-check ds4-install ds4-pull ds4-start ds4-stop ds4-status ds4-logs
 .PHONY: ds4-bench ds4-capability
 .PHONY: kapitsa-model-check kapitsa-install kapitsa-pull kapitsa-start kapitsa-stop
@@ -76,7 +74,7 @@ CAPABILITY_ENV = CAPABILITY_TIMEOUT=$(CAPABILITY_TIMEOUT) \
 	CAPABILITY_TIME_LIMIT=$(CAPABILITY_TIME_LIMIT)
 
 # The hf CLI that pulls run through uv when the host has no hf of its own and
-# the runtime has no venv to take one from (ds4, LM Studio).
+# the runtime has no venv to take one from (ds4).
 HF_HUB_VERSION ?= 1.33.0
 export HF_HUB_VERSION
 
@@ -111,15 +109,6 @@ KAPITSA_ARCHIVE_SHA256 ?= c88e9eecad73dab17aa300aa6dfab4a4a3370bc06b8f44e04a3e69
 KAPITSA_SOURCE_COMMIT ?= fe6a17af95a58085dcea40f06764b893c2c58ec8
 export KAPITSA_VERSION KAPITSA_ARCHIVE_SHA256 KAPITSA_SOURCE_COMMIT
 KAPITSA_MODEL_CONF ?= $(KAPITSA_DIR)/models/$(MODEL).conf
-
-LMSTUDIO_DIR := lmstudio
-# The operator installs and updates the desktop app and its engines, so the pins
-# name the release measured here: bench and capability refuse any other, while
-# install and start report the drift and serve it.
-LMSTUDIO_VERSION ?= 0.4.25+1
-LMSTUDIO_SPLASH_ENGINE_VERSION ?= 1.3.0
-LMSTUDIO_MLX_ENGINE_VERSION ?= 1.14.0
-export LMSTUDIO_VERSION LMSTUDIO_SPLASH_ENGINE_VERSION LMSTUDIO_MLX_ENGINE_VERSION
 
 OLLAMA_DIR := ollama
 # Managed Ollama runtimes, all reviewed releases with the digest of the
@@ -195,14 +184,11 @@ help:
 	@echo "    kapitsa     Kapitsa on Apple Silicon, port 8024; pull converts what needs it"
 	@$(call print_models,$(KAPITSA_DIR))
 	@echo ""
-	@echo "    lmstudio    LM Studio, port 1234; install checks the user-installed app and engines"
-	@$(call print_models,$(LMSTUDIO_DIR))
-	@echo ""
 
 # Every local runtime's server and model lines, one after another; a failing
 # one does not hide the rest, but fails the target.
 status:
-	@rc=0; for r in vllm-metal splash lmstudio ollama ds4 kapitsa; do \
+	@rc=0; for r in vllm-metal splash ollama ds4 kapitsa; do \
 		echo "== $$r"; out="$$($(MAKE) --no-print-directory $$r-status)" || rc=1; \
 		printf '%s\n' "$$out" | grep -E '^(server|model): '; \
 	done; exit $$rc
@@ -236,7 +222,7 @@ markdownlint:
 pycompile:
 	@$(call require,python3)
 	@python3 -m compileall -q $(OLLAMA_DIR) $(VLLM_METAL_DIR) $(SPLASH_DIR) \
-		$(LMSTUDIO_DIR) $(KAPITSA_DIR) $(DS4_DIR) opencode tests
+		$(KAPITSA_DIR) $(DS4_DIR) opencode tests
 
 # --- Test ---
 
@@ -506,45 +492,6 @@ ds4-bench: ds4-model-check audit-bench-check
 ds4-capability: ds4-model-check audit-bench-check
 	@$(call require,python3)
 	@$(CAPABILITY_ENV) PYTHONPATH="$(AUDIT_BENCH_SRC)" python3 ./$(DS4_DIR)/capability.py $(MODEL)
-
-# --- LM Studio ---
-
-lmstudio-model-check:
-	@test -n "$(MODEL)" -a -f "$(LMSTUDIO_DIR)/models/$(MODEL).conf" || { \
-		echo "error: set MODEL to an LM Studio config name:" >&2; \
-		echo "  $(patsubst $(LMSTUDIO_DIR)/models/%.conf,%,$(wildcard $(LMSTUDIO_DIR)/models/*.conf))" >&2; \
-		exit 1; }
-
-lmstudio-install:
-	@$(call require,python3)
-	@python3 ./$(LMSTUDIO_DIR)/runtime.py install
-
-lmstudio-pull: lmstudio-model-check
-	@$(call require,python3)
-	@python3 ./$(LMSTUDIO_DIR)/runtime.py pull $(MODEL)
-
-lmstudio-start: lmstudio-model-check
-	@$(call require,python3)
-	@python3 ./$(LMSTUDIO_DIR)/runtime.py start $(MODEL)
-
-lmstudio-stop:
-	@$(call require,python3)
-	@python3 ./$(LMSTUDIO_DIR)/runtime.py stop
-
-lmstudio-status:
-	@$(call require,python3)
-	@python3 ./$(LMSTUDIO_DIR)/runtime.py status
-
-lmstudio-logs:
-	@tail -f "$${LMSTUDIO_STATE_DIR:-$${XDG_STATE_HOME:-$${HOME}/.local/state}/lmstudio}/server.log"
-
-lmstudio-bench: lmstudio-model-check audit-bench-check
-	@$(call require,python3)
-	@$(AUDIT_BENCH_ENV) PYTHONPATH="$(AUDIT_BENCH_SRC)" python3 ./$(LMSTUDIO_DIR)/bench.py $(MODEL)
-
-lmstudio-capability: lmstudio-model-check audit-bench-check
-	@$(call require,python3)
-	@$(CAPABILITY_ENV) PYTHONPATH="$(AUDIT_BENCH_SRC)" python3 ./$(LMSTUDIO_DIR)/capability.py $(MODEL)
 
 # --- All ---
 
