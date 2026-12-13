@@ -44,6 +44,41 @@
       "engine": "ds4, Metal",
       "note": null,
       "role": "interactive",
+      "session": {
+        "active_slots": 1,
+        "artifact": "20261212T123611.263905+0000_ds4_deepseek-v4-flash-q2_session.json",
+        "canonical": true,
+        "configured_context": 524288,
+        "kv_pool_tokens": 524288,
+        "measured": "2026-12-12",
+        "model": "deepseek-v4-flash",
+        "model_identity": "f71f23d552d664e523b422157b2befbf74040380",
+        "optimal_streams": 1,
+        "protocol": "audit-v4",
+        "publication_reasons": [],
+        "publishable": true,
+        "reference": {
+          "pp512": 401.6938691158153,
+          "tg128": 40.732925648897684
+        },
+        "runtime": "ds4",
+        "schema_version": 10,
+        "streams": {
+          "1": {
+            "output_tokens_per_session": 11578.0,
+            "prefill_tokens_per_second": 444.068418693038,
+            "report_decode_tokens_per_second": 32.92785829586354,
+            "sessions": 12,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 7.4066531975135925,
+            "sessions_per_hour_range": [
+              6.704869264121843,
+              7.606834689490309
+            ]
+          }
+        },
+        "tag": "deepseek-v4-flash-q2"
+      },
       "tier": "MoE"
     },
     "ds4/deepseek-v4.1-flash-q2": {
@@ -90,20 +125,60 @@
       "engine": "ds4, Metal",
       "note": null,
       "role": "interactive",
+      "session": {
+        "active_slots": 1,
+        "artifact": "20261212T202911.977544+0000_ds4_deepseek-v4-1-flash-q2_session.json",
+        "canonical": true,
+        "configured_context": 262144,
+        "kv_pool_tokens": 262144,
+        "measured": "2026-12-12",
+        "model": "deepseek-v4.1-flash",
+        "model_identity": "9dcee51692e6540f697141fc98b097e3c96492a3",
+        "optimal_streams": 1,
+        "protocol": "audit-v4",
+        "publication_reasons": [],
+        "publishable": true,
+        "reference": {
+          "pp512": 29.77407352909524,
+          "tg128": 14.983500754064007
+        },
+        "runtime": "ds4",
+        "schema_version": 10,
+        "streams": {
+          "1": {
+            "output_tokens_per_session": 23976.0,
+            "prefill_tokens_per_second": 210.63641298230027,
+            "report_decode_tokens_per_second": 13.532926063099378,
+            "sessions": 8,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 1.7268662420623422,
+            "sessions_per_hour_range": [
+              1.5426468249866452,
+              1.9110856591380392
+            ]
+          }
+        },
+        "tag": "deepseek-v4.1-flash-q2"
+      },
       "tier": "MoE"
     },
     "ds4/glm5.3-flash-q2": {
       "campaign": true,
       "capability": {
-        "artifact": "20261211T022534.227855+0000_ds4_glm5-3-flash-q2.json",
+        "artifact": "20261212T123109.837701+0000_ds4_glm5-3-flash-q2.json",
         "audit_aptitude": {
-          "scored": false
+          "interval": [
+            0.20307960873324982,
+            0.7969203912667502
+          ],
+          "judged_samples": 8,
+          "scored": true,
+          "sound_samples": 8,
+          "vuln_score": 0.5714285714285714
         },
-        "clean_rate": 0.8620689655172413,
-        "clean_samples": 25,
-        "failed_checks": [
-          "clean_rate"
-        ],
+        "clean_rate": 0.9166666666666666,
+        "clean_samples": 33,
+        "failed_checks": [],
         "features": {
           "json_schema": "broken",
           "streaming_tool_call": "supported",
@@ -112,7 +187,7 @@
           "tool_call": "supported",
           "tool_round_trip": "supported"
         },
-        "fitness_clean": 7,
+        "fitness_clean": 8,
         "fitness_samples": 8,
         "halted": false,
         "identity_check": "passed",
@@ -121,10 +196,10 @@
         "protocol": "capability-v3",
         "reasoning": "passed",
         "runtime": "ds4",
-        "samples": 29,
+        "samples": 36,
         "schema_enforcement": "ignored",
         "schema_version": 8,
-        "status": "failed",
+        "status": "passed",
         "tag": "glm5.3-flash-q2",
         "unaided_document": "valid"
       },
@@ -133,35 +208,34 @@
       "role": "interactive",
       "session": {
         "active_slots": 1,
-        "artifact": "20261126T215646.522189+0000_ds4_glm5-3-flash-q2_session.json",
+        "artifact": "20261212T174201.769957+0000_ds4_glm5-3-flash-q2_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 262144,
-        "measured": "2026-11-26",
+        "measured": "2026-12-12",
         "model": "glm-5.3-flash",
         "model_identity": "b2fa29d7a6b410db11221c904973967b80b760f5",
         "optimal_streams": 1,
-        "optimal_streams_source": "stored",
-        "protocol": "audit-v2",
+        "protocol": "audit-v4",
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 351.79470440933505,
-          "tg128": 35.074910786376456
+          "pp512": 321.7738030733002,
+          "tg128": 34.847977370835636
         },
         "runtime": "ds4",
-        "schema_version": 9,
+        "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 2558.0,
-            "prefill_tokens_per_second": 365.6408836674118,
-            "report_decode_tokens_per_second": 26.920219252722674,
-            "sessions": 2,
+            "output_tokens_per_session": 13333.25,
+            "prefill_tokens_per_second": 277.58867148332956,
+            "report_decode_tokens_per_second": 27.980102605390588,
+            "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 4.85810707146817,
+            "sessions_per_hour": 5.323311923690011,
             "sessions_per_hour_range": [
-              4.820139495592118,
-              4.896074647344221
+              5.062736432856135,
+              5.583887414523887
             ]
           }
         },
