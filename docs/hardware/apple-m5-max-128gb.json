@@ -1501,50 +1501,62 @@
         "unaided_document": "valid"
       },
       "engine": "Splash",
-      "note": null,
+      "note": "Measured at 929,792 context; serves 1,048,576 (operator).",
       "role": "audit",
       "session": {
         "active_slots": 4,
-        "artifact": "20261210T055251.566738+0000_splash_qwen4-35b-a3b_session.json",
+        "artifact": "20261213T090219.286930+0000_splash_qwen4-35b-a3b_session.json",
         "canonical": true,
-        "configured_context": 1048576,
+        "configured_context": 929792,
         "kv_pool_tokens": 3719168,
-        "measured": "2026-12-10",
+        "measured": "2026-12-13",
         "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
         "model_identity": "85a51187d937d87d799be9a10fa30732ee31432c",
-        "optimal_streams": 2,
+        "optimal_streams": 4,
         "protocol": "audit-v4",
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 4278.59922877523,
-          "tg128": 258.725573010178
+          "pp512": 4286.715113698638,
+          "tg128": 261.46426466944115
         },
         "runtime": "splash",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 21143.5,
-            "prefill_tokens_per_second": 4299.1670014343645,
-            "report_decode_tokens_per_second": 208.83476387939328,
-            "sessions": 12,
+            "output_tokens_per_session": 21497.25,
+            "prefill_tokens_per_second": 4262.584736634159,
+            "report_decode_tokens_per_second": 209.9195479301739,
+            "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 30.70192507804567,
+            "sessions_per_hour": 28.823003338146933,
             "sessions_per_hour_range": [
-              29.44049039801149,
-              34.08002717243342
+              28.74664237492983,
+              28.89936430136403
             ]
           },
           "2": {
-            "output_tokens_per_session": 20621.25,
-            "prefill_tokens_per_second": 3021.0666039299877,
-            "report_decode_tokens_per_second": 156.1020196589576,
+            "output_tokens_per_session": 20812.5,
+            "prefill_tokens_per_second": 2970.3684148683083,
+            "report_decode_tokens_per_second": 156.5233417797998,
             "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 42.54690021730819,
+            "sessions_per_hour": 43.883111688697745,
             "sessions_per_hour_range": [
-              39.74360860358305,
-              45.350191831033335
+              43.04575115214079,
+              44.7204722252547
+            ]
+          },
+          "4": {
+            "output_tokens_per_session": 19722.0,
+            "prefill_tokens_per_second": 1515.496763761746,
+            "report_decode_tokens_per_second": 127.24384677940486,
+            "sessions": 12,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 58.70305288625175,
+            "sessions_per_hour_range": [
+              51.918017147227886,
+              61.67543657698158
             ]
           }
         },

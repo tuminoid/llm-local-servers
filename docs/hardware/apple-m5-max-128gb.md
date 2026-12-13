@@ -56,7 +56,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | # | Profile | Runtime | Tier | Sessions/h | Range | 1x | Vuln score [95% CI] | Measured |
 | --: | -- | -- | -- | --: | -- | --: | -- | -- |
 | 1 | `qwen3.6-35b-a3b` | Splash | MoE | 76.33 @4x | 69.44-76.62 | 39.24 | +0.36 [+0.02, +0.60] | 2026-12-10 |
-| 2 | `qwen4-35b-a3b` | Splash | MoE | 42.55 @2x | 39.74-45.35 | 30.70 | +0.43 [+0.08, +0.67] | 2026-12-10 |
+| 2 | `qwen4-35b-a3b` | Splash | MoE | 58.70 @4x | 51.92-61.68 | 28.82 | +0.43 [+0.08, +0.67] | 2026-12-13 |
 | 3 | `flint-gguf` | Splash | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
 | =3 | `ornith1.5-35b-a3b` | Splash | MoE | 29.79 @2x | 28.77-32.35 | 28.99 | +0.64 [+0.28, +0.84] | 2026-12-10 |
 | =3 | `clover-35b-a3b` | Kapitsa | MoE | 29.23 @2x | 14.78-38.30 | 22.13 | +0.36 [+0.00, +0.62] | 2026-12-11 |
@@ -75,7 +75,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | Profile | Model | Engine | Context | Slots | KV pool | Complete |
 | -- | -- | -- | --: | --: | --: | -- |
 | `qwen3.6-35b-a3b` | `mlx-community/Qwen3.6-35B-A3B-4bit` | Splash | 262,144 | 4 | 4,382,720 | 1x 6/8, 2x 12/12, 4x 12/12 |
-| `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 1,048,576 | 4 | 3,719,168 | 1x 12/12, 2x 8/8 |
+| `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 929,792 | 4 | 3,719,168 | 1x 8/8, 2x 8/8, 4x 12/12 |
 | `flint-gguf` | `unsloth/flint-GGUF:UD-Q4_K_XL` | Splash | 262,144 | 4 | 2,810,272 | 1x 12/12, 2x 12/12, 4x 12/12 |
 | `ornith1.5-35b-a3b` | `ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` | Splash | 262,144 | 4 | 4,472,832 | 1x 8/8, 2x 12/12 |
 | `clover-35b-a3b` | `clover-35b-a3b` | Kapitsa, Metal | 262,144 | 4 | 4,367,951 | 1x 7/8, 2x 11/12, 4x 6/8 |
@@ -96,7 +96,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | Profile | Out tok/session | Prefill tok/s | Report decode tok/s | pp512 / tg128 |
 | -- | --: | --: | --: | -- |
 | `qwen3.6-35b-a3b` | 13,474 | 3,647.7 | 249.5 | 6,785 / 480.8 |
-| `qwen4-35b-a3b` | 21,144 | 4,299.2 | 208.8 | 4,279 / 258.7 |
+| `qwen4-35b-a3b` | 21,497 | 4,262.6 | 209.9 | 4,287 / 261.5 |
 | `flint-gguf` | 26,684 | 2,815.3 | 230.7 | 5,254 / 285.5 |
 | `ornith1.5-35b-a3b` | 28,056 | 3,929.4 | 258.6 | 6,565 / 348.5 |
 | `clover-35b-a3b` | 12,609 | 2,649.3 | 136.3 | -- |
@@ -117,7 +117,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | Profile | Session JSON |
 | -- | -- |
 | `qwen3.6-35b-a3b` | `20261210T115204.441625+0000_splash_qwen3-6-35b-a3b_session.json` |
-| `qwen4-35b-a3b` | `20261210T055251.566738+0000_splash_qwen4-35b-a3b_session.json` |
+| `qwen4-35b-a3b` | `20261213T090219.286930+0000_splash_qwen4-35b-a3b_session.json` |
 | `flint-gguf` | `20261210T125653.377566+0000_splash_flint-gguf_session.json` |
 | `ornith1.5-35b-a3b` | `20261210T065959.812624+0000_splash_ornith1-5-35b-a3b_session.json` |
 | `clover-35b-a3b` | `20261211T141006.001206+0000_kapitsa_clover-35b-a3b_session.json` |
@@ -131,6 +131,8 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | `20261211T104551.080273+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json` |
 
 </details>
+
+- `qwen4-35b-a3b`: Measured at 929,792 context; serves 1,048,576 (operator).
 
 <!-- /results:audit -->
 
