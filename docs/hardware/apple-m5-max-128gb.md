@@ -69,12 +69,6 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | 12 | `nemotron-3.5-super-mlx` | Ollama | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | +0.57 [+0.20, +0.80] | 2026-12-11 |
 | 13 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama | hybrid MoE | 6.95 @1x | 5.89-8.00 | 6.95 | +0.21 [-0.15, +0.53] | 2026-12-11 |
 
-Not ranked:
-
-| Profile | Runtime | Sessions/h | Why |
-| -- | -- | --: | -- |
-| `ornith1.5-122b` | Splash | 11.87 @1x | Capability Check failed (clean_rate) |
-
 <details>
 <summary>Model, operating point and completed sessions</summary>
 
@@ -93,7 +87,6 @@ Not ranked:
 | `bonsai2.5-27b-pq2` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0` | Splash | 262,144 | 4 | 1,683,456 | 1x 8/8, 2x 12/12 |
 | `nemotron-3.5-super-mlx` | `nemotron-3.5-super:120b-a12b-nvfp4` | MLX | 524,288 | 1 | 524,288 allocated | 8/8 |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | `nemotron-3.5-bolt:74b-a9b-q3kxl` | llama.cpp | 262,144 | 1 | 262,144 allocated | 8/8 |
-| `ornith1.5-122b` | `ornith-ai/Ornith-1.5-122B-MLX-4bit` | Splash | 262,144 | 4 | 1,974,272 | 1x 2/2, 2x 4/4 |
 
 </details>
 
@@ -115,7 +108,6 @@ Not ranked:
 | `bonsai2.5-27b-pq2` | 36,535 | 753.6 | 139.4 | 1,066 / 216.7 |
 | `nemotron-3.5-super-mlx` | 18,848 | 991.9 | 61.2 | -- |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | 16,850 | 908.8 | 38.1 | -- |
-| `ornith1.5-122b` | 6,254 | 744.2 | 73.5 | 1,807 / 170.1 |
 
 </details>
 
@@ -137,7 +129,6 @@ Not ranked:
 | `bonsai2.5-27b-pq2` | `20261211T022553.822915+0000_splash_bonsai2-5-27b-pq2_session.json` |
 | `nemotron-3.5-super-mlx` | `20261211T075111.669164+0000_ollama_nemotron-3-5-super-mlx_session.json` |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | `20261211T104551.080273+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json` |
-| `ornith1.5-122b` | `20261031T125002.145677+0000_splash_ornith1-5-122b_session.json` |
 
 </details>
 
@@ -167,6 +158,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `deepseek-v4-flash-q2` | ds4 | MoE | 1x 7.41 | 2026-12-12 |
 | `deepseek-v4.1-flash-q2` | ds4 | MoE | 1x 1.73 | 2026-12-12 |
 | `glm5.3-flash-q2` | ds4 | MoE | 1x 5.32 | 2026-12-12 |
+| `ornith1.5-122b` | Splash | MoE | 1x 17.19, 2x 19.18, 4x 24.29 | 2026-12-13 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -176,6 +168,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `deepseek-v4-flash-q2` | `deepseek-v4-flash` | ds4, Metal | 524,288 | 1 | 524,288 | 12/12 |
 | `deepseek-v4.1-flash-q2` | `deepseek-v4.1-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 8/8 |
 | `glm5.3-flash-q2` | `glm-5.3-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 8/8 |
+| `ornith1.5-122b` | `ornith-ai/Ornith-1.5-122B-MLX-4bit` | Splash | 262,144 | 4 | 2,080,768 | 1x 11/12, 2x 8/8, 4x 12/12 |
 
 </details>
 
@@ -187,6 +180,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `deepseek-v4-flash-q2` | 11,578 | 444.1 | 32.9 | 402 / 40.7 |
 | `deepseek-v4.1-flash-q2` | 23,976 | 210.6 | 13.5 | 30 / 15.0 |
 | `glm5.3-flash-q2` | 13,333 | 277.6 | 28.0 | 322 / 34.8 |
+| `ornith1.5-122b` | 16,026 | 1,461.8 | 99.2 | 2,023 / 176.2 |
 
 </details>
 
@@ -198,6 +192,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `deepseek-v4-flash-q2` | `20261212T123611.263905+0000_ds4_deepseek-v4-flash-q2_session.json` |
 | `deepseek-v4.1-flash-q2` | `20261212T202911.977544+0000_ds4_deepseek-v4-1-flash-q2_session.json` |
 | `glm5.3-flash-q2` | `20261212T174201.769957+0000_ds4_glm5-3-flash-q2_session.json` |
+| `ornith1.5-122b` | `20261213T143435.274889+0000_splash_ornith1-5-122b_session.json` |
 
 </details>
 
@@ -228,10 +223,10 @@ row's live model identity matched its config's pin.
 | Splash | `qwen3.8-27b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `qwen4-35b-a3b` | passed | 34 of 36; fitness 7 of 8 | none | sound 7 of 7 |
-| Splash | `ornith1.5-122b` | failed (clean_rate) | 15 of 19; fitness 8 of 8 | none | not scored |
 | ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 6 of 7 |
 | ds4 | `deepseek-v4.1-flash-q2` | passed | 34 of 36; fitness 8 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 8 of 8 |
 | ds4 | `glm5.3-flash-q2` | passed | 33 of 36; fitness 8 of 8 | schema ignored (broken) | +0.57 [+0.20, +0.80]; sound 8 of 8 |
+| Splash | `ornith1.5-122b` | failed (clean_rate) | 17 of 22; fitness 8 of 8 | none | not scored |
 
 <details>
 <summary>Campaign, identity and capability JSON per row</summary>
@@ -251,18 +246,20 @@ row's live model identity matched its config's pin.
 | `qwen3.8-27b` | yes | `10c35caafbb8` | 2026-12-10 | `20261210T151124.128232+0000_splash_qwen3-8-27b.json` |
 | `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-10 | `20261210T083338.011396+0000_splash_qwen3-8-flash-next-iq3s.json` |
 | `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-10 | `20261210T055220.683188+0000_splash_qwen4-35b-a3b.json` |
-| `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-11 | `20261211T054210.002640+0000_splash_ornith1-5-122b.json` |
 | `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-11-20 | `20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json` |
 | `deepseek-v4.1-flash-q2` | no | `9dcee51692e6` | 2026-11-22 | `20261122T023508.810868+0000_ds4_deepseek-v4-1-flash-q2.json` |
 | `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-12 | `20261212T123109.837701+0000_ds4_glm5-3-flash-q2.json` |
+| `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-13 | `20261213T143258.093058+0000_splash_ornith1-5-122b.json` |
 
 </details>
 
 <!-- /results:capability -->
 
-- Splash `ornith1.5-122b` fails on clean rate: four vulnerability answers
-  break the verdict format, past the floor, which stops the check after 11
-  of 28 cases. Its 35B sibling passes.
+- Splash `ornith1.5-122b` fails on clean rate: five vulnerability answers
+  wrap a correct verdict in prose, past the floor, which stops the check
+  after 14 of 28 cases. Its 35B sibling passes. It is interactive by
+  operator decision, so its session above is not ranked; its config holds
+  the diagnosis and the retest condition.
 - ds4 `glm5.3-flash-q2` runs with the repository's GLM tool-argument patch;
   unpatched ds4 returns every argument as a JSON string (see
   [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md#capability-check-v3)). Its

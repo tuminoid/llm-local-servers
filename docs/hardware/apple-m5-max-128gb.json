@@ -966,12 +966,12 @@
     "splash/ornith1.5-122b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261211T054210.002640+0000_splash_ornith1-5-122b.json",
+        "artifact": "20261213T143258.093058+0000_splash_ornith1-5-122b.json",
         "audit_aptitude": {
           "scored": false
         },
-        "clean_rate": 0.7894736842105263,
-        "clean_samples": 15,
+        "clean_rate": 0.7727272727272727,
+        "clean_samples": 17,
         "failed_checks": [
           "clean_rate"
         ],
@@ -992,7 +992,7 @@
         "protocol": "capability-v3",
         "reasoning": "passed",
         "runtime": "splash",
-        "samples": 19,
+        "samples": 22,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "failed",
@@ -1001,50 +1001,61 @@
       },
       "engine": "Splash",
       "note": null,
-      "role": "audit",
+      "role": "interactive",
       "session": {
         "active_slots": 4,
-        "artifact": "20261031T125002.145677+0000_splash_ornith1-5-122b_session.json",
+        "artifact": "20261213T143435.274889+0000_splash_ornith1-5-122b_session.json",
         "canonical": true,
         "configured_context": 262144,
-        "kv_pool_tokens": 1974272,
-        "measured": "2026-10-31",
+        "kv_pool_tokens": 2080768,
+        "measured": "2026-12-13",
         "model": "ornith-ai/Ornith-1.5-122B-MLX-4bit",
         "model_identity": "06a57aba4fbae218efc9716bcdf7d6b3035331c8",
-        "optimal_streams": 1,
-        "optimal_streams_source": "stored",
-        "protocol": "audit-v2",
+        "optimal_streams": 4,
+        "protocol": "audit-v4",
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 1806.5251604576767,
-          "tg128": 170.0663237058588
+          "pp512": 2022.6502175218334,
+          "tg128": 176.20979406185114
         },
         "runtime": "splash",
-        "schema_version": 9,
+        "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 6253.5,
-            "prefill_tokens_per_second": 744.1864751412412,
-            "report_decode_tokens_per_second": 73.4639556961344,
-            "sessions": 2,
-            "sessions_incomplete": 0,
-            "sessions_per_hour": 11.872369825694173,
+            "output_tokens_per_session": 16026.5,
+            "prefill_tokens_per_second": 1461.7979245103675,
+            "report_decode_tokens_per_second": 99.22678760953265,
+            "sessions": 12,
+            "sessions_incomplete": 1,
+            "sessions_per_hour": 17.188807649827783,
             "sessions_per_hour_range": [
-              11.862119608228808,
-              11.88262004315954
+              12.47348110907809,
+              17.210142984962662
             ]
           },
           "2": {
-            "output_tokens_per_session": 6981.5,
-            "prefill_tokens_per_second": 339.50967892085464,
-            "report_decode_tokens_per_second": 44.05200106493706,
-            "sessions": 4,
+            "output_tokens_per_session": 17753.25,
+            "prefill_tokens_per_second": 839.8081433423583,
+            "report_decode_tokens_per_second": 61.004151352877635,
+            "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 11.803672984733225,
+            "sessions_per_hour": 19.181200544010444,
             "sessions_per_hour_range": [
-              11.602677242093305,
-              12.004668727373144
+              19.13840334230134,
+              19.223997745719544
+            ]
+          },
+          "4": {
+            "output_tokens_per_session": 14619.0,
+            "prefill_tokens_per_second": 430.74315515812907,
+            "report_decode_tokens_per_second": 40.24571155224443,
+            "sessions": 12,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 24.287702506615183,
+            "sessions_per_hour_range": [
+              21.84588723991632,
+              25.357429525629623
             ]
           }
         },
