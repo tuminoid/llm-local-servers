@@ -164,14 +164,18 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 | Profile | Runtime | Tier | Sessions/h by streams | Measured |
 | -- | -- | -- | -- | -- |
-| `glm5.3-flash-q2` | ds4 | MoE | 1x 4.86 | 2026-11-26 |
+| `deepseek-v4-flash-q2` | ds4 | MoE | 1x 7.41 | 2026-12-12 |
+| `deepseek-v4.1-flash-q2` | ds4 | MoE | 1x 1.73 | 2026-12-12 |
+| `glm5.3-flash-q2` | ds4 | MoE | 1x 5.32 | 2026-12-12 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
 
 | Profile | Model | Engine | Context | Slots | KV pool | Complete |
 | -- | -- | -- | --: | --: | --: | -- |
-| `glm5.3-flash-q2` | `glm-5.3-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 2/2 |
+| `deepseek-v4-flash-q2` | `deepseek-v4-flash` | ds4, Metal | 524,288 | 1 | 524,288 | 12/12 |
+| `deepseek-v4.1-flash-q2` | `deepseek-v4.1-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 8/8 |
+| `glm5.3-flash-q2` | `glm-5.3-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 8/8 |
 
 </details>
 
@@ -180,7 +184,9 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 | Profile | Out tok/session | Prefill tok/s | Report decode tok/s | pp512 / tg128 |
 | -- | --: | --: | --: | -- |
-| `glm5.3-flash-q2` | 2,558 | 365.6 | 26.9 | 352 / 35.1 |
+| `deepseek-v4-flash-q2` | 11,578 | 444.1 | 32.9 | 402 / 40.7 |
+| `deepseek-v4.1-flash-q2` | 23,976 | 210.6 | 13.5 | 30 / 15.0 |
+| `glm5.3-flash-q2` | 13,333 | 277.6 | 28.0 | 322 / 34.8 |
 
 </details>
 
@@ -189,16 +195,13 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 | Profile | Session JSON |
 | -- | -- |
-| `glm5.3-flash-q2` | `20261126T215646.522189+0000_ds4_glm5-3-flash-q2_session.json` |
+| `deepseek-v4-flash-q2` | `20261212T123611.263905+0000_ds4_deepseek-v4-flash-q2_session.json` |
+| `deepseek-v4.1-flash-q2` | `20261212T202911.977544+0000_ds4_deepseek-v4-1-flash-q2_session.json` |
+| `glm5.3-flash-q2` | `20261212T174201.769957+0000_ds4_glm5-3-flash-q2_session.json` |
 
 </details>
 
 <!-- /results:interactive -->
-
-- ds4 `deepseek-v4-flash-q2` and `deepseek-v4.1-flash-q2` have no
-  session; their capability rows are below.
-- The `glm5.3-flash-q2` rate is an AuditBench v3 session (2026-11-26), not
-  comparable with the v4 rows; GLM failed its v4-campaign Capability Check.
 
 ## Capability Check
 
@@ -228,7 +231,7 @@ row's live model identity matched its config's pin.
 | Splash | `ornith1.5-122b` | failed (clean_rate) | 15 of 19; fitness 8 of 8 | none | not scored |
 | ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 6 of 7 |
 | ds4 | `deepseek-v4.1-flash-q2` | passed | 34 of 36; fitness 8 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 8 of 8 |
-| ds4 | `glm5.3-flash-q2` | failed (clean_rate) | 25 of 29; fitness 7 of 8 | schema ignored (broken) | not scored |
+| ds4 | `glm5.3-flash-q2` | passed | 33 of 36; fitness 8 of 8 | schema ignored (broken) | +0.57 [+0.20, +0.80]; sound 8 of 8 |
 
 <details>
 <summary>Campaign, identity and capability JSON per row</summary>
@@ -251,7 +254,7 @@ row's live model identity matched its config's pin.
 | `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-11 | `20261211T054210.002640+0000_splash_ornith1-5-122b.json` |
 | `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-11-20 | `20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json` |
 | `deepseek-v4.1-flash-q2` | no | `9dcee51692e6` | 2026-11-22 | `20261122T023508.810868+0000_ds4_deepseek-v4-1-flash-q2.json` |
-| `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-11 | `20261211T022534.227855+0000_ds4_glm5-3-flash-q2.json` |
+| `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-12 | `20261212T123109.837701+0000_ds4_glm5-3-flash-q2.json` |
 
 </details>
 
@@ -260,9 +263,9 @@ row's live model identity matched its config's pin.
 - Splash `ornith1.5-122b` fails on clean rate: four vulnerability answers
   break the verdict format, past the floor, which stops the check after 11
   of 28 cases. Its 35B sibling passes.
-- ds4 `glm5.3-flash-q2`, with the repository's GLM tool-argument patch,
-  fails on clean rate: two runaways, a format and an instruction failure
-  stop the check after 21 of 28 cases. Its 2026-11-26 check passed at 33
-  of 36. Unpatched ds4 returns every argument as a JSON string (see
-  [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md#capability-check-v3)).
+- ds4 `glm5.3-flash-q2` runs with the repository's GLM tool-argument patch;
+  unpatched ds4 returns every argument as a JSON string (see
+  [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md#capability-check-v3)). Its
+  clean rate sits at the floor: 33 of 36 passes with one sample to spare,
+  and a run with two runaways fails.
 - Schema enforcement never gates; ds4 has no `response_format`.
