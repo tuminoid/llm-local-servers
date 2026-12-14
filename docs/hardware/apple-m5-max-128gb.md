@@ -21,9 +21,10 @@ its own.
 <!-- results:picks -->
 
 - **Many agents in parallel:** `qwen3.6-35b-a3b` (Splash), 76.33 sessions/h at
-  4 streams.
+  4 streams; within its measured range: `swift-qwen4-35b-a3b` (Splash).
 - **One agent at a time, fastest:** `qwen3.6-35b-a3b` (Splash), 39.24
-  sessions/h at one stream.
+  sessions/h at one stream; within its measured range: `swift-qwen4-35b-a3b`
+  (Splash).
 - **One agent at a time, best audit score:** `qwen3.8-flash-next-iq3s`
   (Splash), +0.86 [+0.52, +0.98], 18.50 sessions/h at one stream.
 
@@ -56,18 +57,19 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | # | Profile | Runtime | Tier | Sessions/h | Range | 1x | Vuln score [95% CI] | Measured |
 | --: | -- | -- | -- | --: | -- | --: | -- | -- |
 | 1 | `qwen3.6-35b-a3b` | Splash | MoE | 76.33 @4x | 69.44-76.62 | 39.24 | +0.36 [+0.02, +0.60] | 2026-12-10 |
-| 2 | `qwen4-35b-a3b` | Splash | MoE | 58.70 @4x | 51.92-61.68 | 28.82 | +0.43 [+0.08, +0.67] | 2026-12-13 |
-| 3 | `flint-gguf` | Splash | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
-| =3 | `ornith1.5-35b-a3b` | Splash | MoE | 29.79 @2x | 28.77-32.35 | 28.99 | +0.64 [+0.28, +0.84] | 2026-12-10 |
-| =3 | `clover-35b-a3b` | Kapitsa | MoE | 29.23 @2x | 14.78-38.30 | 22.13 | +0.36 [+0.00, +0.62] | 2026-12-11 |
-| =3 | `inkling-2-mini` | Splash | MoE | 28.25 @4x | 27.54-28.96 | 21.29 | +0.71 [+0.36, +0.89] | 2026-12-10 |
-| =3 | `nemotron-3.5-lightning-30b-mlx` | Ollama | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
-| =3 | `qwen3.8-flash-next-iq3s` | Splash | MoE | 18.50 @1x | 18.01-18.98 | 18.50 | +0.86 [+0.52, +0.98] | 2026-12-10 |
-| 9 | `muse-glimmer-30b-mlx` | Ollama | dense | 14.42 @1x | 13.30-15.54 | 14.42 | +0.71 [+0.36, +0.89] | 2026-12-11 |
-| 10 | `qwen3.8-27b` | Splash | dense | 11.49 @4x | 10.98-11.59 | 7.68 | +0.64 [+0.28, +0.84] | 2026-12-10 |
-| =10 | `bonsai2.5-27b-pq2` | Splash | dense | 11.14 @2x | 10.58-12.31 | 10.29 | +0.43 [+0.06, +0.69] | 2026-12-11 |
-| 12 | `nemotron-3.5-super-mlx` | Ollama | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | +0.57 [+0.20, +0.80] | 2026-12-11 |
-| 13 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama | hybrid MoE | 6.95 @1x | 5.89-8.00 | 6.95 | +0.21 [-0.15, +0.53] | 2026-12-11 |
+| =1 | `swift-qwen4-35b-a3b` | Splash | MoE | 67.85 @4x | 64.32-75.28 | 38.16 | +0.50 [+0.15, +0.73] | 2026-12-14 |
+| 3 | `qwen4-35b-a3b` | Splash | MoE | 58.70 @4x | 51.92-61.68 | 28.82 | +0.43 [+0.08, +0.67] | 2026-12-13 |
+| 4 | `flint-gguf` | Splash | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
+| =4 | `ornith1.5-35b-a3b` | Splash | MoE | 29.79 @2x | 28.77-32.35 | 28.99 | +0.64 [+0.28, +0.84] | 2026-12-10 |
+| =4 | `clover-35b-a3b` | Kapitsa | MoE | 29.23 @2x | 14.78-38.30 | 22.13 | +0.36 [+0.00, +0.62] | 2026-12-11 |
+| =4 | `inkling-2-mini` | Splash | MoE | 28.25 @4x | 27.54-28.96 | 21.29 | +0.71 [+0.36, +0.89] | 2026-12-10 |
+| =4 | `nemotron-3.5-lightning-30b-mlx` | Ollama | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
+| =4 | `qwen3.8-flash-next-iq3s` | Splash | MoE | 18.50 @1x | 18.01-18.98 | 18.50 | +0.86 [+0.52, +0.98] | 2026-12-10 |
+| 10 | `muse-glimmer-30b-mlx` | Ollama | dense | 14.42 @1x | 13.30-15.54 | 14.42 | +0.71 [+0.36, +0.89] | 2026-12-11 |
+| 11 | `qwen3.8-27b` | Splash | dense | 11.49 @4x | 10.98-11.59 | 7.68 | +0.64 [+0.28, +0.84] | 2026-12-10 |
+| =11 | `bonsai2.5-27b-pq2` | Splash | dense | 11.14 @2x | 10.58-12.31 | 10.29 | +0.43 [+0.06, +0.69] | 2026-12-11 |
+| 13 | `nemotron-3.5-super-mlx` | Ollama | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | +0.57 [+0.20, +0.80] | 2026-12-11 |
+| 14 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama | hybrid MoE | 6.95 @1x | 5.89-8.00 | 6.95 | +0.21 [-0.15, +0.53] | 2026-12-11 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -75,6 +77,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | Profile | Model | Engine | Context | Slots | KV pool | Complete |
 | -- | -- | -- | --: | --: | --: | -- |
 | `qwen3.6-35b-a3b` | `mlx-community/Qwen3.6-35B-A3B-4bit` | Splash | 262,144 | 4 | 4,382,720 | 1x 6/8, 2x 12/12, 4x 12/12 |
+| `swift-qwen4-35b-a3b` | `ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M` | Splash | 929,792 | 4 | 3,719,168 | 1x 8/8, 2x 8/8, 4x 12/12 |
 | `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 929,792 | 4 | 3,719,168 | 1x 8/8, 2x 8/8, 4x 12/12 |
 | `flint-gguf` | `unsloth/flint-GGUF:UD-Q4_K_XL` | Splash | 262,144 | 4 | 2,810,272 | 1x 12/12, 2x 12/12, 4x 12/12 |
 | `ornith1.5-35b-a3b` | `ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` | Splash | 262,144 | 4 | 4,472,832 | 1x 8/8, 2x 12/12 |
@@ -96,6 +99,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | Profile | Out tok/session | Prefill tok/s | Report decode tok/s | pp512 / tg128 |
 | -- | --: | --: | --: | -- |
 | `qwen3.6-35b-a3b` | 13,474 | 3,647.7 | 249.5 | 6,785 / 480.8 |
+| `swift-qwen4-35b-a3b` | 17,527 | 4,372.3 | 212.8 | 4,296 / 255.2 |
 | `qwen4-35b-a3b` | 21,497 | 4,262.6 | 209.9 | 4,287 / 261.5 |
 | `flint-gguf` | 26,684 | 2,815.3 | 230.7 | 5,254 / 285.5 |
 | `ornith1.5-35b-a3b` | 28,056 | 3,929.4 | 258.6 | 6,565 / 348.5 |
@@ -117,6 +121,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | Profile | Session JSON |
 | -- | -- |
 | `qwen3.6-35b-a3b` | `20261210T115204.441625+0000_splash_qwen3-6-35b-a3b_session.json` |
+| `swift-qwen4-35b-a3b` | `20261214T152606.486149+0000_splash_swift-qwen4-35b-a3b_session.json` |
 | `qwen4-35b-a3b` | `20261213T090219.286930+0000_splash_qwen4-35b-a3b_session.json` |
 | `flint-gguf` | `20261210T125653.377566+0000_splash_flint-gguf_session.json` |
 | `ornith1.5-35b-a3b` | `20261210T065959.812624+0000_splash_ornith1-5-35b-a3b_session.json` |
@@ -132,6 +137,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 
 </details>
 
+- `swift-qwen4-35b-a3b`: Measured at 929,792 context; serves 1,048,576 (operator).
 - `qwen4-35b-a3b`: Measured at 929,792 context; serves 1,048,576 (operator).
 
 <!-- /results:audit -->
@@ -225,6 +231,7 @@ row's live model identity matched its config's pin.
 | Splash | `qwen3.8-27b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash | `qwen4-35b-a3b` | passed | 34 of 36; fitness 7 of 8 | none | sound 7 of 7 |
+| Splash | `swift-qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 7 of 8 |
 | ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 6 of 7 |
 | ds4 | `deepseek-v4.1-flash-q2` | passed | 34 of 36; fitness 8 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 8 of 8 |
 | ds4 | `glm5.3-flash-q2` | passed | 33 of 36; fitness 8 of 8 | schema ignored (broken) | +0.57 [+0.20, +0.80]; sound 8 of 8 |
@@ -248,6 +255,7 @@ row's live model identity matched its config's pin.
 | `qwen3.8-27b` | yes | `10c35caafbb8` | 2026-12-10 | `20261210T151124.128232+0000_splash_qwen3-8-27b.json` |
 | `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-10 | `20261210T083338.011396+0000_splash_qwen3-8-flash-next-iq3s.json` |
 | `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-10 | `20261210T055220.683188+0000_splash_qwen4-35b-a3b.json` |
+| `swift-qwen4-35b-a3b` | yes | `660ec6cb76af` | 2026-12-14 | `20261214T092301.617245+0000_splash_swift-qwen4-35b-a3b.json` |
 | `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-11-20 | `20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json` |
 | `deepseek-v4.1-flash-q2` | no | `9dcee51692e6` | 2026-11-22 | `20261122T023508.810868+0000_ds4_deepseek-v4-1-flash-q2.json` |
 | `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-12 | `20261212T123109.837701+0000_ds4_glm5-3-flash-q2.json` |
