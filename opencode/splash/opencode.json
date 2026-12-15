@@ -110,6 +110,18 @@
             }
           }
         },
+        "ukisai/Swift-Inkling-2-Mini-GGUF:Q4_K_M": {
+          "name": "Swift Inkling 2 Mini",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning"
+          },
+          "tool_call": true,
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          }
+        },
         "ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M": {
           "name": "Swift Qwen4 35B A3B",
           "reasoning": true,
