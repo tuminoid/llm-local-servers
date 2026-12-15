@@ -1563,6 +1563,216 @@
         "tag": "qwen4-35b-a3b"
       },
       "tier": "MoE"
+    },
+    "splash/swift-inkling-2-mini": {
+      "campaign": true,
+      "capability": {
+        "artifact": "20261214T211650.260639+0000_splash_swift-inkling-2-mini.json",
+        "audit_aptitude": {
+          "interval": [
+            0.5208234850600961,
+            0.9791765149399039
+          ],
+          "judged_samples": 8,
+          "scored": true,
+          "sound_samples": 8,
+          "vuln_score": 0.8571428571428572
+        },
+        "clean_rate": 1.0,
+        "clean_samples": 36,
+        "failed_checks": [],
+        "features": {
+          "json_schema": "supported",
+          "streaming_tool_call": "supported",
+          "structured_json": "supported",
+          "thinking_disabled": "untested",
+          "tool_call": "supported",
+          "tool_round_trip": "supported"
+        },
+        "fitness_clean": 8,
+        "fitness_samples": 8,
+        "halted": false,
+        "identity_check": "passed",
+        "model": "ukisai/Swift-Inkling-2-Mini-GGUF:Q4_K_M",
+        "model_identity": "9200a6d7c23bbc6f9c4438788855b07ec7a645eb",
+        "protocol": "capability-v3",
+        "reasoning": "passed",
+        "runtime": "splash",
+        "samples": 36,
+        "schema_enforcement": "enforced",
+        "schema_version": 8,
+        "status": "passed",
+        "tag": "swift-inkling-2-mini",
+        "unaided_document": "valid"
+      },
+      "engine": "Splash",
+      "note": null,
+      "role": "audit",
+      "session": {
+        "active_slots": 4,
+        "artifact": "20261214T211738.724071+0000_splash_swift-inkling-2-mini_session.json",
+        "canonical": true,
+        "configured_context": 262144,
+        "kv_pool_tokens": 2773856,
+        "measured": "2026-12-14",
+        "model": "ukisai/Swift-Inkling-2-Mini-GGUF:Q4_K_M",
+        "model_identity": "9200a6d7c23bbc6f9c4438788855b07ec7a645eb",
+        "optimal_streams": 4,
+        "protocol": "audit-v4",
+        "publication_reasons": [],
+        "publishable": true,
+        "reference": {
+          "pp512": 3052.525809104681,
+          "tg128": 146.12807447956985
+        },
+        "runtime": "splash",
+        "schema_version": 10,
+        "streams": {
+          "1": {
+            "output_tokens_per_session": 8688.5,
+            "prefill_tokens_per_second": 2354.098693755982,
+            "report_decode_tokens_per_second": 148.3342165659834,
+            "sessions": 8,
+            "sessions_incomplete": 1,
+            "sessions_per_hour": 37.058528944119146,
+            "sessions_per_hour_range": [
+              32.9133819859985,
+              41.20367590223979
+            ]
+          },
+          "2": {
+            "output_tokens_per_session": 8266.0,
+            "prefill_tokens_per_second": 1359.8401701314974,
+            "report_decode_tokens_per_second": 86.47939662905851,
+            "sessions": 12,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 48.92998999554216,
+            "sessions_per_hour_range": [
+              48.53900236296594,
+              49.81538376968252
+            ]
+          },
+          "4": {
+            "output_tokens_per_session": 9406.0,
+            "prefill_tokens_per_second": 625.1507439842876,
+            "report_decode_tokens_per_second": 62.30317494642425,
+            "sessions": 12,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 51.64739400489039,
+            "sessions_per_hour_range": [
+              47.372246621136924,
+              56.71666404710856
+            ]
+          }
+        },
+        "tag": "swift-inkling-2-mini"
+      },
+      "tier": "MoE"
+    },
+    "splash/swift-qwen4-35b-a3b": {
+      "campaign": true,
+      "capability": {
+        "artifact": "20261214T092301.617245+0000_splash_swift-qwen4-35b-a3b.json",
+        "audit_aptitude": {
+          "interval": [
+            0.14535611956606043,
+            0.7296438804339396
+          ],
+          "judged_samples": 8,
+          "scored": true,
+          "sound_samples": 7,
+          "vuln_score": 0.5
+        },
+        "clean_rate": 1.0,
+        "clean_samples": 36,
+        "failed_checks": [],
+        "features": {
+          "json_schema": "supported",
+          "streaming_tool_call": "supported",
+          "structured_json": "supported",
+          "thinking_disabled": "supported",
+          "tool_call": "supported",
+          "tool_round_trip": "supported"
+        },
+        "fitness_clean": 8,
+        "fitness_samples": 8,
+        "halted": false,
+        "identity_check": "passed",
+        "model": "ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M",
+        "model_identity": "660ec6cb76afef682697c24d03c331ee2d9c0d05",
+        "protocol": "capability-v3",
+        "reasoning": "passed",
+        "runtime": "splash",
+        "samples": 36,
+        "schema_enforcement": "enforced",
+        "schema_version": 8,
+        "status": "passed",
+        "tag": "swift-qwen4-35b-a3b",
+        "unaided_document": "valid"
+      },
+      "engine": "Splash",
+      "note": "Measured at 929,792 context; serves 1,048,576 (operator).",
+      "role": "audit",
+      "session": {
+        "active_slots": 4,
+        "artifact": "20261214T152606.486149+0000_splash_swift-qwen4-35b-a3b_session.json",
+        "canonical": true,
+        "configured_context": 929792,
+        "kv_pool_tokens": 3719168,
+        "measured": "2026-12-14",
+        "model": "ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M",
+        "model_identity": "660ec6cb76afef682697c24d03c331ee2d9c0d05",
+        "optimal_streams": 4,
+        "protocol": "audit-v4",
+        "publication_reasons": [],
+        "publishable": true,
+        "reference": {
+          "pp512": 4295.50569620433,
+          "tg128": 255.22276537110866
+        },
+        "runtime": "splash",
+        "schema_version": 10,
+        "streams": {
+          "1": {
+            "output_tokens_per_session": 17527.25,
+            "prefill_tokens_per_second": 4372.308199042263,
+            "report_decode_tokens_per_second": 212.8098241012159,
+            "sessions": 8,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 38.16378804186796,
+            "sessions_per_hour_range": [
+              37.1641948761856,
+              39.163381207550316
+            ]
+          },
+          "2": {
+            "output_tokens_per_session": 16087.25,
+            "prefill_tokens_per_second": 2993.730421656912,
+            "report_decode_tokens_per_second": 160.14131880423884,
+            "sessions": 8,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 54.04158539606396,
+            "sessions_per_hour_range": [
+              51.282411922305414,
+              56.8007588698225
+            ]
+          },
+          "4": {
+            "output_tokens_per_session": 15407.5,
+            "prefill_tokens_per_second": 1437.4376419407713,
+            "report_decode_tokens_per_second": 126.19794141378219,
+            "sessions": 12,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 67.85238170997712,
+            "sessions_per_hour_range": [
+              64.31959945611445,
+              75.27980889081907
+            ]
+          }
+        },
+        "tag": "swift-qwen4-35b-a3b"
+      },
+      "tier": "MoE"
     }
   }
 }
