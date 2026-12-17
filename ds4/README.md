@@ -13,9 +13,9 @@ JSON schema: ds4 does not implement `response_format`.
 ## Use
 
 ```bash
-make ds4-install                              # clone and build the pinned commit
-make ds4-pull MODEL=deepseek-v4.1-flash-q2    # pinned GGUF into the HF cache
-make ds4-start MODEL=deepseek-v4.1-flash-q2   # loopback only
+make ds4-install                                  # clone and build the pinned commit
+make ds4-pull MODEL=deepseek-v4.1-flash-1214-q2   # pinned GGUF into the HF cache
+make ds4-start MODEL=deepseek-v4.1-flash-1214-q2  # loopback only
 make ds4-status
 make ds4-stop
 ```

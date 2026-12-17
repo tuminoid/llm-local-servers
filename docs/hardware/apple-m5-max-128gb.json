@@ -81,22 +81,22 @@
       },
       "tier": "MoE"
     },
-    "ds4/deepseek-v4.1-flash-q2": {
+    "ds4/deepseek-v4.1-flash-1214-q2": {
       "campaign": false,
       "capability": {
-        "artifact": "20261122T023508.810868+0000_ds4_deepseek-v4-1-flash-q2.json",
+        "artifact": "20261216T193955.838913+0000_ds4_deepseek-v4-1-flash-1214-q2.json",
         "audit_aptitude": {
           "interval": [
-            0.3580174397081337,
-            0.8919825602918663
+            0.6116784451932512,
+            1.0
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.7142857142857144
+          "vuln_score": 0.9285714285714286
         },
-        "clean_rate": 0.9444444444444444,
-        "clean_samples": 34,
+        "clean_rate": 1.0,
+        "clean_samples": 36,
         "failed_checks": [],
         "features": {
           "json_schema": "broken",
@@ -111,7 +111,7 @@
         "halted": false,
         "identity_check": "passed",
         "model": "deepseek-v4.1-flash",
-        "model_identity": "9dcee51692e6540f697141fc98b097e3c96492a3",
+        "model_identity": "e16f882c5014e9e85d1187180c93ea44f651b741",
         "protocol": "capability-v3",
         "reasoning": "passed",
         "runtime": "ds4",
@@ -119,7 +119,7 @@
         "schema_enforcement": "ignored",
         "schema_version": 8,
         "status": "passed",
-        "tag": "deepseek-v4.1-flash-q2",
+        "tag": "deepseek-v4.1-flash-1214-q2",
         "unaided_document": "valid"
       },
       "engine": "ds4, Metal",
@@ -127,38 +127,38 @@
       "role": "interactive",
       "session": {
         "active_slots": 1,
-        "artifact": "20261212T202911.977544+0000_ds4_deepseek-v4-1-flash-q2_session.json",
+        "artifact": "20261216T194033.814505+0000_ds4_deepseek-v4-1-flash-1214-q2_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 262144,
-        "measured": "2026-12-12",
+        "measured": "2026-12-16",
         "model": "deepseek-v4.1-flash",
-        "model_identity": "9dcee51692e6540f697141fc98b097e3c96492a3",
+        "model_identity": "e16f882c5014e9e85d1187180c93ea44f651b741",
         "optimal_streams": 1,
         "protocol": "audit-v4",
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 29.77407352909524,
-          "tg128": 14.983500754064007
+          "pp512": 29.749820521166075,
+          "tg128": 14.817915004468253
         },
         "runtime": "ds4",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 23976.0,
-            "prefill_tokens_per_second": 210.63641298230027,
-            "report_decode_tokens_per_second": 13.532926063099378,
+            "output_tokens_per_session": 26615.25,
+            "prefill_tokens_per_second": 208.71629702202443,
+            "report_decode_tokens_per_second": 13.956110628906501,
             "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 1.7268662420623422,
+            "sessions_per_hour": 1.5546603860993664,
             "sessions_per_hour_range": [
-              1.5426468249866452,
-              1.9110856591380392
+              1.553753580509356,
+              1.5555671916893765
             ]
           }
         },
-        "tag": "deepseek-v4.1-flash-q2"
+        "tag": "deepseek-v4.1-flash-1214-q2"
       },
       "tier": "MoE"
     },
