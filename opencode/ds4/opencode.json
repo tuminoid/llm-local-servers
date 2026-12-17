@@ -29,7 +29,7 @@
           }
         },
         "deepseek-v4.1-flash": {
-          "name": "DeepSeek V4.1 Flash Q2",
+          "name": "DeepSeek V4.1 Flash 1214 Q2",
           "reasoning": true,
           "interleaved": {
             "field": "reasoning_content"
