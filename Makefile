@@ -1,4 +1,4 @@
-.PHONY: help status lint shellcheck markdownlint pycompile test clean all opencode-config results results-import
+.PHONY: help status models lint shellcheck markdownlint pycompile test clean all opencode-config results results-import
 .PHONY: audit-bench-check
 .PHONY: ollama-model-check ollama-install ollama-start ollama-pull
 .PHONY: ollama-stop ollama-status ollama-logs ollama-bench ollama-capability
@@ -127,6 +127,7 @@ help:
 	@echo "llm-local-servers - Managed local inference serving fleet"
 	@echo ""
 	@echo "  make status      - Show every server's status"
+	@echo "  make models [HARDWARE=<slug>] - Show this Mac's measured model picks and ranking"
 	@echo "  make lint        - Run all linters (shellcheck + markdownlint + pycompile)"
 	@echo "  make test        - Run the unit tests (needs the llm-audit-bench checkout)"
 	@echo "  make opencode-config - Regenerate opencode/*/opencode.json from the model configs"
@@ -176,6 +177,12 @@ status:
 		printf '%s\n' "$$out" | grep -E '^(server|model): '; \
 	done; exit $$rc
 
+# The picks, audit ranking and interactive profiles of this Mac's
+# docs/hardware page, read from the committed page; HARDWARE names another.
+models:
+	@$(call require,python3)
+	@python3 ./docs/hardware/show.py "$(HARDWARE)"
+
 # --- llm-audit-bench checkout guard ---
 
 audit-bench-check:
@@ -205,7 +212,7 @@ markdownlint:
 pycompile:
 	@$(call require,python3)
 	@python3 -m compileall -q $(OLLAMA_DIR) $(SPLASH_DIR) \
-		$(KAPITSA_DIR) $(DS4_DIR) opencode tests
+		$(KAPITSA_DIR) $(DS4_DIR) opencode docs/hardware tests
 
 # --- Test ---
 

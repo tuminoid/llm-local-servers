@@ -1,5 +1,6 @@
 """The docs/hardware page tables are the renderer's output from their records."""
 
+import importlib.util
 from pathlib import Path
 import unittest
 
@@ -7,6 +8,9 @@ import results_record
 
 REPO = Path(__file__).resolve().parents[1]
 HERE = REPO / "docs" / "hardware"
+spec = importlib.util.spec_from_file_location("hardware_show", HERE / "show.py")
+show = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(show)
 
 
 class HardwareResultsTest(unittest.TestCase):
@@ -21,6 +25,21 @@ class HardwareResultsTest(unittest.TestCase):
                 runtime, profile = key.split("/", 1)
                 with self.subTest(record=key):
                     self.assertTrue((REPO / runtime / "models" / f"{profile}.conf").exists())
+
+    def test_this_mac_names_its_page(self):
+        # sysctl's machdep.cpu.brand_string and hw.memsize on the measured Mac.
+        self.assertTrue((HERE / f"{show.slug('Apple M5 Max', 128 * 2**30)}.md").exists())
+
+    def test_shown_page_lists_every_measured_profile_in_plain_text(self):
+        for path in sorted(HERE.glob("*.md")):
+            text = "\n".join(show.show(path.read_text()))
+            for key, record in results_record.load(HERE, path.stem)["profiles"].items():
+                if record.get("session"):
+                    with self.subTest(page=path.name, profile=key):
+                        self.assertIn(key.split("/", 1)[1], text)
+            for markup in ("|", "`", "**", "<"):
+                with self.subTest(page=path.name, markup=markup):
+                    self.assertNotIn(markup, text)
 
 
 if __name__ == "__main__":

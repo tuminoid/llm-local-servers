@@ -119,6 +119,8 @@ Each page ranks the measured profiles by completed audit sessions per hour
 lists the interactive profiles, and gives every profile's capability
 verdict. Each Mac has one page under [docs/hardware/](docs/hardware/), such
 as [Apple M5 Max, 128 GB](docs/hardware/apple-m5-max-128gb.md).
+`make models` prints the picks, ranking and interactive profiles of the
+page for the Mac it runs on, or of `HARDWARE=<slug>`.
 
 With less memory than the page's hardware, a profile whose weights and KV
 cache do not fit runs slower or not at all; with more, the ranking still
