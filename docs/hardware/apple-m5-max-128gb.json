@@ -243,6 +243,87 @@
       },
       "tier": "MoE"
     },
+    "ds4/mistral-5-nano-mxfp4": {
+      "campaign": true,
+      "capability": {
+        "artifact": "20261219T164009.819469+0000_ds4_mistral-5-nano-mxfp4.json",
+        "audit_aptitude": {
+          "interval": [
+            0.5208234850600961,
+            0.9791765149399039
+          ],
+          "judged_samples": 8,
+          "scored": true,
+          "sound_samples": 8,
+          "vuln_score": 0.8571428571428572
+        },
+        "clean_rate": 1.0,
+        "clean_samples": 36,
+        "failed_checks": [],
+        "features": {
+          "json_schema": "broken",
+          "streaming_tool_call": "supported",
+          "structured_json": "supported",
+          "thinking_disabled": "supported",
+          "tool_call": "supported",
+          "tool_round_trip": "supported"
+        },
+        "fitness_clean": 8,
+        "fitness_samples": 8,
+        "halted": false,
+        "identity_check": "passed",
+        "model": "mistral-5-nano",
+        "model_identity": "f945e289c70ea361978573377000f3b740b55923",
+        "protocol": "capability-v3",
+        "reasoning": "passed",
+        "runtime": "ds4",
+        "samples": 36,
+        "schema_enforcement": "ignored",
+        "schema_version": 8,
+        "status": "passed",
+        "tag": "mistral-5-nano-mxfp4",
+        "unaided_document": "valid"
+      },
+      "engine": "ds4, Metal",
+      "note": null,
+      "role": "interactive",
+      "session": {
+        "active_slots": 1,
+        "artifact": "20261219T173442.387263+0000_ds4_mistral-5-nano-mxfp4_session.json",
+        "canonical": true,
+        "configured_context": 1048576,
+        "kv_pool_tokens": 1048576,
+        "measured": "2026-12-19",
+        "model": "mistral-5-nano",
+        "model_identity": "f945e289c70ea361978573377000f3b740b55923",
+        "optimal_streams": 1,
+        "protocol": "audit-v4",
+        "publication_reasons": [],
+        "publishable": true,
+        "reference": {
+          "pp512": 915.6510587807761,
+          "tg128": 66.01477234506692
+        },
+        "runtime": "ds4",
+        "schema_version": 10,
+        "streams": {
+          "1": {
+            "output_tokens_per_session": 21054.75,
+            "prefill_tokens_per_second": 988.3584479090116,
+            "report_decode_tokens_per_second": 68.02391838734975,
+            "sessions": 8,
+            "sessions_incomplete": 1,
+            "sessions_per_hour": 5.776119443096312,
+            "sessions_per_hour_range": [
+              2.616835395047035,
+              8.935403491145589
+            ]
+          }
+        },
+        "tag": "mistral-5-nano-mxfp4"
+      },
+      "tier": "MoE"
+    },
     "kapitsa/clover-35b-a3b": {
       "campaign": true,
       "capability": {
