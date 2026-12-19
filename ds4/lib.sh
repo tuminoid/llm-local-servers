@@ -9,10 +9,10 @@ DS4_PIDFILE="${DS4_PIDFILE:-${DS4_STATE_DIR}/server.pid}"
 DS4_LOG="${DS4_LOG:-${DS4_STATE_DIR}/server.log}"
 DS4_DATA_DIR="${DS4_DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/ds4}"
 # ds4 has no releases; the pin is a source commit, built in place.
-DS4_COMMIT="${DS4_COMMIT:-0aaea5a238fb41a35106a551e73c8409dfb751ac}"
+DS4_COMMIT="${DS4_COMMIT:-3ac9b79bea2dbd8375c47ddf347fe35535197038}"
 DS4_SRC="${DS4_SRC:-${DS4_DATA_DIR}/src/${DS4_COMMIT}}"
-# Applied on top of the pin: GLM tool arguments typed as on Qwen.
-DS4_PATCH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/glm-tool-args.patch"
+# Applied on top of the pin for API compatibility.
+DS4_PATCH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/compatibility.patch"
 DS4_PORT="${DS4_PORT:-8023}"
 # Serving knobs, host settings; each model config declares DS4_MTP and
 # DS4_KV_DISK_MB.

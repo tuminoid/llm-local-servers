@@ -22,6 +22,39 @@ pre-commit form of this directory (dirty tree), so every JSON is
 `deepseek-v4.1-flash-q2` column is the 1017 checkpoint, measured
 2026-10-19 at the 1017 card sampling.
 
+### Mistral 5 Nano MXFP4 interactive trial (2026-12-19)
+
+On the 128 GB M5 Max with ds4 `3ac9b79`, one Metal stream at 131,072
+configured tokens.
+Three runs per setting at the model config's sampling, 512 output tokens
+each. At 957 prompt tokens, exact-sampling MTP reduced median request
+latency from 8.98 s to 8.14 s. At 13,057 prompt tokens the medians were
+20.45 s and 20.24 s.
+
+Before the stop-token fix, accepting an MTP stop token triggered a second
+prefill and the 180 s client timeout expired. With the fix, a cold
+120,841-token lookup completed in 124.56 s. Another lookup at the same
+depth completed in 9.62 s after restoring 112,640 tokens from disk.
+Both follow-ups reused 120,887 live tokens and completed in 0.36 s.
+
+The server rendered all three documented thinking levels distinctly.
+Closing the thinking block in the prompt kept reasoning out of the
+thinking-off replies, including a tool-result turn and three sampled
+streaming repetitions.
+
+### Mistral 5 Nano MXFP4 full-context trial (2026-12-19)
+
+On the same hardware and runtime, ds4 planned 74.76 GiB for one resident
+session at the model's full 1,048,576-token window. A cold
+1,026,313-token lookup completed in 1,947.58 s. Thinking-off follow-ups
+initially missed the cached prefix because the renderer omitted the
+empty thinking block from past replies.
+
+After preserving the block, a normal chat history reused 276,007 tokens
+from disk and 276,027 on a live follow-up. Replaying the serialized
+near-limit transcript restored 1,026,315 tokens in a 4.41 s request and
+reused 1,026,333 on a 0.31 s live follow-up.
+
 ## Capability Check v3
 
 The ds4 capability rows are on the
