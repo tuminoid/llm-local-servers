@@ -45,6 +45,9 @@ done
 if [[ "${DS4_KV_DISK}" == 1 ]]; then
     mkdir -p "${DS4_KV_DISK_DIR}/$1"
     args+=(--kv-disk-dir "${DS4_KV_DISK_DIR}/$1" --kv-disk-space-mb "${DS4_KV_DISK_MB}")
+    if [[ -n "${DS4_KV_CONTINUED_INTERVAL_TOKENS:-}" ]]; then
+        args+=(--kv-cache-continued-interval-tokens "${DS4_KV_CONTINUED_INTERVAL_TOKENS}")
+    fi
 fi
 # Diagnostic trace of prompt rendering, cache decisions and tool parsing.
 # It records prompt text.

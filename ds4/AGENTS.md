@@ -13,11 +13,17 @@ in [BENCHMARKS.md](BENCHMARKS.md).
 ## Invariants and retest conditions
 
 - The pin is the source commit `DS4_COMMIT`; ds4 has no releases.
-  `install.sh` applies `glm-tool-args.patch` on top, and the launcher
+  `install.sh` applies `compatibility.patch` on top, and the launcher
   refuses a build tree at another commit or with any other change. The
   patch types GLM tool arguments from the request's schema, else by
   whether the value parses as JSON, as ds4 already does on Qwen; upstream
-  returns every GLM argument as a string. Drop it when upstream types them.
+  returns every GLM argument as a string. Drop that hunk when upstream
+  types them. In Mistral 5's thinking-off mode, the patch ends the prompt
+  with an empty thinking block so the model starts its final reply. It
+  reproduces that block in prior off-mode turns to preserve the cached
+  prefix. Retest plain replies, tool-result continuation and prefix reuse.
+  The patch also keeps Mistral 5 stop tokens out of committed MTP drafts
+  to avoid replaying the prompt at the end of generation.
   ds4's own Makefile needs GNU Make's built-in rules, so `install.sh`
   clears the `MAKEFLAGS` this repository's Makefile exports.
 - Model identity is the HF cache blob name, which is the LFS sha256 of the

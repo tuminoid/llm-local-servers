@@ -1,0 +1,131 @@
+diff --git a/ds4.c b/ds4.c
+index 25d1daf..815a695 100644
+--- a/ds4.c
++++ b/ds4.c
+@@ -94444,7 +94444,8 @@ fail:
+ }
+ #endif
+ 
+-static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temperature,
++static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, bool ignore_eos,
++                                     float temperature,
+                                      int top_k, float top_p, float min_p, uint64_t *rng,
+                                      int *accepted, int accepted_cap,
+                                      char *err, size_t errlen) {
+@@ -94529,6 +94530,9 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
+         return -1;
+     }
+ 
++    /* Leave a stop token for the caller to sample without advancing the
++     * session past it. Rewinding a Mistral 5 generation can replay the prompt. */
++    const bool draft_stops = !ignore_eos && ds4_token_is_stop(e, draft);
+     s->m5_mtp_cycles++;
+     int target_tok;
+     if (gpu_greedy) {
+@@ -94537,12 +94541,12 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
+         uint64_t peek = *rng;
+         target_tok = sample_top_p_min_p(verify_logits, V, temperature, top_k, top_p, min_p,
+                                         &peek, s->sample_probs);
+-        if (target_tok == draft) *rng = peek;
++        if (target_tok == draft && !draft_stops) *rng = peek;
+     } else {
+         target_tok = sample_argmax(verify_logits, V);
+     }
+ 
+-    if (target_tok == draft) {
++    if (target_tok == draft && !draft_stops) {
+         /* Accept both tokens: state is already cleanly at pos + 2!
+          * When MTP has its own Attention KV cache, advance mtp_kv by 1 for the
+          * accepted intermediate (draft, h_pos) pair so MTP stays causally synced. */
+@@ -94634,7 +94638,7 @@ static int ds4_session_eval_speculative_argmax_impl(
+     if (ds4_model_is_mistral5()) {
+         (void)max_tokens;
+         (void)eos_token;
+-        return ds4_session_m5_spec_cycle(s, first_token, 0.0f, 0, 0.0f, 0.0f, NULL,
++        return ds4_session_m5_spec_cycle(s, first_token, ignore_eos, 0.0f, 0, 0.0f, 0.0f, NULL,
+                                          accepted, accepted_cap, err, errlen);
+     }
+     if (ds4_session_is_cpu(s)) {
+@@ -95520,7 +95524,7 @@ int ds4_session_eval_speculative(ds4_session *s, int first_token,
+             DS4_THINK_HIGH, temperature, top_k, top_p, min_p, rng, accepted, err, errlen);
+ #endif
+     if (ds4_model_is_mistral5()) {
+-        return ds4_session_m5_spec_cycle(s, first_token, temperature, top_k, top_p, min_p, rng,
++        return ds4_session_m5_spec_cycle(s, first_token, false, temperature, top_k, top_p, min_p, rng,
+                                          accepted, accepted_cap, err, errlen);
+     }
+     if (s->distributed || ds4_session_is_cpu(s)) {
+diff --git a/ds4_server.c b/ds4_server.c
+index 312fad4..ff083ff 100644
+--- a/ds4_server.c
++++ b/ds4_server.c
+@@ -3612,15 +3612,16 @@ static void append_mistral_conversation(buf *out, const chat_msgs *msgs,
+                 buf_puts(out, "[THINK]");
+                 buf_puts(out, m->reasoning);
+                 buf_puts(out, "[/THINK]");
++            } else if (!ds4_think_mode_enabled(think_mode)) {
++                /* Match the empty block added when this reply was generated. */
++                buf_puts(out, "[THINK][/THINK]");
+             }
+             if (m->content) buf_puts(out, m->content);
+             append_mistral_calls(out, &m->calls);
+             buf_puts(out, "</s>");
+         }
+     }
+-    if (ds4_think_mode_enabled(think_mode)) {
+-        buf_puts(out, "[THINK]");
+-    }
++    buf_puts(out, ds4_think_mode_enabled(think_mode) ? "[THINK]" : "[THINK][/THINK]");
+ }
+ 
+ static char *render_mistral5_chat_prompt_text(const chat_msgs *msgs,
+@@ -6338,11 +6339,18 @@ static void trim_const_span(const char **start, const char **end) {
+     while (*end > *start && isspace((unsigned char)(*end)[-1])) (*end)--;
+ }
+ 
++static bool qwen_param_value_is_json(const char *s);
++static bool qwen_param_declared_string(const tool_schema_orders *orders,
++                                       const char *name, const char *key);
++
++/* GLM's <arg_value> carries no type: a value is a string when the request's
++ * schema declares it one or when it is not a JSON value, as on Qwen. */
+ static bool parse_glm_generated_message_ex(const char *text,
+                                            bool require_thinking_closed,
+                                            char **content_out,
+                                            char **reasoning_out,
+-                                           tool_calls *calls) {
++                                           tool_calls *calls,
++                                           const tool_schema_orders *orders) {
+     static const char tool_start[] = "<tool_call>";
+     static const char tool_end[] = "</tool_call>";
+     static const char arg_key_start[] = "<arg_key>";
+@@ -6445,7 +6453,9 @@ static bool parse_glm_generated_message_ex(const char *text,
+             char *raw_value = xstrndup(p, (size_t)(value_end - p));
+             char *value = xstrdup(raw_value);
+             ds4_tool_text_unescape(value, arg_value_end);
+-            tool_call_json_args_add(&args, key, value, "true");
++            const bool is_string = qwen_param_declared_string(orders, name, key) ||
++                                   !qwen_param_value_is_json(value);
++            tool_call_json_args_add(&args, key, value, is_string ? "true" : "false");
+             free(key);
+             free(raw_value);
+             free(value);
+@@ -6734,7 +6744,7 @@ static bool parse_generated_message_ex_for_syntax(server_model_syntax syntax,
+     if (syntax == SERVER_MODEL_SYNTAX_GLM) {
+         return parse_glm_generated_message_ex(text, require_thinking_closed,
+                                               content_out, reasoning_out,
+-                                              calls);
++                                              calls, NULL);
+     }
+     if (syntax == SERVER_MODEL_SYNTAX_QWEN) {
+         return parse_qwen_generated_message_ex(text, require_thinking_closed,
+@@ -6862,6 +6872,9 @@ static bool parse_generated_message_for_response_for_syntax(server_model_syntax
+     bool parsed_ok = syntax == SERVER_MODEL_SYNTAX_QWEN ?
+         parse_qwen_generated_message_ex(text, require_thinking_closed,
+                                          content_out, reasoning_out, calls, orders) :
++        syntax == SERVER_MODEL_SYNTAX_GLM ?
++        parse_glm_generated_message_ex(text ? text : "", require_thinking_closed,
++                                        content_out, reasoning_out, calls, orders) :
+         parse_generated_message_ex_for_syntax(syntax,
+                                                            text ? text : "",
+                                                            require_thinking_closed,

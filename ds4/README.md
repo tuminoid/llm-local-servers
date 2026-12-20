@@ -21,7 +21,7 @@ make ds4-stop
 ```
 
 `ds4-install` clones ds4 into `~/.local/share/ds4/src/<commit>`, applies
-`glm-tool-args.patch` and builds it with the Xcode command-line tools. Point
+`compatibility.patch` and builds it with the Xcode command-line tools. Point
 `DS4_SRC` at another checkout of the pinned commit to build there instead;
 it must be clean or carry only that patch.
 `make ds4-capability` runs the Capability Check. `make ds4-bench` exists for
@@ -41,7 +41,8 @@ Defaults are in `lib.sh` and the model configs.
 | `DS4_KV_DISK` | Disk KV checkpoints; 0 turns them off |
 | `DS4_KV_DISK_DIR` | Checkpoint root, one subdirectory per model config |
 | `DS4_KV_DISK_MB` | Checkpoint budget per model config |
-| `DS4_MTP` | Built-in MTP speculative decoding at exact sampling (Qwen and GLM only) |
+| `DS4_KV_CONTINUED_INTERVAL_TOKENS` | Spacing between disk checkpoints during a session |
+| `DS4_MTP` | Built-in MTP speculative decoding at exact sampling, where supported |
 | `DS4_TRACE` | Trace file for prompt rendering, cache decisions and tool parsing |
 | `DS4_PORT` | Loopback port |
 
