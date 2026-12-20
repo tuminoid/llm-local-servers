@@ -3,16 +3,16 @@
     "ds4/deepseek-v4-flash-q2": {
       "campaign": false,
       "capability": {
-        "artifact": "20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json",
+        "artifact": "20261219T230857.958594+0000_ds4_deepseek-v4-flash-q2.json",
         "audit_aptitude": {
           "interval": [
-            0.3580174397081337,
-            0.8919825602918663
+            0.3545273234687097,
+            0.8954726765312904
           ],
           "judged_samples": 7,
           "scored": true,
           "sound_samples": 6,
-          "vuln_score": 0.7142857142857144
+          "vuln_score": 0.7142857142857142
         },
         "clean_rate": 0.9166666666666666,
         "clean_samples": 33,
@@ -46,11 +46,11 @@
       "role": "interactive",
       "session": {
         "active_slots": 1,
-        "artifact": "20261212T123611.263905+0000_ds4_deepseek-v4-flash-q2_session.json",
+        "artifact": "20261219T230934.774066+0000_ds4_deepseek-v4-flash-q2_session.json",
         "canonical": true,
         "configured_context": 524288,
         "kv_pool_tokens": 524288,
-        "measured": "2026-12-12",
+        "measured": "2026-12-19",
         "model": "deepseek-v4-flash",
         "model_identity": "f71f23d552d664e523b422157b2befbf74040380",
         "optimal_streams": 1,
@@ -58,22 +58,22 @@
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 401.6938691158153,
-          "tg128": 40.732925648897684
+          "pp512": 502.55793803404464,
+          "tg128": 44.916760012591496
         },
         "runtime": "ds4",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 11578.0,
-            "prefill_tokens_per_second": 444.068418693038,
-            "report_decode_tokens_per_second": 32.92785829586354,
-            "sessions": 12,
+            "output_tokens_per_session": 11960.5,
+            "prefill_tokens_per_second": 460.87828932258253,
+            "report_decode_tokens_per_second": 37.08753898102525,
+            "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 7.4066531975135925,
+            "sessions_per_hour": 7.8770946744593555,
             "sessions_per_hour_range": [
-              6.704869264121843,
-              7.606834689490309
+              7.735755713553983,
+              8.018433635364728
             ]
           }
         },
@@ -84,19 +84,19 @@
     "ds4/deepseek-v4.1-flash-1214-q2": {
       "campaign": false,
       "capability": {
-        "artifact": "20261216T193955.838913+0000_ds4_deepseek-v4-1-flash-1214-q2.json",
+        "artifact": "20261220T053753.102276+0000_ds4_deepseek-v4-1-flash-1214-q2.json",
         "audit_aptitude": {
           "interval": [
-            0.6116784451932512,
-            1.0
+            0.5208234850600961,
+            0.9791765149399039
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.9285714285714286
+          "vuln_score": 0.8571428571428572
         },
-        "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_rate": 0.9722222222222222,
+        "clean_samples": 35,
         "failed_checks": [],
         "features": {
           "json_schema": "broken",
@@ -127,11 +127,11 @@
       "role": "interactive",
       "session": {
         "active_slots": 1,
-        "artifact": "20261216T194033.814505+0000_ds4_deepseek-v4-1-flash-1214-q2_session.json",
+        "artifact": "20261220T053830.991464+0000_ds4_deepseek-v4-1-flash-1214-q2_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 262144,
-        "measured": "2026-12-16",
+        "measured": "2026-12-20",
         "model": "deepseek-v4.1-flash",
         "model_identity": "e16f882c5014e9e85d1187180c93ea44f651b741",
         "optimal_streams": 1,
@@ -139,22 +139,22 @@
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 29.749820521166075,
-          "tg128": 14.817915004468253
+          "pp512": 114.49381535371882,
+          "tg128": 22.856193579215603
         },
         "runtime": "ds4",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 26615.25,
-            "prefill_tokens_per_second": 208.71629702202443,
-            "report_decode_tokens_per_second": 13.956110628906501,
+            "output_tokens_per_session": 24064.75,
+            "prefill_tokens_per_second": 394.2887870305499,
+            "report_decode_tokens_per_second": 21.647895363199815,
             "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 1.5546603860993664,
+            "sessions_per_hour": 2.5845103563600063,
             "sessions_per_hour_range": [
-              1.553753580509356,
-              1.5555671916893765
+              2.5217904817835772,
+              2.647230230936435
             ]
           }
         },

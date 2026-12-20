@@ -168,8 +168,8 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 | Profile | Runtime | Tier | Sessions/h by streams | Measured |
 | -- | -- | -- | -- | -- |
-| `deepseek-v4-flash-q2` | ds4 | MoE | 1x 7.41 | 2026-12-12 |
-| `deepseek-v4.1-flash-1214-q2` | ds4 | MoE | 1x 1.55 | 2026-12-16 |
+| `deepseek-v4-flash-q2` | ds4 | MoE | 1x 7.88 | 2026-12-19 |
+| `deepseek-v4.1-flash-1214-q2` | ds4 | MoE | 1x 2.58 | 2026-12-20 |
 | `glm5.3-flash-q2` | ds4 | MoE | 1x 5.32 | 2026-12-12 |
 | `mistral-5-nano-mxfp4` | ds4 | MoE | 1x 5.78 | 2026-12-19 |
 | `ornith1.5-122b` | Splash | MoE | 1x 17.19, 2x 19.18, 4x 24.29 | 2026-12-13 |
@@ -179,7 +179,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 | Profile | Model | Engine | Context | Slots | KV pool | Complete |
 | -- | -- | -- | --: | --: | --: | -- |
-| `deepseek-v4-flash-q2` | `deepseek-v4-flash` | ds4, Metal | 524,288 | 1 | 524,288 | 12/12 |
+| `deepseek-v4-flash-q2` | `deepseek-v4-flash` | ds4, Metal | 524,288 | 1 | 524,288 | 8/8 |
 | `deepseek-v4.1-flash-1214-q2` | `deepseek-v4.1-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 8/8 |
 | `glm5.3-flash-q2` | `glm-5.3-flash` | ds4, Metal | 262,144 | 1 | 262,144 | 8/8 |
 | `mistral-5-nano-mxfp4` | `mistral-5-nano` | ds4, Metal | 1,048,576 | 1 | 1,048,576 | 7/8 |
@@ -192,8 +192,8 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 | Profile | Out tok/session | Prefill tok/s | Report decode tok/s | pp512 / tg128 |
 | -- | --: | --: | --: | -- |
-| `deepseek-v4-flash-q2` | 11,578 | 444.1 | 32.9 | 402 / 40.7 |
-| `deepseek-v4.1-flash-1214-q2` | 26,615 | 208.7 | 14.0 | 30 / 14.8 |
+| `deepseek-v4-flash-q2` | 11,960 | 460.9 | 37.1 | 503 / 44.9 |
+| `deepseek-v4.1-flash-1214-q2` | 24,065 | 394.3 | 21.6 | 114 / 22.9 |
 | `glm5.3-flash-q2` | 13,333 | 277.6 | 28.0 | 322 / 34.8 |
 | `mistral-5-nano-mxfp4` | 21,055 | 988.4 | 68.0 | 916 / 66.0 |
 | `ornith1.5-122b` | 16,026 | 1,461.8 | 99.2 | 2,023 / 176.2 |
@@ -205,8 +205,8 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 | Profile | Session JSON |
 | -- | -- |
-| `deepseek-v4-flash-q2` | `20261212T123611.263905+0000_ds4_deepseek-v4-flash-q2_session.json` |
-| `deepseek-v4.1-flash-1214-q2` | `20261216T194033.814505+0000_ds4_deepseek-v4-1-flash-1214-q2_session.json` |
+| `deepseek-v4-flash-q2` | `20261219T230934.774066+0000_ds4_deepseek-v4-flash-q2_session.json` |
+| `deepseek-v4.1-flash-1214-q2` | `20261220T053830.991464+0000_ds4_deepseek-v4-1-flash-1214-q2_session.json` |
 | `glm5.3-flash-q2` | `20261212T174201.769957+0000_ds4_glm5-3-flash-q2_session.json` |
 | `mistral-5-nano-mxfp4` | `20261219T173442.387263+0000_ds4_mistral-5-nano-mxfp4_session.json` |
 | `ornith1.5-122b` | `20261213T143435.274889+0000_splash_ornith1-5-122b_session.json` |
@@ -242,8 +242,8 @@ row's live model identity matched its config's pin.
 | Splash | `qwen4-35b-a3b` | passed | 34 of 36; fitness 7 of 8 | none | sound 7 of 7 |
 | Splash | `swift-inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
 | Splash | `swift-qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 7 of 8 |
-| ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.36, +0.89]; sound 6 of 7 |
-| ds4 | `deepseek-v4.1-flash-1214-q2` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.93 [+0.61, +1.00]; sound 8 of 8 |
+| ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.35, +0.90]; sound 6 of 7 |
+| ds4 | `deepseek-v4.1-flash-1214-q2` | passed | 35 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
 | ds4 | `glm5.3-flash-q2` | passed | 33 of 36; fitness 8 of 8 | schema ignored (broken) | +0.57 [+0.20, +0.80]; sound 8 of 8 |
 | ds4 | `mistral-5-nano-mxfp4` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
 | Splash | `ornith1.5-122b` | failed (clean_rate) | 17 of 22; fitness 8 of 8 | none | not scored |
@@ -268,8 +268,8 @@ row's live model identity matched its config's pin.
 | `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-10 | `20261210T055220.683188+0000_splash_qwen4-35b-a3b.json` |
 | `swift-inkling-2-mini` | yes | `9200a6d7c23b` | 2026-12-14 | `20261214T211650.260639+0000_splash_swift-inkling-2-mini.json` |
 | `swift-qwen4-35b-a3b` | yes | `660ec6cb76af` | 2026-12-14 | `20261214T092301.617245+0000_splash_swift-qwen4-35b-a3b.json` |
-| `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-11-20 | `20261120T201931.719098+0000_ds4_deepseek-v4-flash-q2.json` |
-| `deepseek-v4.1-flash-1214-q2` | no | `e16f882c5014` | 2026-12-16 | `20261216T193955.838913+0000_ds4_deepseek-v4-1-flash-1214-q2.json` |
+| `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-12-19 | `20261219T230857.958594+0000_ds4_deepseek-v4-flash-q2.json` |
+| `deepseek-v4.1-flash-1214-q2` | no | `e16f882c5014` | 2026-12-20 | `20261220T053753.102276+0000_ds4_deepseek-v4-1-flash-1214-q2.json` |
 | `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-12 | `20261212T123109.837701+0000_ds4_glm5-3-flash-q2.json` |
 | `mistral-5-nano-mxfp4` | yes | `f945e289c70e` | 2026-12-19 | `20261219T164009.819469+0000_ds4_mistral-5-nano-mxfp4.json` |
 | `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-13 | `20261213T143258.093058+0000_splash_ornith1-5-122b.json` |
