@@ -66,10 +66,34 @@ index 25d1daf..612f34a 100644
      }
      if (s->distributed || ds4_session_is_cpu(s)) {
 diff --git a/ds4_kvstore.c b/ds4_kvstore.c
-index c0618ac..bde241b 100644
+index c0618ac..33fc393 100644
 --- a/ds4_kvstore.c
 +++ b/ds4_kvstore.c
-@@ -565,6 +565,14 @@ double ds4_kvstore_entry_eviction_score(
+@@ -508,11 +508,12 @@ bool ds4_kvstore_touch_file(const char *path, uint32_t hits) {
+     return ok;
+ }
+ 
+-static bool kv_cache_incoming_supersedes_continued(
++static bool kv_cache_incoming_supersedes(
+         const ds4_kvstore_entry *e,
+         const ds4_kvstore_eviction_context *incoming) {
+     if (!e || !incoming || !incoming->text) return false;
+-    if (e->reason != DS4_KVSTORE_REASON_CONTINUED) return false;
++    if (e->reason != DS4_KVSTORE_REASON_CONTINUED &&
++        e->reason != DS4_KVSTORE_REASON_EVICT) return false;
+     if (e->text_bytes == 0 || e->text_bytes > SIZE_MAX) return false;
+     if ((size_t)e->text_bytes >= incoming->text_len) return false;
+     if (e->model_id != incoming->model_id) return false;
+@@ -556,7 +557,7 @@ double ds4_kvstore_entry_eviction_score(
+                    (double)e->tokens / (double)e->file_size;
+     if (kv_cache_reason_is_anchor(e->reason))
+         score *= KV_CACHE_ANCHOR_REASON_SCORE_FACTOR;
+-    if (kv_cache_incoming_supersedes_continued(e, incoming)) {
++    if (kv_cache_incoming_supersedes(e, incoming)) {
+         double h = effective_hits > 0.0 ?
+             effective_hits / (effective_hits + 1.0) : 0.0;
+         score *= KV_CACHE_CONTINUED_PREFIX_MIN_FACTOR +
+@@ -565,6 +566,14 @@ double ds4_kvstore_entry_eviction_score(
      return score;
  }
  
@@ -84,7 +108,7 @@ index c0618ac..bde241b 100644
  void ds4_kvstore_evict(ds4_kvstore *kc, const ds4_tokens *live,
                         uint64_t extra_bytes,
                         const ds4_kvstore_eviction_context *incoming) {
-@@ -575,23 +583,37 @@ void ds4_kvstore_evict(ds4_kvstore *kc, const ds4_tokens *live,
+@@ -575,23 +584,47 @@ void ds4_kvstore_evict(ds4_kvstore *kc, const ds4_tokens *live,
      uint64_t total = 0;
      for (int i = 0; i < kc->len; i++) total += kc->entry[i].file_size;
      const uint64_t target = kc->budget_bytes - extra_bytes;
@@ -96,7 +120,10 @@ index c0618ac..bde241b 100644
 +     * has moved past it. A hit-weighted score evicts the former first.
 +     * Prefixes of a pending lookup are skipped: the save of the outgoing
 +     * session runs before the incoming request reads the cache, and the
-+     * returning client's entries are the least recently used. */
++     * returning client's entries are the least recently used. Snapshots the
++     * incoming store extends go before anything else: each turn of a growing
++     * conversation stores a new file, and its predecessors, just restored and
++     * so recent, would otherwise push out other conversations' states. */
      while (total > target && kc->len > 0) {
 -        int victim = 0;
 -        double victim_score =
@@ -104,12 +131,15 @@ index c0618ac..bde241b 100644
 -                                             incoming);
 -        for (int i = 1; i < kc->len; i++) {
 +        int victim = -1;
++        bool victim_superseded = false;
 +        uint64_t victim_used = 0;
 +        double victim_score = 0.0;
 +        for (int i = 0; i < kc->len; i++) {
 +            if (kv_cache_entry_is_prefix_of(&kc->entry[i], kc->protect_text,
 +                                            protect_len))
 +                continue;
++            const bool superseded =
++                kv_cache_incoming_supersedes(&kc->entry[i], incoming);
 +            const uint64_t used = kc->entry[i].last_used ?
 +                kc->entry[i].last_used : kc->entry[i].created_at;
              double score =
@@ -118,13 +148,20 @@ index c0618ac..bde241b 100644
 -            if (score < victim_score ||
 -                (score == victim_score &&
 -                 kc->entry[i].last_used < kc->entry[victim].last_used))
-+            if (victim < 0 || used < victim_used ||
-+                (used == victim_used && score < victim_score))
-             {
-                 victim = i;
-+                victim_used = used;
-                 victim_score = score;
+-            {
+-                victim = i;
+-                victim_score = score;
++            if (victim >= 0 && superseded != victim_superseded) {
++                if (!superseded) continue;
++            } else if (victim >= 0 &&
++                       (used > victim_used ||
++                        (used == victim_used && score >= victim_score))) {
++                continue;
              }
++            victim = i;
++            victim_superseded = superseded;
++            victim_used = used;
++            victim_score = score;
          }
 +        if (victim < 0) break;
          ds4_kvstore_entry e = kc->entry[victim];
@@ -145,7 +182,7 @@ index a80e45b..7621b62 100644
      int len;
      int cap;
 diff --git a/ds4_server.c b/ds4_server.c
-index 312fad4..c25cf0a 100644
+index 312fad4..117b8b6 100644
 --- a/ds4_server.c
 +++ b/ds4_server.c
 @@ -3612,15 +3612,16 @@ static void append_mistral_conversation(buf *out, const chat_msgs *msgs,
@@ -235,7 +272,7 @@ index 312fad4..c25cf0a 100644
      }
      if (!multimodal && cached == 0) {
          disk_cached = kv_cache_try_load(s, slot, &j->req, &effective_prompt,
-@@ -22493,6 +22513,90 @@ static void test_kv_cache_eviction_decayed_hits_tie_break_by_age(void) {
+@@ -22493,6 +22513,144 @@ static void test_kv_cache_eviction_decayed_hits_tie_break_by_age(void) {
      rmdir(dir);
  }
  
@@ -323,15 +360,70 @@ index 312fad4..c25cf0a 100644
 +    rmdir(dir);
 +}
 +
++static void test_kv_cache_eviction_drops_superseded_snapshot_first(void) {
++    /* The store of a grown conversation makes its previous snapshot
++     * redundant; that snapshot goes before another conversation's state,
++     * even though the other one scores lower. */
++    char tmpl[] = "/tmp/ds4-kv-supersede-evict-test.XXXXXX";
++    char *dir = mkdtemp(tmpl);
++    TEST_ASSERT(dir != NULL);
++    if (!dir) return;
++
++    const char *prev_text = "system: agent b\nuser: read the file";
++    const char *other_text = "system: agent c\nuser: list the tree";
++    const char *incoming_text =
++        "system: agent b\nuser: read the file\ntool: contents";
++    test_kv_text_stub_file(dir, prev_text, KV_REASON_EVICT, 32768, 2048);
++    test_kv_text_stub_file(dir, other_text, KV_REASON_EVICT, 512, 2048);
++
++    char prev_sha[41], other_sha[41];
++    sha1_bytes_hex(prev_text, strlen(prev_text), prev_sha);
++    sha1_bytes_hex(other_text, strlen(other_text), other_sha);
++    char prev_name[44], other_name[44];
++    snprintf(prev_name, sizeof(prev_name), "%.40s.kv", prev_sha);
++    snprintf(other_name, sizeof(other_name), "%.40s.kv", other_sha);
++    char *prev_path = path_join(dir, prev_name);
++    char *other_path = path_join(dir, other_name);
++
++    kv_disk_cache kc = {0};
++    kc.enabled = true;
++    kc.dir = xstrdup(dir);
++    kc.opt = kv_cache_default_options();
++    uint64_t incoming_bytes =
++        KV_CACHE_FIXED_HEADER + 4u + strlen(incoming_text) + 2048u;
++    kc.budget_bytes =
++        incoming_bytes + KV_CACHE_FIXED_HEADER + 4u + strlen(other_text) + 2048u;
++    ds4_kvstore_eviction_context incoming = {
++        .text = incoming_text,
++        .text_len = strlen(incoming_text),
++        .model_id = 0,
++        .quant_bits = 2,
++        .ctx_size = 32768,
++        .reject_different_quant = false,
++    };
++    kv_cache_evict(&kc, NULL, incoming_bytes, &incoming);
++
++    TEST_ASSERT(access(prev_path, F_OK) != 0);
++    TEST_ASSERT(access(other_path, F_OK) == 0);
++
++    kv_cache_close(&kc);
++    unlink(prev_path);
++    unlink(other_path);
++    free(prev_path);
++    free(other_path);
++    rmdir(dir);
++}
++
  static void test_kv_cache_eviction_keeps_aligned_continued_frontiers(void) {
      char tmpl[] = "/tmp/ds4-kv-live-prefix-test.XXXXXX";
      char *dir = mkdtemp(tmpl);
-@@ -23360,6 +23464,8 @@ static void ds4_server_unit_tests_run(void) {
+@@ -23360,6 +23518,9 @@ static void ds4_server_unit_tests_run(void) {
      test_kv_cache_eviction_keeps_smaller_context_prefix();
      test_kv_cache_eviction_score_decays_stale_hits();
      test_kv_cache_eviction_decayed_hits_tie_break_by_age();
 +    test_kv_cache_eviction_keeps_newest_unhit_snapshot();
 +    test_kv_cache_eviction_keeps_pending_lookup_prefix();
++    test_kv_cache_eviction_drops_superseded_snapshot_first();
      test_kv_cache_eviction_keeps_aligned_continued_frontiers();
  }
  
