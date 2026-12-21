@@ -1,8 +1,18 @@
 diff --git a/ds4.c b/ds4.c
-index 25d1daf..815a695 100644
+index 25d1daf..612f34a 100644
 --- a/ds4.c
 +++ b/ds4.c
-@@ -94444,7 +94444,8 @@ fail:
+@@ -85016,6 +85016,9 @@ static int ds4_session_sync_internal(ds4_session *s, const ds4_tokens *prompt, c
+             }
+             for (uint32_t j = 0; j < step; j++) token_vec_push(&s->checkpoint, prompt->v[i + (int)j]);
+             i += (int)step;
++            /* Each finished chunk is a restorable checkpoint, as on the
++             * interrupt path; the progress callback stages it to disk. */
++            s->checkpoint_valid = true;
+             if (s->progress) s->progress(s->progress_ud, "prefill_chunk", i, prompt->len);
+         }
+         s->m5_graph.vis_spans = NULL;
+@@ -94444,7 +94447,8 @@ fail:
  }
  #endif
  
@@ -12,7 +22,7 @@ index 25d1daf..815a695 100644
                                       int top_k, float top_p, float min_p, uint64_t *rng,
                                       int *accepted, int accepted_cap,
                                       char *err, size_t errlen) {
-@@ -94529,6 +94530,9 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
+@@ -94529,6 +94533,9 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
          return -1;
      }
  
@@ -22,7 +32,7 @@ index 25d1daf..815a695 100644
      s->m5_mtp_cycles++;
      int target_tok;
      if (gpu_greedy) {
-@@ -94537,12 +94541,12 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
+@@ -94537,12 +94544,12 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
          uint64_t peek = *rng;
          target_tok = sample_top_p_min_p(verify_logits, V, temperature, top_k, top_p, min_p,
                                          &peek, s->sample_probs);
@@ -37,7 +47,7 @@ index 25d1daf..815a695 100644
          /* Accept both tokens: state is already cleanly at pos + 2!
           * When MTP has its own Attention KV cache, advance mtp_kv by 1 for the
           * accepted intermediate (draft, h_pos) pair so MTP stays causally synced. */
-@@ -94634,7 +94638,7 @@ static int ds4_session_eval_speculative_argmax_impl(
+@@ -94634,7 +94641,7 @@ static int ds4_session_eval_speculative_argmax_impl(
      if (ds4_model_is_mistral5()) {
          (void)max_tokens;
          (void)eos_token;
@@ -46,7 +56,7 @@ index 25d1daf..815a695 100644
                                           accepted, accepted_cap, err, errlen);
      }
      if (ds4_session_is_cpu(s)) {
-@@ -95520,7 +95524,7 @@ int ds4_session_eval_speculative(ds4_session *s, int first_token,
+@@ -95520,7 +95527,7 @@ int ds4_session_eval_speculative(ds4_session *s, int first_token,
              DS4_THINK_HIGH, temperature, top_k, top_p, min_p, rng, accepted, err, errlen);
  #endif
      if (ds4_model_is_mistral5()) {
@@ -55,8 +65,124 @@ index 25d1daf..815a695 100644
                                           accepted, accepted_cap, err, errlen);
      }
      if (s->distributed || ds4_session_is_cpu(s)) {
+diff --git a/ds4_kvstore.c b/ds4_kvstore.c
+index c0618ac..33fc393 100644
+--- a/ds4_kvstore.c
++++ b/ds4_kvstore.c
+@@ -508,11 +508,12 @@ bool ds4_kvstore_touch_file(const char *path, uint32_t hits) {
+     return ok;
+ }
+ 
+-static bool kv_cache_incoming_supersedes_continued(
++static bool kv_cache_incoming_supersedes(
+         const ds4_kvstore_entry *e,
+         const ds4_kvstore_eviction_context *incoming) {
+     if (!e || !incoming || !incoming->text) return false;
+-    if (e->reason != DS4_KVSTORE_REASON_CONTINUED) return false;
++    if (e->reason != DS4_KVSTORE_REASON_CONTINUED &&
++        e->reason != DS4_KVSTORE_REASON_EVICT) return false;
+     if (e->text_bytes == 0 || e->text_bytes > SIZE_MAX) return false;
+     if ((size_t)e->text_bytes >= incoming->text_len) return false;
+     if (e->model_id != incoming->model_id) return false;
+@@ -556,7 +557,7 @@ double ds4_kvstore_entry_eviction_score(
+                    (double)e->tokens / (double)e->file_size;
+     if (kv_cache_reason_is_anchor(e->reason))
+         score *= KV_CACHE_ANCHOR_REASON_SCORE_FACTOR;
+-    if (kv_cache_incoming_supersedes_continued(e, incoming)) {
++    if (kv_cache_incoming_supersedes(e, incoming)) {
+         double h = effective_hits > 0.0 ?
+             effective_hits / (effective_hits + 1.0) : 0.0;
+         score *= KV_CACHE_CONTINUED_PREFIX_MIN_FACTOR +
+@@ -565,6 +566,14 @@ double ds4_kvstore_entry_eviction_score(
+     return score;
+ }
+ 
++static bool kv_cache_entry_is_prefix_of(const ds4_kvstore_entry *e,
++                                        const char *text, size_t text_len) {
++    if (!text || e->text_bytes == 0 || e->text_bytes > text_len) return false;
++    char sha[41];
++    ds4_kvstore_sha1_bytes_hex(text, (size_t)e->text_bytes, sha);
++    return !strcmp(sha, e->sha);
++}
++
+ void ds4_kvstore_evict(ds4_kvstore *kc, const ds4_tokens *live,
+                        uint64_t extra_bytes,
+                        const ds4_kvstore_eviction_context *incoming) {
+@@ -575,23 +584,47 @@ void ds4_kvstore_evict(ds4_kvstore *kc, const ds4_tokens *live,
+     uint64_t total = 0;
+     for (int i = 0; i < kc->len; i++) total += kc->entry[i].file_size;
+     const uint64_t target = kc->budget_bytes - extra_bytes;
++    const size_t protect_len = kc->protect_text ? strlen(kc->protect_text) : 0;
++    /* Least recently used first; the score only orders entries last used in
++     * the same second. Agent clients interleaved on one slot each need their
++     * newest snapshot back on their next turn, and that snapshot has no hits
++     * yet, while a restored snapshot keeps its hit after the conversation
++     * has moved past it. A hit-weighted score evicts the former first.
++     * Prefixes of a pending lookup are skipped: the save of the outgoing
++     * session runs before the incoming request reads the cache, and the
++     * returning client's entries are the least recently used. Snapshots the
++     * incoming store extends go before anything else: each turn of a growing
++     * conversation stores a new file, and its predecessors, just restored and
++     * so recent, would otherwise push out other conversations' states. */
+     while (total > target && kc->len > 0) {
+-        int victim = 0;
+-        double victim_score =
+-            ds4_kvstore_entry_eviction_score(&kc->entry[0], live, now,
+-                                             incoming);
+-        for (int i = 1; i < kc->len; i++) {
++        int victim = -1;
++        bool victim_superseded = false;
++        uint64_t victim_used = 0;
++        double victim_score = 0.0;
++        for (int i = 0; i < kc->len; i++) {
++            if (kv_cache_entry_is_prefix_of(&kc->entry[i], kc->protect_text,
++                                            protect_len))
++                continue;
++            const bool superseded =
++                kv_cache_incoming_supersedes(&kc->entry[i], incoming);
++            const uint64_t used = kc->entry[i].last_used ?
++                kc->entry[i].last_used : kc->entry[i].created_at;
+             double score =
+                 ds4_kvstore_entry_eviction_score(&kc->entry[i], live, now,
+                                                  incoming);
+-            if (score < victim_score ||
+-                (score == victim_score &&
+-                 kc->entry[i].last_used < kc->entry[victim].last_used))
+-            {
+-                victim = i;
+-                victim_score = score;
++            if (victim >= 0 && superseded != victim_superseded) {
++                if (!superseded) continue;
++            } else if (victim >= 0 &&
++                       (used > victim_used ||
++                        (used == victim_used && score >= victim_score))) {
++                continue;
+             }
++            victim = i;
++            victim_superseded = superseded;
++            victim_used = used;
++            victim_score = score;
+         }
++        if (victim < 0) break;
+         ds4_kvstore_entry e = kc->entry[victim];
+         if (unlink(e.path) == 0) {
+             kv_logf(kc, DS4_KVSTORE_LOG_KVCACHE,
+diff --git a/ds4_kvstore.h b/ds4_kvstore.h
+index a80e45b..7621b62 100644
+--- a/ds4_kvstore.h
++++ b/ds4_kvstore.h
+@@ -71,6 +71,9 @@ typedef struct {
+     bool reject_different_quant;
+     ds4_kvstore_options opt;
+     int continued_last_store_tokens;
++    /* Prompt text of the request about to look the cache up; eviction keeps
++     * every entry that is a prefix of it. NULL when no lookup is pending. */
++    const char *protect_text;
+     ds4_kvstore_entry *entry;
+     int len;
+     int cap;
 diff --git a/ds4_server.c b/ds4_server.c
-index 312fad4..ff083ff 100644
+index 312fad4..117b8b6 100644
 --- a/ds4_server.c
 +++ b/ds4_server.c
 @@ -3612,15 +3612,16 @@ static void append_mistral_conversation(buf *out, const chat_msgs *msgs,
@@ -129,3 +255,175 @@ index 312fad4..ff083ff 100644
          parse_generated_message_ex_for_syntax(syntax,
                                                             text ? text : "",
                                                             require_thinking_closed,
+@@ -13723,8 +13736,15 @@ static void generate_job_inner(server *s, server_slot *slot, job *j) {
+         old_pos >= s->kv.opt.min_tokens) {
+         /* Loading a disk snapshot replaces the live Metal session.  Persist the
+          * current checkpoint first, otherwise a cache hit for an older prefix
+-         * would silently discard the newer conversation state. */
++         * would silently discard the newer conversation state.  The save may
++         * evict, so keep the entries the lookup below is about to load. */
++        pthread_mutex_lock(&s->kv_mu);
++        s->kv.protect_text = j->req.prompt_text;
++        pthread_mutex_unlock(&s->kv_mu);
+         kv_cache_store_current(s, slot, "evict");
++        pthread_mutex_lock(&s->kv_mu);
++        s->kv.protect_text = NULL;
++        pthread_mutex_unlock(&s->kv_mu);
+     }
+     if (!multimodal && cached == 0) {
+         disk_cached = kv_cache_try_load(s, slot, &j->req, &effective_prompt,
+@@ -22493,6 +22513,144 @@ static void test_kv_cache_eviction_decayed_hits_tie_break_by_age(void) {
+     rmdir(dir);
+ }
+ 
++static void test_kv_cache_eviction_keeps_newest_unhit_snapshot(void) {
++    /* Two agents on one slot: the snapshot restored a minute ago has a hit
++     * but its conversation has moved past it; the other agent's snapshot,
++     * saved just now, has none and is what that agent loads next. */
++    char tmpl[] = "/tmp/ds4-kv-lru-evict-test.XXXXXX";
++    char *dir = mkdtemp(tmpl);
++    TEST_ASSERT(dir != NULL);
++    if (!dir) return;
++
++    const char *old_sha = "1111111111111111111111111111111111111111";
++    const char *new_sha = "2222222222222222222222222222222222222222";
++    uint64_t now = (uint64_t)time(NULL);
++    test_kv_stub_file(dir, old_sha, KV_REASON_EVICT, 2048, 3, now - 60, 2048);
++    test_kv_stub_file(dir, new_sha, KV_REASON_EVICT, 2048, 0, now, 2048);
++
++    char old_name[44], new_name[44];
++    snprintf(old_name, sizeof(old_name), "%.40s.kv", old_sha);
++    snprintf(new_name, sizeof(new_name), "%.40s.kv", new_sha);
++    char *old_path = path_join(dir, old_name);
++    char *new_path = path_join(dir, new_name);
++
++    kv_disk_cache kc = {0};
++    kc.enabled = true;
++    kc.dir = xstrdup(dir);
++    kc.opt = kv_cache_default_options();
++    kc.budget_bytes = (KV_CACHE_FIXED_HEADER + 4u + 2048u) + 16u;
++    kv_cache_evict(&kc, NULL, 0, NULL);
++
++    TEST_ASSERT(access(old_path, F_OK) != 0);
++    TEST_ASSERT(access(new_path, F_OK) == 0);
++
++    kv_cache_close(&kc);
++    unlink(old_path);
++    unlink(new_path);
++    free(old_path);
++    free(new_path);
++    rmdir(dir);
++}
++
++static void test_kv_cache_eviction_keeps_pending_lookup_prefix(void) {
++    /* The outgoing session's save evicts before the incoming request reads
++     * the cache. The incoming conversation's snapshot is the cheaper victim
++     * by score, and must survive because it is what the lookup loads. */
++    char tmpl[] = "/tmp/ds4-kv-protect-evict-test.XXXXXX";
++    char *dir = mkdtemp(tmpl);
++    TEST_ASSERT(dir != NULL);
++    if (!dir) return;
++
++    const char *mine_text = "system: agent b\nuser: read the file";
++    const char *other_text = "system: agent c\nuser: list the tree";
++    const char *incoming_text =
++        "system: agent b\nuser: read the file\ntool: contents";
++    test_kv_text_stub_file(dir, mine_text, KV_REASON_EVICT, 512, 2048);
++    test_kv_text_stub_file(dir, other_text, KV_REASON_EVICT, 4096, 2048);
++
++    char mine_sha[41], other_sha[41];
++    sha1_bytes_hex(mine_text, strlen(mine_text), mine_sha);
++    sha1_bytes_hex(other_text, strlen(other_text), other_sha);
++    char mine_name[44], other_name[44];
++    snprintf(mine_name, sizeof(mine_name), "%.40s.kv", mine_sha);
++    snprintf(other_name, sizeof(other_name), "%.40s.kv", other_sha);
++    char *mine_path = path_join(dir, mine_name);
++    char *other_path = path_join(dir, other_name);
++
++    kv_disk_cache kc = {0};
++    kc.enabled = true;
++    kc.dir = xstrdup(dir);
++    kc.opt = kv_cache_default_options();
++    kc.budget_bytes =
++        (KV_CACHE_FIXED_HEADER + 4u + strlen(mine_text) + 2048u) + 16u;
++    kc.protect_text = incoming_text;
++    kv_cache_evict(&kc, NULL, 0, NULL);
++
++    TEST_ASSERT(access(mine_path, F_OK) == 0);
++    TEST_ASSERT(access(other_path, F_OK) != 0);
++
++    kv_cache_close(&kc);
++    unlink(mine_path);
++    unlink(other_path);
++    free(mine_path);
++    free(other_path);
++    rmdir(dir);
++}
++
++static void test_kv_cache_eviction_drops_superseded_snapshot_first(void) {
++    /* The store of a grown conversation makes its previous snapshot
++     * redundant; that snapshot goes before another conversation's state,
++     * even though the other one scores lower. */
++    char tmpl[] = "/tmp/ds4-kv-supersede-evict-test.XXXXXX";
++    char *dir = mkdtemp(tmpl);
++    TEST_ASSERT(dir != NULL);
++    if (!dir) return;
++
++    const char *prev_text = "system: agent b\nuser: read the file";
++    const char *other_text = "system: agent c\nuser: list the tree";
++    const char *incoming_text =
++        "system: agent b\nuser: read the file\ntool: contents";
++    test_kv_text_stub_file(dir, prev_text, KV_REASON_EVICT, 32768, 2048);
++    test_kv_text_stub_file(dir, other_text, KV_REASON_EVICT, 512, 2048);
++
++    char prev_sha[41], other_sha[41];
++    sha1_bytes_hex(prev_text, strlen(prev_text), prev_sha);
++    sha1_bytes_hex(other_text, strlen(other_text), other_sha);
++    char prev_name[44], other_name[44];
++    snprintf(prev_name, sizeof(prev_name), "%.40s.kv", prev_sha);
++    snprintf(other_name, sizeof(other_name), "%.40s.kv", other_sha);
++    char *prev_path = path_join(dir, prev_name);
++    char *other_path = path_join(dir, other_name);
++
++    kv_disk_cache kc = {0};
++    kc.enabled = true;
++    kc.dir = xstrdup(dir);
++    kc.opt = kv_cache_default_options();
++    uint64_t incoming_bytes =
++        KV_CACHE_FIXED_HEADER + 4u + strlen(incoming_text) + 2048u;
++    kc.budget_bytes =
++        incoming_bytes + KV_CACHE_FIXED_HEADER + 4u + strlen(other_text) + 2048u;
++    ds4_kvstore_eviction_context incoming = {
++        .text = incoming_text,
++        .text_len = strlen(incoming_text),
++        .model_id = 0,
++        .quant_bits = 2,
++        .ctx_size = 32768,
++        .reject_different_quant = false,
++    };
++    kv_cache_evict(&kc, NULL, incoming_bytes, &incoming);
++
++    TEST_ASSERT(access(prev_path, F_OK) != 0);
++    TEST_ASSERT(access(other_path, F_OK) == 0);
++
++    kv_cache_close(&kc);
++    unlink(prev_path);
++    unlink(other_path);
++    free(prev_path);
++    free(other_path);
++    rmdir(dir);
++}
++
+ static void test_kv_cache_eviction_keeps_aligned_continued_frontiers(void) {
+     char tmpl[] = "/tmp/ds4-kv-live-prefix-test.XXXXXX";
+     char *dir = mkdtemp(tmpl);
+@@ -23360,6 +23518,9 @@ static void ds4_server_unit_tests_run(void) {
+     test_kv_cache_eviction_keeps_smaller_context_prefix();
+     test_kv_cache_eviction_score_decays_stale_hits();
+     test_kv_cache_eviction_decayed_hits_tie_break_by_age();
++    test_kv_cache_eviction_keeps_newest_unhit_snapshot();
++    test_kv_cache_eviction_keeps_pending_lookup_prefix();
++    test_kv_cache_eviction_drops_superseded_snapshot_first();
+     test_kv_cache_eviction_keeps_aligned_continued_frontiers();
+ }
+ 
