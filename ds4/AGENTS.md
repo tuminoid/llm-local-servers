@@ -24,6 +24,15 @@ in [BENCHMARKS.md](BENCHMARKS.md).
   prefix. Retest plain replies, tool-result continuation and prefix reuse.
   The patch also keeps Mistral 5 stop tokens out of committed MTP drafts
   to avoid replaying the prompt at the end of generation.
+  It evicts disk checkpoints least recently used first. Upstream ranks
+  them by hits, so with clients interleaved on one slot, each client's
+  newest snapshot (no hits yet) was evicted before its next turn, while
+  restored snapshots the conversation had outgrown stayed, and that turn
+  re-prefilled from token 0. It also marks each finished Mistral 5 prefill
+  chunk as a valid checkpoint; upstream marks only the finished prompt, so
+  every continued checkpoint during a cold prefill failed to stage. Retest
+  with interleaved deep sessions: `kv cache evicted`, `kv cache skipped`
+  and `ctx=0..` prefills in the log.
   ds4's own Makefile needs GNU Make's built-in rules, so `install.sh`
   clears the `MAKEFLAGS` this repository's Makefile exports.
 - Model identity is the HF cache blob name, which is the LFS sha256 of the

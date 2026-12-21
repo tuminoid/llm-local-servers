@@ -1,8 +1,18 @@
 diff --git a/ds4.c b/ds4.c
-index 25d1daf..815a695 100644
+index 25d1daf..612f34a 100644
 --- a/ds4.c
 +++ b/ds4.c
-@@ -94444,7 +94444,8 @@ fail:
+@@ -85016,6 +85016,9 @@ static int ds4_session_sync_internal(ds4_session *s, const ds4_tokens *prompt, c
+             }
+             for (uint32_t j = 0; j < step; j++) token_vec_push(&s->checkpoint, prompt->v[i + (int)j]);
+             i += (int)step;
++            /* Each finished chunk is a restorable checkpoint, as on the
++             * interrupt path; the progress callback stages it to disk. */
++            s->checkpoint_valid = true;
+             if (s->progress) s->progress(s->progress_ud, "prefill_chunk", i, prompt->len);
+         }
+         s->m5_graph.vis_spans = NULL;
+@@ -94444,7 +94447,8 @@ fail:
  }
  #endif
  
@@ -12,7 +22,7 @@ index 25d1daf..815a695 100644
                                       int top_k, float top_p, float min_p, uint64_t *rng,
                                       int *accepted, int accepted_cap,
                                       char *err, size_t errlen) {
-@@ -94529,6 +94530,9 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
+@@ -94529,6 +94533,9 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
          return -1;
      }
  
@@ -22,7 +32,7 @@ index 25d1daf..815a695 100644
      s->m5_mtp_cycles++;
      int target_tok;
      if (gpu_greedy) {
-@@ -94537,12 +94541,12 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
+@@ -94537,12 +94544,12 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
          uint64_t peek = *rng;
          target_tok = sample_top_p_min_p(verify_logits, V, temperature, top_k, top_p, min_p,
                                          &peek, s->sample_probs);
@@ -37,7 +47,7 @@ index 25d1daf..815a695 100644
          /* Accept both tokens: state is already cleanly at pos + 2!
           * When MTP has its own Attention KV cache, advance mtp_kv by 1 for the
           * accepted intermediate (draft, h_pos) pair so MTP stays causally synced. */
-@@ -94634,7 +94638,7 @@ static int ds4_session_eval_speculative_argmax_impl(
+@@ -94634,7 +94641,7 @@ static int ds4_session_eval_speculative_argmax_impl(
      if (ds4_model_is_mistral5()) {
          (void)max_tokens;
          (void)eos_token;
@@ -46,7 +56,7 @@ index 25d1daf..815a695 100644
                                           accepted, accepted_cap, err, errlen);
      }
      if (ds4_session_is_cpu(s)) {
-@@ -95520,7 +95524,7 @@ int ds4_session_eval_speculative(ds4_session *s, int first_token,
+@@ -95520,7 +95527,7 @@ int ds4_session_eval_speculative(ds4_session *s, int first_token,
              DS4_THINK_HIGH, temperature, top_k, top_p, min_p, rng, accepted, err, errlen);
  #endif
      if (ds4_model_is_mistral5()) {
@@ -55,8 +65,45 @@ index 25d1daf..815a695 100644
                                           accepted, accepted_cap, err, errlen);
      }
      if (s->distributed || ds4_session_is_cpu(s)) {
+diff --git a/ds4_kvstore.c b/ds4_kvstore.c
+index c0618ac..f7339f9 100644
+--- a/ds4_kvstore.c
++++ b/ds4_kvstore.c
+@@ -575,20 +575,29 @@ void ds4_kvstore_evict(ds4_kvstore *kc, const ds4_tokens *live,
+     uint64_t total = 0;
+     for (int i = 0; i < kc->len; i++) total += kc->entry[i].file_size;
+     const uint64_t target = kc->budget_bytes - extra_bytes;
++    /* Least recently used first; the score only orders entries last used in
++     * the same second. Agent clients interleaved on one slot each need their
++     * newest snapshot back on their next turn, and that snapshot has no hits
++     * yet, while a restored snapshot keeps its hit after the conversation
++     * has moved past it. A hit-weighted score evicts the former first. */
+     while (total > target && kc->len > 0) {
+         int victim = 0;
++        uint64_t victim_used = kc->entry[0].last_used ?
++            kc->entry[0].last_used : kc->entry[0].created_at;
+         double victim_score =
+             ds4_kvstore_entry_eviction_score(&kc->entry[0], live, now,
+                                              incoming);
+         for (int i = 1; i < kc->len; i++) {
++            const uint64_t used = kc->entry[i].last_used ?
++                kc->entry[i].last_used : kc->entry[i].created_at;
+             double score =
+                 ds4_kvstore_entry_eviction_score(&kc->entry[i], live, now,
+                                                  incoming);
+-            if (score < victim_score ||
+-                (score == victim_score &&
+-                 kc->entry[i].last_used < kc->entry[victim].last_used))
++            if (used < victim_used ||
++                (used == victim_used && score < victim_score))
+             {
+                 victim = i;
++                victim_used = used;
+                 victim_score = score;
+             }
+         }
 diff --git a/ds4_server.c b/ds4_server.c
-index 312fad4..ff083ff 100644
+index 312fad4..b3bf03e 100644
 --- a/ds4_server.c
 +++ b/ds4_server.c
 @@ -3612,15 +3612,16 @@ static void append_mistral_conversation(buf *out, const chat_msgs *msgs,
@@ -129,3 +176,57 @@ index 312fad4..ff083ff 100644
          parse_generated_message_ex_for_syntax(syntax,
                                                             text ? text : "",
                                                             require_thinking_closed,
+@@ -22493,6 +22506,45 @@ static void test_kv_cache_eviction_decayed_hits_tie_break_by_age(void) {
+     rmdir(dir);
+ }
+ 
++static void test_kv_cache_eviction_keeps_newest_unhit_snapshot(void) {
++    /* Two agents on one slot: the snapshot restored a minute ago has a hit
++     * but its conversation has moved past it; the other agent's snapshot,
++     * saved just now, has none and is what that agent loads next. */
++    char tmpl[] = "/tmp/ds4-kv-lru-evict-test.XXXXXX";
++    char *dir = mkdtemp(tmpl);
++    TEST_ASSERT(dir != NULL);
++    if (!dir) return;
++
++    const char *old_sha = "1111111111111111111111111111111111111111";
++    const char *new_sha = "2222222222222222222222222222222222222222";
++    uint64_t now = (uint64_t)time(NULL);
++    test_kv_stub_file(dir, old_sha, KV_REASON_EVICT, 2048, 3, now - 60, 2048);
++    test_kv_stub_file(dir, new_sha, KV_REASON_EVICT, 2048, 0, now, 2048);
++
++    char old_name[44], new_name[44];
++    snprintf(old_name, sizeof(old_name), "%.40s.kv", old_sha);
++    snprintf(new_name, sizeof(new_name), "%.40s.kv", new_sha);
++    char *old_path = path_join(dir, old_name);
++    char *new_path = path_join(dir, new_name);
++
++    kv_disk_cache kc = {0};
++    kc.enabled = true;
++    kc.dir = xstrdup(dir);
++    kc.opt = kv_cache_default_options();
++    kc.budget_bytes = (KV_CACHE_FIXED_HEADER + 4u + 2048u) + 16u;
++    kv_cache_evict(&kc, NULL, 0, NULL);
++
++    TEST_ASSERT(access(old_path, F_OK) != 0);
++    TEST_ASSERT(access(new_path, F_OK) == 0);
++
++    kv_cache_close(&kc);
++    unlink(old_path);
++    unlink(new_path);
++    free(old_path);
++    free(new_path);
++    rmdir(dir);
++}
++
+ static void test_kv_cache_eviction_keeps_aligned_continued_frontiers(void) {
+     char tmpl[] = "/tmp/ds4-kv-live-prefix-test.XXXXXX";
+     char *dir = mkdtemp(tmpl);
+@@ -23360,6 +23412,7 @@ static void ds4_server_unit_tests_run(void) {
+     test_kv_cache_eviction_keeps_smaller_context_prefix();
+     test_kv_cache_eviction_score_decays_stale_hits();
+     test_kv_cache_eviction_decayed_hits_tie_break_by_age();
++    test_kv_cache_eviction_keeps_newest_unhit_snapshot();
+     test_kv_cache_eviction_keeps_aligned_continued_frontiers();
+ }
+ 
