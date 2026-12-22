@@ -167,11 +167,30 @@ between machines; the launcher adapts to the machine.
 
 ### State pins and lists once
 
-A runtime version, archive digest, model revision or model list is set in
+A runtime version, its pin, a model revision or a model list is set in
 code -- the root Makefile, a launcher, or a model config -- and prose points
 there instead of restating it. A version in prose is measurement
 provenance (what a retained result ran on) or dated history, never a claim
 about the current pin, which would go stale at the next bump.
+
+### Engine versions per profile
+
+A model config names the engine version its results were measured on
+(`<PREFIX>_VERSION`), so a new version costs a rerun only of the profiles
+that move to it. The root Makefile lists each runtime's versions with their
+pins, newest first and at most three; before a fourth, move or drop the
+profiles on the oldest.
+
+- A profile moves together with its results: change the config, rerun the
+  Capability Check and the session, import both. `make test` fails when a
+  record and its config name different versions.
+- Move a profile for a fix that affects it or a real gain. To look for a
+  gain, measure one profile on the new version first, and leave the others
+  where they are when it gains less than 10%.
+- An exported `<PREFIX>_VERSION` wins over the config, and `latest` means the
+  newest listed version, never an unreviewed upstream release. Keep it
+  exported for every verb of that run: bench and capability refuse a server
+  on another version.
 
 ### Host-adaptive defaults
 

@@ -49,6 +49,7 @@ def evidence(tag):
     base, status = runtime.check_live(values, owner, identity)
     identity.update(checked=True, matched=True, managed_pid=owner["pid"],
                     configured_context=owner["context"], release=release,
+                    runtime_version=release["version"],
                     live_identity=status["identity"])
     return values, owner, base, status, identity
 

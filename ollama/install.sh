@@ -25,13 +25,12 @@ if [[ "$(uname -s)" != Darwin ]]; then
     printf 'error: this repository serves Apple Silicon Macs; this host is %s\n' "$(uname -s)" >&2
     exit 1
 fi
-sha_var="OLLAMA_ARCHIVE_SHA256_DARWIN"
 asset="ollama-darwin.tgz"
 
-expected_sha="${!sha_var:-}"
+expected_sha="${OLLAMA_ARCHIVE_SHA256:-}"
 if [[ ! "${expected_sha}" =~ ^[0-9a-f]{64}$ ]]; then
-    printf 'error: %s must be the reviewed release digest for %s\n' \
-        "${sha_var}" "${asset}" >&2
+    printf 'error: OLLAMA_ARCHIVE_SHA256 must be the reviewed release digest for %s\n' \
+        "${asset}" >&2
     exit 1
 fi
 

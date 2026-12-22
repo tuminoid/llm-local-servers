@@ -80,37 +80,71 @@ export HF_HUB_VERSION
 require = missing=; for t in $(1); do command -v $$t >/dev/null 2>&1 || missing="$$missing $$t"; done; \
 	test -z "$$missing" || { echo "error: missing required tool(s):$$missing" >&2; exit 1; };
 
+# Engine versions. <PREFIX>_VERSIONS lists the pinned ones of a runtime,
+# newest first, at most three, each with its pin below it. A model config
+# names the version its results were measured on; an exported
+# <PREFIX>_VERSION wins over it, and `latest` is the newest listed one. A
+# version outside the list needs its pin exported too.
+#
+# $(call version,PREFIX,CONF): the version this invocation uses, empty when
+# neither the user nor MODEL chooses one.
+version = $(patsubst latest,$(firstword $($(1)_VERSIONS)),$(or $($(1)_VERSION),$(if \
+	$(wildcard $(2)),$(shell bash -c 'source "$$1"; printf %s "$${!2-}"' bash '$(2)' $(1)_VERSION))))
+# $(call pin,PREFIX,NAME): that version's pin, else the exported one.
+pin = $(or $($(1)_$(2)_$($(1)_VERSION)),$($(1)_$(2)))
+# $(call check_version,PREFIX,PINS): a recipe line that refuses an unpinned version.
+check_version = $(if $(strip $(foreach p,$(2),$(if $($(p)),,$(p)))), \
+	echo "error: $(1)_VERSION '$($(1)_VERSION)' is not one of: $($(1)_VERSIONS)" >&2; \
+	echo "export $(2) with it to use another version" >&2; exit 1;)
+# $(call install,PREFIX,PINS,SCRIPT): the chosen version, or every listed one.
+install = $(if $($(1)_VERSION),$(call check_version,$(1),$(2)) ./$(3),for v in $($(1)_VERSIONS); do \
+	$(MAKE) --no-print-directory $@ $(1)_VERSION=$$v || exit 1; done)
+
 SPLASH_DIR := splash
-DS4_DIR := ds4
-SPLASH_VERSION ?= 1.8.0
-SPLASH_ARCHIVE_SHA256 ?= b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a
-export SPLASH_VERSION SPLASH_ARCHIVE_SHA256
 SPLASH_MODEL_CONF ?= $(SPLASH_DIR)/models/$(MODEL).conf
+SPLASH_VERSIONS := 1.8.0
+SPLASH_ARCHIVE_SHA256_1.8.0 := b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a
+override SPLASH_VERSION := $(call version,SPLASH,$(SPLASH_MODEL_CONF))
+override SPLASH_ARCHIVE_SHA256 := $(call pin,SPLASH,ARCHIVE_SHA256)
+export SPLASH_VERSION SPLASH_ARCHIVE_SHA256
+
+# ds4 has no releases: a version is a source commit with the patch applied on
+# top, its pin. Another patch on the same commit is <commit>-2, and so on.
+DS4_DIR := ds4
+DS4_VERSIONS := 3ac9b79bea2dbd8375c47ddf347fe35535197038
+override DS4_VERSION := $(call version,DS4,$(DS4_DIR)/models/$(MODEL).conf)
+override DS4_PATCH := $(abspath $(or $(wildcard $(DS4_DIR)/patches/$(DS4_VERSION).patch),$(DS4_PATCH)))
+export DS4_VERSION DS4_PATCH
 
 KAPITSA_DIR := kapitsa
+KAPITSA_MODEL_CONF ?= $(KAPITSA_DIR)/models/$(MODEL).conf
 # The release's darwin-arm64 archive, and its source commit (the tag's merge
 # commit), which carries the model converters the archive leaves out.
-KAPITSA_VERSION ?= 0.2.36
-KAPITSA_ARCHIVE_SHA256 ?= c88e9eecad73dab17aa300aa6dfab4a4a3370bc06b8f44e04a3e6928c482d1b3
-KAPITSA_SOURCE_COMMIT ?= fe6a17af95a58085dcea40f06764b893c2c58ec8
+KAPITSA_VERSIONS := 0.2.36
+KAPITSA_ARCHIVE_SHA256_0.2.36 := c88e9eecad73dab17aa300aa6dfab4a4a3370bc06b8f44e04a3e6928c482d1b3
+KAPITSA_SOURCE_COMMIT_0.2.36 := fe6a17af95a58085dcea40f06764b893c2c58ec8
+override KAPITSA_VERSION := $(call version,KAPITSA,$(KAPITSA_MODEL_CONF))
+override KAPITSA_ARCHIVE_SHA256 := $(call pin,KAPITSA,ARCHIVE_SHA256)
+override KAPITSA_SOURCE_COMMIT := $(call pin,KAPITSA,SOURCE_COMMIT)
 export KAPITSA_VERSION KAPITSA_ARCHIVE_SHA256 KAPITSA_SOURCE_COMMIT
-KAPITSA_MODEL_CONF ?= $(KAPITSA_DIR)/models/$(MODEL).conf
 
 OLLAMA_DIR := ollama
 # Managed Ollama runtimes, all reviewed releases with the digest of the
 # universal ollama-darwin.tgz from the release's sha256sum.txt; ollama-install
 # refuses an unverified archive.
-# Default 0.40.19, for every profile: llama.cpp b12734,
-# past the Metal mul_mat_id fix for nine-expert MoE layers and the first
-# whose Metal backend runs NVFP4 matmuls. The M5's MLX
-# profiles passed the post-prefill commit memory runaway retest on 0.40.6
+# 0.40.19: llama.cpp b12734, past the Metal mul_mat_id fix for nine-expert
+# MoE layers and the first whose Metal backend runs NVFP4 matmuls. The M5's
+# MLX profiles passed the post-prefill commit memory runaway retest on 0.40.6
 # (2026-10-17: three cache-busted deep prefills under a watchdog), which
 # 0.33.2, 0.33.3 and 0.34.2 failed; all four passed it again on 0.40.8
 # (2026-10-23, ollama/BENCHMARKS.md). 0.40.x keeps a second model index,
 # manifests-v2/; 0.40.1's local compat migration rewrote older GGUF tags
 # there, which 0.40.3 and later no longer do on load (ollama/AGENTS.md).
-OLLAMA_VERSION ?= 0.40.19
-OLLAMA_ARCHIVE_SHA256_DARWIN ?= c335802128e9ac33fc0599fa9da661c3d44fbe0dc0176bb6a2f4134386205942
+OLLAMA_VERSIONS := 0.40.19
+OLLAMA_ARCHIVE_SHA256_0.40.19 := c335802128e9ac33fc0599fa9da661c3d44fbe0dc0176bb6a2f4134386205942
+override OLLAMA_VERSION := $(call version,OLLAMA,$(OLLAMA_DIR)/models/$(MODEL).conf)
+override OLLAMA_ARCHIVE_SHA256 := $(call pin,OLLAMA,ARCHIVE_SHA256)
+export OLLAMA_VERSION OLLAMA_ARCHIVE_SHA256
 # Expected active runner slots; must match the OLLAMA_NUM_PARALLEL used at start.
 OLLAMA_BENCH_JOBS ?= 1
 OLLAMA_BENCH_LOAD_ONLY ?= 0
@@ -141,9 +175,11 @@ help:
 	@echo ""
 	@echo "  Usage: make <runtime>-<verb> [MODEL=<name>]"
 	@echo "  MODEL is required by pull, start, bench and capability."
+	@echo "  A model config names its engine version; <RUNTIME>_VERSION=<version> or"
+	@echo "  =latest, exported or on the command line, overrides it."
 	@echo ""
 	@echo "  Verbs:"
-	@echo "    install     Install or check the pinned runtime"
+	@echo "    install     Install or check the pinned versions, or MODEL's alone"
 	@echo "    pull        Download and verify the model's pinned revision"
 	@echo "    start       Start the server detached and load the model"
 	@echo "    status      Show process, identity, context and memory"
@@ -270,35 +306,33 @@ ollama-model-check:
 		echo "available:" >&2; \
 		echo "  $(patsubst $(OLLAMA_DIR)/models/%.conf,%,$(wildcard $(OLLAMA_DIR)/models/*.conf))" >&2; \
 		exit 1; }
+	@$(call check_version,OLLAMA,OLLAMA_ARCHIVE_SHA256)
 
 ollama-install:
 	@$(call require,curl tar)
-	@OLLAMA_VERSION=$(OLLAMA_VERSION) \
-		OLLAMA_ARCHIVE_SHA256_DARWIN=$(OLLAMA_ARCHIVE_SHA256_DARWIN) \
-		./$(OLLAMA_DIR)/install.sh
+	@$(call install,OLLAMA,OLLAMA_ARCHIVE_SHA256,$(OLLAMA_DIR)/install.sh)
 
 ollama-start: ollama-model-check
 	@$(call require,curl)
-	@OLLAMA_VERSION=$(OLLAMA_VERSION) ./$(OLLAMA_DIR)/run.sh $(MODEL)
+	@./$(OLLAMA_DIR)/run.sh $(MODEL)
 
 ollama-pull: ollama-model-check
 	@$(call require,curl)
-	@OLLAMA_VERSION=$(OLLAMA_VERSION) ./$(OLLAMA_DIR)/pull.sh $(MODEL)
+	@./$(OLLAMA_DIR)/pull.sh $(MODEL)
 
 ollama-stop:
-	@OLLAMA_VERSION=$(OLLAMA_VERSION) ./$(OLLAMA_DIR)/stop.sh
+	@./$(OLLAMA_DIR)/stop.sh
 
 ollama-status:
 	@$(call require,curl python3)
-	@OLLAMA_VERSION=$(OLLAMA_VERSION) ./$(OLLAMA_DIR)/status.sh
+	@./$(OLLAMA_DIR)/status.sh
 
 ollama-logs:
 	@tail -f "$${XDG_STATE_HOME:-$${HOME}/.local/state}/ollama/server.log"
 
 ollama-bench: ollama-model-check audit-bench-check
 	@$(call require,python3)
-	@OLLAMA_VERSION=$(OLLAMA_VERSION) \
-		OLLAMA_BENCH_JOBS=$(OLLAMA_BENCH_JOBS) \
+	@OLLAMA_BENCH_JOBS=$(OLLAMA_BENCH_JOBS) \
 		OLLAMA_BENCH_LOAD_ONLY=$(OLLAMA_BENCH_LOAD_ONLY) \
 		$(AUDIT_BENCH_ENV) \
 		PYTHONPATH="$(AUDIT_BENCH_SRC)" \
@@ -316,10 +350,11 @@ splash-model-check:
 		echo "error: set MODEL to a Splash config name:" >&2; \
 		echo "  $(patsubst $(SPLASH_DIR)/models/%.conf,%,$(wildcard $(SPLASH_DIR)/models/*.conf))" >&2; \
 		exit 1; }
+	@$(call check_version,SPLASH,SPLASH_ARCHIVE_SHA256)
 
 splash-install:
 	@$(call require,uv tar)
-	@./$(SPLASH_DIR)/install.sh
+	@$(call install,SPLASH,SPLASH_ARCHIVE_SHA256,$(SPLASH_DIR)/install.sh)
 
 splash-pull: splash-model-check
 	@$(call require,uv)
@@ -357,10 +392,11 @@ kapitsa-model-check:
 		echo "error: set MODEL to a Kapitsa config name:" >&2; \
 		echo "  $(patsubst $(KAPITSA_DIR)/models/%.conf,%,$(wildcard $(KAPITSA_DIR)/models/*.conf))" >&2; \
 		exit 1; }
+	@$(call check_version,KAPITSA,KAPITSA_ARCHIVE_SHA256 KAPITSA_SOURCE_COMMIT)
 
 kapitsa-install:
 	@$(call require,uv tar git)
-	@./$(KAPITSA_DIR)/install.sh
+	@$(call install,KAPITSA,KAPITSA_ARCHIVE_SHA256 KAPITSA_SOURCE_COMMIT,$(KAPITSA_DIR)/install.sh)
 
 kapitsa-pull: kapitsa-model-check
 	@$(call require,uv)
@@ -398,10 +434,11 @@ ds4-model-check:
 		echo "error: set MODEL to a ds4 config name:" >&2; \
 		echo "  $(patsubst $(DS4_DIR)/models/%.conf,%,$(wildcard $(DS4_DIR)/models/*.conf))" >&2; \
 		exit 1; }
+	@$(call check_version,DS4,DS4_PATCH)
 
 ds4-install:
 	@$(call require,git cc)
-	@./$(DS4_DIR)/install.sh
+	@$(call install,DS4,DS4_PATCH,$(DS4_DIR)/install.sh)
 
 ds4-pull: ds4-model-check
 	@./$(DS4_DIR)/pull.sh $(MODEL)

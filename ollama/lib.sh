@@ -6,9 +6,8 @@ OLLAMA_STATE_DIR="${OLLAMA_STATE_DIR:-${XDG_STATE_HOME:-${HOME}/.local/state}/ol
 OLLAMA_PIDFILE="${OLLAMA_PIDFILE:-${OLLAMA_STATE_DIR}/server.pid}"
 OLLAMA_LOG="${OLLAMA_LOG:-${OLLAMA_STATE_DIR}/server.log}"
 OLLAMA_RUNTIME_ROOT="${OLLAMA_RUNTIME_ROOT:-${XDG_DATA_HOME:-${HOME}/.local/share}/ollama/runtime}"
-# The managed release is the root Makefile's OLLAMA_VERSION; every make
-# target passes it.
-OLLAMA_VERSION="${OLLAMA_VERSION:?set by the root Makefile}"
+# The root Makefile resolves the version; stop and status need none.
+OLLAMA_VERSION="${OLLAMA_VERSION:-}"
 
 ollama_bin() {
     if [[ -n "${OLLAMA_BIN:-}" ]]; then

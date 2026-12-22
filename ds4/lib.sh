@@ -8,11 +8,12 @@ DS4_STATE_DIR="${DS4_STATE_DIR:-${XDG_STATE_HOME:-${HOME}/.local/state}/ds4}"
 DS4_PIDFILE="${DS4_PIDFILE:-${DS4_STATE_DIR}/server.pid}"
 DS4_LOG="${DS4_LOG:-${DS4_STATE_DIR}/server.log}"
 DS4_DATA_DIR="${DS4_DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/ds4}"
-# ds4 has no releases; the pin is a source commit, built in place.
-DS4_COMMIT="${DS4_COMMIT:-3ac9b79bea2dbd8375c47ddf347fe35535197038}"
-DS4_SRC="${DS4_SRC:-${DS4_DATA_DIR}/src/${DS4_COMMIT}}"
-# Applied on top of the pin for API compatibility.
-DS4_PATCH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/compatibility.patch"
+# The root Makefile resolves the version, <commit> or <commit>-N built in
+# place, and the patch applied on top of it; stop and status need neither.
+DS4_VERSION="${DS4_VERSION:-}"
+DS4_COMMIT="${DS4_VERSION%%-*}"
+DS4_PATCH="${DS4_PATCH:-}"
+DS4_SRC="${DS4_SRC:-${DS4_DATA_DIR}/src/${DS4_VERSION}}"
 DS4_PORT="${DS4_PORT:-8023}"
 # Serving knobs, host settings; each model config declares DS4_MTP and
 # DS4_KV_DISK_MB.

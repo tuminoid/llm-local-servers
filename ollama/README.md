@@ -11,8 +11,8 @@ Ollama operating points still require
 ## macOS MLX baseline
 
 On Apple Silicon, `make ollama-install` selects the official
-universal `ollama-darwin.tgz` for the pinned version, verifies its own
-reviewed digest (`OLLAMA_ARCHIVE_SHA256_DARWIN`), and recreates the Linux
+universal `ollama-darwin.tgz` of each pinned version, verifies its own
+reviewed digest, and recreates the Linux
 `bin/` plus `lib/ollama/` layout under the managed runtime root -- the binary
 searches `<exe dir>/../lib/ollama` for its bundled MLX and llama.cpp
 runtimes, so a bare binary would silently lose them. Do not substitute a
@@ -25,14 +25,10 @@ tag whose manifest is `model_format: safetensors` (for example
 GGUF tags keep using llama.cpp. The MLX profiles are named for the artifact
 with an `-mlx` suffix.
 
-The fleet default runtime is the root Makefile's `OLLAMA_VERSION`, for
-every profile. A profile that needs another release declares it with
-`OLLAMA_RUNTIME_VERSION`; the M5's MLX profiles left their older release
-once the MLX memory runaway retest passed on 0.40.6
-([BENCHMARKS.md](BENCHMARKS.md)).
-
-Install a per-profile runtime with the reviewed digests recorded beside it in
-the root Makefile.
+Each model config names its release in `OLLAMA_VERSION`, and the root
+Makefile lists the releases with their digests (`OLLAMA_VERSIONS`). The M5's
+MLX profiles left their older release once the MLX memory runaway retest
+passed on 0.40.6 ([BENCHMARKS.md](BENCHMARKS.md)).
 
 The MLX runner serializes requests through a single slot and keeps
 its KV cache at model precision. `OLLAMA_NUM_PARALLEL`,

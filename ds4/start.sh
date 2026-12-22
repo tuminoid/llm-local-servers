@@ -60,7 +60,7 @@ if [[ -n "${DS4_TRACE:-}" ]]; then
     args+=(--trace "${DS4_TRACE}")
 fi
 
-printf 'ds4 %s serving %s on %s GiB: %s\n' "${DS4_COMMIT}" "${DS4_MODEL_FILE}" \
+printf 'ds4 %s serving %s on %s GiB: %s\n' "${DS4_VERSION}" "${DS4_MODEL_FILE}" \
     "${mem_gib}" "${args[*]}"
 printf '%s\n' "$$" > "${DS4_PIDFILE}"
 # Metal kernels load relative to the source tree.

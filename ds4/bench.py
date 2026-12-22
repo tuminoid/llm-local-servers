@@ -12,7 +12,7 @@ import urllib.request
 from audit_bench import OpenAIChatAdapter, Settings, openai_chat_fn, run_benchmark
 
 ROOT = pathlib.Path(__file__).resolve().parent
-KEYS = ("DS4_COMMIT", "DS4_PORT", "DS4_PIDFILE", "DS4_SERVED_NAME",
+KEYS = ("DS4_VERSION", "DS4_COMMIT", "DS4_PATCH", "DS4_PORT", "DS4_PIDFILE", "DS4_SERVED_NAME",
         "DS4_MODEL_REPO", "DS4_MODEL_REVISION", "DS4_MODEL_FILE", "DS4_MODEL_SHA256",
         "DS4_CTX", "DS4_SAMPLING", "DS4_CAP_REASONING", "DS4_CAP_TOOLS",
         "DS4_CAP_REASONING_MODE", "DS4_CAP_DISABLE_MODE", "DS4_CAP_SYSTEM_PROMPT")
@@ -34,22 +34,26 @@ def config(tag):
 
 
 def evidence(tag):
-    """Tie the live server to the pidfile, the pinned GGUF and the served id."""
+    """Tie the live server to the pidfile, the pinned build and GGUF, and the
+    served id."""
     conf, values = config(tag)
-    gguf = subprocess.run(
-        ["bash", "-c", 'source "$1"; source "$2"; ds4_gguf', "bash",
+    pinned = subprocess.run(
+        ["bash", "-c", 'set -e; source "$1"; source "$2"; ds4_server_bin; ds4_gguf', "bash",
          str(ROOT / "lib.sh"), str(conf)],
         capture_output=True, text=True, check=False)
-    if gguf.returncode:
-        raise RuntimeError(gguf.stderr.strip())
+    if pinned.returncode:
+        raise RuntimeError(pinned.stderr.strip())
+    server, gguf = pinned.stdout.splitlines()
     pidfile = pathlib.Path(values["DS4_PIDFILE"])
     if not pidfile.exists():
         raise RuntimeError("no managed ds4 server; run make ds4-start")
     pid = int(pidfile.read_text())
     command = subprocess.run(["ps", "-o", "command=", "-p", str(pid)],
                              capture_output=True, text=True, check=False).stdout.strip()
-    if gguf.stdout.strip() not in command:
+    if gguf not in command:
         raise RuntimeError(f"pid {pid} is not serving {values['DS4_MODEL_FILE']}")
+    if not command.startswith(f"{server} "):
+        raise RuntimeError(f"pid {pid} is not ds4 {values['DS4_VERSION']}")
     base = f"http://127.0.0.1:{values['DS4_PORT']}"
     # /v1/models lists compatibility aliases beside the loaded GGUF (V4 Flash
     # also answers as deepseek-v4-pro); the first entry is the loaded model.
@@ -66,6 +70,7 @@ def evidence(tag):
         "repo": values["DS4_MODEL_REPO"], "revision": values["DS4_MODEL_REVISION"],
         "file": values["DS4_MODEL_FILE"], "sha256": values["DS4_MODEL_SHA256"],
         "source": "HF cache blob name", "live_model": card,
+        "runtime_version": values["DS4_VERSION"],
     }
     return conf, values, base, card, command, slots, identity
 
@@ -105,7 +110,7 @@ def main():
         provenance_files={
             "adapter": pathlib.Path(__file__), "model_config": conf,
             "launcher": ROOT / "start.sh", "library": ROOT / "lib.sh",
-            "patch": ROOT / "compatibility.patch",
+            "patch": pathlib.Path(values["DS4_PATCH"]),
             "makefile": ROOT.parent / "Makefile",
         },
     )

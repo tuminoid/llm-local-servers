@@ -20,10 +20,12 @@ make ds4-status
 make ds4-stop
 ```
 
-`ds4-install` clones ds4 into `~/.local/share/ds4/src/<commit>`, applies
-`compatibility.patch` and builds it with the Xcode command-line tools. Point
-`DS4_SRC` at another checkout of the pinned commit to build there instead;
-it must be clean or carry only that patch.
+`ds4-install` clones each pinned version (`DS4_VERSIONS` in the root
+Makefile), or only the one a `MODEL` or an exported `DS4_VERSION` names, into
+`~/.local/share/ds4/src/<version>`, applies its patch from `patches/` and
+builds it with the Xcode command-line tools. To build one version in another
+checkout of its commit, point `DS4_SRC` there; it must be clean or carry
+only that patch.
 `make ds4-capability` runs the Capability Check. `make ds4-bench` exists for
 diagnosis only.
 

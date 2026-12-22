@@ -31,22 +31,10 @@ OLLAMA_MODEL="${OLLAMA_MODEL:-}"
 OLLAMA_MIN_VERSION="${OLLAMA_MIN_VERSION:-}"
 OLLAMA_CONTEXT_LENGTH="${OLLAMA_CONTEXT_LENGTH:-}"
 OLLAMA_KV_CACHE_TYPE="${OLLAMA_KV_CACHE_TYPE:-}"
-OLLAMA_RUNTIME_VERSION="${OLLAMA_RUNTIME_VERSION:-}"
 OLLAMA_CACHE_RAM="${OLLAMA_CACHE_RAM:-}"
 
 # shellcheck source=models/nemotron-3.5-bolt-74b-a9b-q3kxl.conf disable=SC1091
 source "${CONF_FILE}"
-
-# Per-profile managed runtime pin. lib.sh takes OLLAMA_VERSION from the root
-# Makefile before the conf is read, so a profile that needs a newer runtime
-# than the fleet default declares OLLAMA_RUNTIME_VERSION; an explicit
-# OLLAMA_RUNTIME_VERSION in the environment still wins over the conf through
-# the usual ${VAR:-default} pattern. The binary and min-version checks below
-# then resolve against the selected runtime.
-if [[ -n "${OLLAMA_RUNTIME_VERSION}" ]]; then
-    # shellcheck disable=SC2034  # read by ollama_bin() in the sourced lib.sh
-    OLLAMA_VERSION="${OLLAMA_RUNTIME_VERSION}"
-fi
 
 OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"
 OLLAMA_NUM_PARALLEL="${OLLAMA_NUM_PARALLEL:-1}"
@@ -107,13 +95,11 @@ if [[ -z "${actual_version}" ]] \
 fi
 # Pin guard: the binary must be the pinned release, not merely a new enough
 # one. The managed path encodes the version, but an explicit OLLAMA_BIN can
-# name a different runtime than the effective
-# OLLAMA_VERSION after the conf's OLLAMA_RUNTIME_VERSION applied above.
+# name a different runtime.
 if [[ "${actual_version}" != "${OLLAMA_VERSION}" ]]; then
     printf 'error: %s is Ollama %s, the pin for %s is %s\n' \
         "${OLLAMA_EXE}" "${actual_version}" "${OLLAMA_MODEL}" "${OLLAMA_VERSION}" >&2
-    printf 'pass OLLAMA_VERSION=%s, or make ollama-install\n' \
-        "${OLLAMA_VERSION}" >&2
+    printf 'run: make ollama-install\n' >&2
     exit 1
 fi
 
