@@ -27,7 +27,7 @@ its own.
   (Splash), `swift-qwen4-35b-a3b` (Splash).
 - **One agent at a time, best audit score:** `swift-inkling-2-mini` (Splash),
   +0.86 [+0.52, +0.98], 37.06 sessions/h at one stream; same score:
-  `qwen3.8-flash-next-iq3s` (Splash).
+  `muse-glimmer-1.5-30b` (Splash), `qwen3.8-flash-next-iq3s` (Splash).
 
 <!-- /results:picks -->
 
@@ -65,9 +65,9 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | =5 | `ornith1.5-35b-a3b` | Splash 1.8.0 | MoE | 29.79 @2x | 28.77-32.35 | 28.99 | +0.64 [+0.28, +0.84] | 2026-12-10 |
 | =5 | `clover-35b-a3b` | Kapitsa 0.2.36 | MoE | 29.23 @2x | 14.78-38.30 | 22.13 | +0.36 [+0.00, +0.62] | 2026-12-11 |
 | =5 | `inkling-2-mini` | Splash 1.8.0 | MoE | 28.25 @4x | 27.54-28.96 | 21.29 | +0.71 [+0.36, +0.89] | 2026-12-10 |
-| =5 | `nemotron-3.5-lightning-30b-mlx` | Ollama 0.40.19 | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
-| =5 | `qwen3.8-flash-next-iq3s` | Splash 1.8.0 | MoE | 18.50 @1x | 18.01-18.98 | 18.50 | +0.86 [+0.52, +0.98] | 2026-12-10 |
-| 11 | `muse-glimmer-30b-mlx` | Ollama 0.40.19 | dense | 14.42 @1x | 13.30-15.54 | 14.42 | +0.71 [+0.36, +0.89] | 2026-12-11 |
+| 9 | `muse-glimmer-1.5-30b` | Splash 1.9.1 | dense | 24.54 @4x | 23.39-25.70 | 16.23 | +0.86 [+0.52, +0.98] | 2026-12-22 |
+| =9 | `nemotron-3.5-lightning-30b-mlx` | Ollama 0.40.19 | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
+| =9 | `qwen3.8-flash-next-iq3s` | Splash 1.8.0 | MoE | 18.50 @1x | 18.01-18.98 | 18.50 | +0.86 [+0.52, +0.98] | 2026-12-10 |
 | 12 | `qwen3.8-27b` | Splash 1.8.0 | dense | 11.49 @4x | 10.98-11.59 | 7.68 | +0.64 [+0.28, +0.84] | 2026-12-10 |
 | =12 | `bonsai2.5-27b-pq2` | Splash 1.8.0 | dense | 11.14 @2x | 10.58-12.31 | 10.29 | +0.43 [+0.06, +0.69] | 2026-12-11 |
 | 14 | `nemotron-3.5-super-mlx` | Ollama 0.40.19 | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | +0.57 [+0.20, +0.80] | 2026-12-11 |
@@ -86,9 +86,9 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `ornith1.5-35b-a3b` | `ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` | Splash | 262,144 | 4 | 4,472,832 | 1x 8/8, 2x 12/12 |
 | `clover-35b-a3b` | `clover-35b-a3b` | Kapitsa, Metal | 262,144 | 4 | 4,367,951 | 1x 7/8, 2x 11/12, 4x 6/8 |
 | `inkling-2-mini` | `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M` | Splash | 262,144 | 4 | 2,859,872 | 1x 9/12, 2x 10/12, 4x 6/8 |
+| `muse-glimmer-1.5-30b` | `meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K` | Splash | 1,048,576 | 4 | 6,795,168 | 1x 12/12, 2x 12/12, 4x 8/8 |
 | `nemotron-3.5-lightning-30b-mlx` | `nemotron-3.5-lightning:30b-a3b-mlx` | MLX | 262,144 | 1 | 262,144 allocated | 9/12 |
 | `qwen3.8-flash-next-iq3s` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S` | Splash | 262,144 | 4 | 3,293,184 | 1x 8/8, 2x 12/12 |
-| `muse-glimmer-30b-mlx` | `muse-glimmer:30b-mlx` | MLX | 131,072 | 1 | 131,072 allocated | 8/8 |
 | `qwen3.8-27b` | `mlx-community/Qwen3.8-27B-4bit` | Splash | 262,144 | 4 | 1,425,408 | 1x 8/8, 2x 12/12, 4x 12/12 |
 | `bonsai2.5-27b-pq2` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0` | Splash | 262,144 | 4 | 1,683,456 | 1x 8/8, 2x 12/12 |
 | `nemotron-3.5-super-mlx` | `nemotron-3.5-super:120b-a12b-nvfp4` | MLX | 524,288 | 1 | 524,288 allocated | 8/8 |
@@ -109,9 +109,9 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `ornith1.5-35b-a3b` | 28,056 | 3,929.4 | 258.6 | 6,565 / 348.5 |
 | `clover-35b-a3b` | 12,609 | 2,649.3 | 136.3 | -- |
 | `inkling-2-mini` | 15,434 | 2,218.2 | 147.6 | 2,990 / 154.2 |
+| `muse-glimmer-1.5-30b` | 14,170 | 899.0 | 106.7 | 1,263 / 123.5 |
 | `nemotron-3.5-lightning-30b-mlx` | 18,920 | 2,949.4 | 149.4 | 3,343 / 175.3 |
 | `qwen3.8-flash-next-iq3s` | 22,252 | 2,086.9 | 144.9 | 2,290 / 244.1 |
-| `muse-glimmer-30b-mlx` | 9,157 | 699.6 | 53.9 | -- |
 | `qwen3.8-27b` | 36,110 | 979.8 | 97.0 | 1,463 / 149.5 |
 | `bonsai2.5-27b-pq2` | 36,535 | 753.6 | 139.4 | 1,066 / 216.7 |
 | `nemotron-3.5-super-mlx` | 18,848 | 991.9 | 61.2 | -- |
@@ -132,9 +132,9 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `ornith1.5-35b-a3b` | `20261210T065959.812624+0000_splash_ornith1-5-35b-a3b_session.json` |
 | `clover-35b-a3b` | `20261211T141006.001206+0000_kapitsa_clover-35b-a3b_session.json` |
 | `inkling-2-mini` | `20261210T102112.627909+0000_splash_inkling-2-mini_session.json` |
+| `muse-glimmer-1.5-30b` | `20261222T135021.273448+0000_splash_muse-glimmer-1-5-30b_session.json` |
 | `nemotron-3.5-lightning-30b-mlx` | `20261211T054219.416865+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json` |
 | `qwen3.8-flash-next-iq3s` | `20261210T083445.704322+0000_splash_qwen3-8-flash-next-iq3s_session.json` |
-| `muse-glimmer-30b-mlx` | `20261211T061910.708098+0000_ollama_muse-glimmer-30b-mlx_session.json` |
 | `qwen3.8-27b` | `20261210T151155.839283+0000_splash_qwen3-8-27b_session.json` |
 | `bonsai2.5-27b-pq2` | `20261211T022553.822915+0000_splash_bonsai2-5-27b-pq2_session.json` |
 | `nemotron-3.5-super-mlx` | `20261211T075111.669164+0000_ollama_nemotron-3-5-super-mlx_session.json` |
@@ -144,6 +144,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 
 - `swift-qwen4-35b-a3b`: Measured at 929,792 context; serves 1,048,576 (operator).
 - `qwen4-35b-a3b`: Measured at 929,792 context; serves 1,048,576 (operator).
+- `muse-glimmer-1.5-30b`: The 4x proof needs 14,400 s request timeouts.
 
 <!-- /results:audit -->
 
@@ -226,13 +227,13 @@ row's live model identity matched its config's pin.
 | Runtime | Profile | Compatibility | Clean samples | Exceptions | Audit aptitude |
 | -- | -- | -- | -- | -- | -- |
 | Kapitsa 0.2.36 | `clover-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | schema unsupported (refused) | sound 8 of 8 |
-| Ollama | `muse-glimmer-30b-mlx` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Ollama | `nemotron-3.5-bolt-74b-a9b-q3kxl` | passed | 33 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Ollama | `nemotron-3.5-lightning-30b-mlx` | passed | 34 of 36; fitness 8 of 8 | none | sound 6 of 8 |
 | Ollama | `nemotron-3.5-super-mlx` | passed | 35 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash 1.8.0 | `bonsai2.5-27b-pq2` | passed | 33 of 36; fitness 8 of 8 | none | sound 7 of 8 |
 | Splash 1.8.0 | `flint-gguf` | passed | 35 of 36; fitness 7 of 8 | thinking off untested | sound 7 of 7 |
 | Splash 1.8.0 | `inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
+| Splash 1.9.1 | `muse-glimmer-1.5-30b` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 7 of 8 |
 | Splash 1.8.0 | `ornith1.5-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash 1.8.0 | `qwen3.6-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash 1.8.0 | `qwen3.8-27b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
@@ -252,13 +253,13 @@ row's live model identity matched its config's pin.
 | Profile | Campaign | Model identity | Measured | Capability JSON |
 | -- | -- | -- | -- | -- |
 | `clover-35b-a3b` | yes | `4b0402b65e52` | 2026-11-19 | `20261119T160555.416930+0000_kapitsa_clover-35b-a3b.json` |
-| `muse-glimmer-30b-mlx` | yes | `015fa21845be` | 2026-12-02 | `20261202T102416.295438+0000_ollama_muse-glimmer-30b-mlx.json` |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | yes | `bdeed349c1c2` | 2026-12-02 | `20261202T171047.962888+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json` |
 | `nemotron-3.5-lightning-30b-mlx` | yes | `d1e17d7dabac` | 2026-12-02 | `20261202T112059.916295+0000_ollama_nemotron-3-5-lightning-30b-mlx.json` |
 | `nemotron-3.5-super-mlx` | yes | `aba4cee1e75e` | 2026-12-03 | `20261203T134952.273592+0000_ollama_nemotron-3-5-super-mlx.json` |
 | `bonsai2.5-27b-pq2` | yes | `28a7093cc25b` | 2026-12-10 | `20261210T201242.588592+0000_splash_bonsai2-5-27b-pq2.json` |
 | `flint-gguf` | yes | `20468edfc38a` | 2026-12-10 | `20261210T125630.532142+0000_splash_flint-gguf.json` |
 | `inkling-2-mini` | yes | `8078d149286e` | 2026-12-10 | `20261210T102053.918885+0000_splash_inkling-2-mini.json` |
+| `muse-glimmer-1.5-30b` | yes | `916bf4e6737f` | 2026-12-22 | `20261222T112440.759238+0000_splash_muse-glimmer-1-5-30b.json` |
 | `ornith1.5-35b-a3b` | yes | `19504d912fa8` | 2026-12-10 | `20261210T065939.720859+0000_splash_ornith1-5-35b-a3b.json` |
 | `qwen3.6-35b-a3b` | yes | `38740b847e4c` | 2026-12-10 | `20261210T115140.481683+0000_splash_qwen3-6-35b-a3b.json` |
 | `qwen3.8-27b` | yes | `10c35caafbb8` | 2026-12-10 | `20261210T151124.128232+0000_splash_qwen3-8-27b.json` |
