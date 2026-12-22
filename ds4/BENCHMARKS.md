@@ -185,3 +185,35 @@ V4's max-effort prefix and GLM's "Reasoning Effort: Max".
   `results/20261014T012312.788040+0000_ds4_glm5-3-flash-q2_session.json`.
 - **Memory planned at 524,288:** V4 Flash 89.13 GiB (85.13 at 262,144),
   GLM 98.88 GiB (95.96).
+
+### GLM 5.3 Flash with a reasoning limit (2026-12-22)
+
+M5 Max, ds4 `3ac9b79`, GLM 5.3 Flash Q2, 524,288 context, declared
+sampling, AuditBench v4 and Capability Check v3. It replaces the 262,144
+setting above.
+
+- **Defect:** the model loops in its reasoning until the output limit,
+  mostly on vulnerability cases where the right answer is an empty list.
+  It passed two of seven checks at high effort and 262,144.
+- **Max effort is not the fix.** The check failed with 15 of 19 clean and
+  stopped after 11 of 28 vulnerability cases: three runaways, two of them
+  on cases that never ran away at high effort, and one format failure.
+  Selection answers averaged 66,000 tokens, up to 99,559.
+- **Presence penalty 1.0** at high effort passed at the floor, 33 of 36
+  clean and +0.50. Nothing ran away, but three answers broke their format.
+- **Reasoning limit 32,768** at high effort passed with 36 of 36 clean and
+  +0.86. The limit closed one answer, which was then correct. That build
+  closed the reasoning at 98,304 tokens before the output limit; every
+  request that could reach it had a 131,072-token limit, so the served
+  `--think-budget-tokens 32768` closes at the same token.
+  The canonical session on that build completed 12 of 12 and never reached
+  the limit.
+- **Deep session,** 50 steps at max effort without the limit, twice: both
+  complete, the reports from 445,582 and 445,802 prompt tokens recalled 50
+  of 50 findings, 1,672 s and 1,568 s, cached 0.960 and 0.963.
+- **Prefix reuse:** a thinking tool loop to 12,000 tokens re-prefilled
+  nothing when the client resent `reasoning_content`; without it five of
+  six follow-up turns did. Checkpoints do not cover this at depth: a
+  growing conversation stored none past 65,536 tokens, because ds4 saves
+  only at exact multiples of the spacing and prefill chunks count from the
+  end of the live prompt.

@@ -1,8 +1,19 @@
 diff --git a/ds4.c b/ds4.c
-index 25d1daf..612f34a 100644
+index 25d1daf..495316b 100644
 --- a/ds4.c
 +++ b/ds4.c
-@@ -85016,6 +85016,9 @@ static int ds4_session_sync_internal(ds4_session *s, const ds4_tokens *prompt, c
+@@ -48074,6 +48074,10 @@ int ds4_token_eos(ds4_engine *e) {
+     return e->vocab.eos_id;
+ }
+ 
++int ds4_token_think_end(ds4_engine *e) {
++    return e->vocab.think_end_id;
++}
++
+ bool ds4_token_is_stop(ds4_engine *e, int token) {
+     return e ? vocab_token_is_generation_stop(&e->vocab, token) : false;
+ }
+@@ -85016,6 +85020,9 @@ static int ds4_session_sync_internal(ds4_session *s, const ds4_tokens *prompt, c
              }
              for (uint32_t j = 0; j < step; j++) token_vec_push(&s->checkpoint, prompt->v[i + (int)j]);
              i += (int)step;
@@ -12,7 +23,7 @@ index 25d1daf..612f34a 100644
              if (s->progress) s->progress(s->progress_ud, "prefill_chunk", i, prompt->len);
          }
          s->m5_graph.vis_spans = NULL;
-@@ -94444,7 +94447,8 @@ fail:
+@@ -94444,7 +94451,8 @@ fail:
  }
  #endif
  
@@ -22,7 +33,7 @@ index 25d1daf..612f34a 100644
                                       int top_k, float top_p, float min_p, uint64_t *rng,
                                       int *accepted, int accepted_cap,
                                       char *err, size_t errlen) {
-@@ -94529,6 +94533,9 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
+@@ -94529,6 +94537,9 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
          return -1;
      }
  
@@ -32,7 +43,7 @@ index 25d1daf..612f34a 100644
      s->m5_mtp_cycles++;
      int target_tok;
      if (gpu_greedy) {
-@@ -94537,12 +94544,12 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
+@@ -94537,12 +94548,12 @@ static int ds4_session_m5_spec_cycle(ds4_session *s, int first_token, float temp
          uint64_t peek = *rng;
          target_tok = sample_top_p_min_p(verify_logits, V, temperature, top_k, top_p, min_p,
                                          &peek, s->sample_probs);
@@ -47,7 +58,7 @@ index 25d1daf..612f34a 100644
          /* Accept both tokens: state is already cleanly at pos + 2!
           * When MTP has its own Attention KV cache, advance mtp_kv by 1 for the
           * accepted intermediate (draft, h_pos) pair so MTP stays causally synced. */
-@@ -94634,7 +94641,7 @@ static int ds4_session_eval_speculative_argmax_impl(
+@@ -94634,7 +94645,7 @@ static int ds4_session_eval_speculative_argmax_impl(
      if (ds4_model_is_mistral5()) {
          (void)max_tokens;
          (void)eos_token;
@@ -56,7 +67,7 @@ index 25d1daf..612f34a 100644
                                           accepted, accepted_cap, err, errlen);
      }
      if (ds4_session_is_cpu(s)) {
-@@ -95520,7 +95527,7 @@ int ds4_session_eval_speculative(ds4_session *s, int first_token,
+@@ -95520,7 +95531,7 @@ int ds4_session_eval_speculative(ds4_session *s, int first_token,
              DS4_THINK_HIGH, temperature, top_k, top_p, min_p, rng, accepted, err, errlen);
  #endif
      if (ds4_model_is_mistral5()) {
@@ -65,6 +76,30 @@ index 25d1daf..612f34a 100644
                                           accepted, accepted_cap, err, errlen);
      }
      if (s->distributed || ds4_session_is_cpu(s)) {
+diff --git a/ds4.h b/ds4.h
+index 8bdd090..28d1377 100644
+--- a/ds4.h
++++ b/ds4.h
+@@ -403,6 +403,7 @@ void ds4_chat_append_assistant_prefix(ds4_engine *e, ds4_tokens *tokens, ds4_thi
+ 
+ char *ds4_token_text(ds4_engine *e, int token, size_t *len);
+ int ds4_token_eos(ds4_engine *e);
++int ds4_token_think_end(ds4_engine *e);
+ bool ds4_token_is_stop(ds4_engine *e, int token);
+ bool ds4_token_is_thinking_control(ds4_engine *e, int token);
+ bool ds4_token_is_stop_for_think_mode(ds4_engine *e,
+diff --git a/ds4_help.c b/ds4_help.c
+index 7354084..18e124e 100644
+--- a/ds4_help.c
++++ b/ds4_help.c
+@@ -369,6 +369,7 @@ static void print_server_thinking(FILE *fp, const help_colors *c) {
+     para(fp, c, "DeepSeek-compatible chat requests default to high-effort thinking.");
+     para(fp, c, "reasoning_effort=max or output_config.effort=max requests Think Max.");
+     para(fp, c, "Think Max requires --ctx >= 393216; smaller contexts use high.");
++    opt(fp, c, "--think-budget-tokens N", "Close reasoning after N generated tokens so the model answers. 0 disables. Default: 0");
+     para(fp, c, "thinking={type:disabled}, think=false, or model=deepseek-chat selects non-thinking mode.");
+     para(fp, c, "Explicit sampling settings override the defaults in either thinking mode. Qwen4-35B uses the model card defaults for the requested mode.");
+     fputc('\n', fp);
 diff --git a/ds4_kvstore.c b/ds4_kvstore.c
 index c0618ac..33fc393 100644
 --- a/ds4_kvstore.c
@@ -182,7 +217,7 @@ index a80e45b..7621b62 100644
      int len;
      int cap;
 diff --git a/ds4_server.c b/ds4_server.c
-index 312fad4..117b8b6 100644
+index 312fad4..82eaac9 100644
 --- a/ds4_server.c
 +++ b/ds4_server.c
 @@ -3612,15 +3612,16 @@ static void append_mistral_conversation(buf *out, const chat_msgs *msgs,
@@ -255,7 +290,15 @@ index 312fad4..117b8b6 100644
          parse_generated_message_ex_for_syntax(syntax,
                                                             text ? text : "",
                                                             require_thinking_closed,
-@@ -13723,8 +13736,15 @@ static void generate_job_inner(server *s, server_slot *slot, job *j) {
+@@ -10261,6 +10274,7 @@ struct server {
+     int decode_pending;
+     int active_generations;
+     int mixed_prefill_quantum;
++    int think_budget_tokens;
+     int idle_prefill_quantum;   /* V4.1: the engine's prefill cap, wide chunks while nothing generates */
+     int last_prefill_slot;
+     pthread_mutex_t mu;
+@@ -13723,8 +13737,15 @@ static void generate_job_inner(server *s, server_slot *slot, job *j) {
          old_pos >= s->kv.opt.min_tokens) {
          /* Loading a disk snapshot replaces the live Metal session.  Persist the
           * current checkpoint first, otherwise a cache hit for an older prefix
@@ -272,7 +315,65 @@ index 312fad4..117b8b6 100644
      }
      if (!multimodal && cached == 0) {
          disk_cached = kv_cache_try_load(s, slot, &j->req, &effective_prompt,
-@@ -22493,6 +22513,144 @@ static void test_kv_cache_eviction_decayed_hits_tie_break_by_age(void) {
+@@ -14074,7 +14095,17 @@ decode_again:
+             temperature = 0.0f;
+         }
+         const int eos_token = ds4_token_eos(s->engine);
+-        int token = j->req.ignore_eos ?
++        /* A model can loop in its reasoning until the output limit and never
++         * answer. Past the budget, its own closing token ends the reasoning. */
++        const bool close_thinking = s->think_budget_tokens > 0 &&
++            thinking.inside && completion >= s->think_budget_tokens;
++        if (close_thinking) {
++            server_log(DS4_LOG_GENERATION,
++                       "ds4-server: chat ctx=%s thinking closed at budget gen=%d",
++                       ctx_span, completion);
++        }
++        int token = close_thinking ? ds4_token_think_end(s->engine) :
++            j->req.ignore_eos ?
+             ds4_session_argmax_ignoring_eos(slot->session,
+                                             j->req.think_mode) :
+             ds4_session_sample(slot->session, temperature, top_k,
+@@ -15554,6 +15585,7 @@ typedef struct {
+     bool enable_cors;
+     int batched_sessions;
+     int mixed_prefill_quantum;
++    int think_budget_tokens;
+ } server_config;
+ 
+ static int parse_int_arg(const char *s, const char *opt) {
+@@ -15806,6 +15838,8 @@ static server_config parse_options(int argc, char **argv) {
+             c.kv_cache.min_tokens = parse_int_arg(need_arg(&i, argc, argv, arg), arg);
+         } else if (!strcmp(arg, "--kv-cache-cold-max-tokens")) {
+             c.kv_cache.cold_max_tokens = parse_nonneg_int_arg(need_arg(&i, argc, argv, arg), arg);
++        } else if (!strcmp(arg, "--think-budget-tokens")) {
++            c.think_budget_tokens = parse_nonneg_int_arg(need_arg(&i, argc, argv, arg), arg);
+         } else if (!strcmp(arg, "--kv-cache-continued-interval-tokens")) {
+             c.kv_cache.continued_interval_tokens = parse_nonneg_int_arg(need_arg(&i, argc, argv, arg), arg);
+         } else if (!strcmp(arg, "--kv-cache-boundary-trim-tokens")) {
+@@ -16071,6 +16105,7 @@ int main(int argc, char **argv) {
+     s.qwen4_batch_mtp = cfg.engine.backend == DS4_BACKEND_METAL &&
+                        ds4_engine_is_qwen4(engine) && ds4_engine_mtp_draft_tokens(engine) > 1;
+     s.mixed_prefill_quantum = cfg.mixed_prefill_quantum;
++    s.think_budget_tokens = cfg.think_budget_tokens;
+     s.last_prefill_slot = slot_count - 1;
+     s.default_tokens = cfg.default_tokens;
+     s.disable_exact_dsml_tool_replay = cfg.disable_exact_dsml_tool_replay;
+@@ -16841,6 +16876,13 @@ static void test_dispatch_routes_alien_request_to_empty_slot(void) {
+     pthread_cond_destroy(&s.cv);
+ }
+ 
++static void test_think_budget_option(void) {
++    char *default_argv[] = {"ds4-server"};
++    TEST_ASSERT(parse_options(1, default_argv).think_budget_tokens == 0);
++    char *custom_argv[] = {"ds4-server", "--think-budget-tokens", "32768"};
++    TEST_ASSERT(parse_options(3, custom_argv).think_budget_tokens == 32768);
++}
++
+ static void test_multimodal_prefill_resume_frontier(void) {
+     TEST_ASSERT(server_multimodal_resume_frontier(160, 160, 170, true) == 160);
+     TEST_ASSERT(server_multimodal_resume_frontier(160, 159, 170, true) == 0);
+@@ -22493,6 +22535,144 @@ static void test_kv_cache_eviction_decayed_hits_tie_break_by_age(void) {
      rmdir(dir);
  }
  
@@ -417,7 +518,15 @@ index 312fad4..117b8b6 100644
  static void test_kv_cache_eviction_keeps_aligned_continued_frontiers(void) {
      char tmpl[] = "/tmp/ds4-kv-live-prefix-test.XXXXXX";
      char *dir = mkdtemp(tmpl);
-@@ -23360,6 +23518,9 @@ static void ds4_server_unit_tests_run(void) {
+@@ -23199,6 +23379,7 @@ static void ds4_server_unit_tests_run(void) {
+     test_server_image_embedding_cache();
+     test_batched_prefill_round_robin();
+     test_mixed_prefill_quantum_option();
++    test_think_budget_option();
+     test_multimodal_prefill_resume_frontier();
+     test_batched_live_continuation_slot_binding();
+     test_live_continuation_contract();
+@@ -23360,6 +23541,9 @@ static void ds4_server_unit_tests_run(void) {
      test_kv_cache_eviction_keeps_smaller_context_prefix();
      test_kv_cache_eviction_score_decays_stale_hits();
      test_kv_cache_eviction_decayed_hits_tie_break_by_age();
