@@ -165,19 +165,19 @@
     "ds4/glm5.3-flash-q2": {
       "campaign": true,
       "capability": {
-        "artifact": "20261212T123109.837701+0000_ds4_glm5-3-flash-q2.json",
+        "artifact": "20261222T055300.266397+0000_ds4_glm5-3-flash-q2.json",
         "audit_aptitude": {
           "interval": [
-            0.20307960873324982,
-            0.7969203912667502
+            0.5249531298817955,
+            0.9750468701182045
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.5714285714285714
+          "vuln_score": 0.8571428571428572
         },
-        "clean_rate": 0.9166666666666666,
-        "clean_samples": 33,
+        "clean_rate": 1.0,
+        "clean_samples": 36,
         "failed_checks": [],
         "features": {
           "json_schema": "broken",
@@ -208,11 +208,11 @@
       "role": "interactive",
       "session": {
         "active_slots": 1,
-        "artifact": "20261212T174201.769957+0000_ds4_glm5-3-flash-q2_session.json",
+        "artifact": "20261222T064035.395959+0000_ds4_glm5-3-flash-q2_session.json",
         "canonical": true,
-        "configured_context": 262144,
-        "kv_pool_tokens": 262144,
-        "measured": "2026-12-12",
+        "configured_context": 524288,
+        "kv_pool_tokens": 524288,
+        "measured": "2026-12-22",
         "model": "glm-5.3-flash",
         "model_identity": "b2fa29d7a6b410db11221c904973967b80b760f5",
         "optimal_streams": 1,
@@ -220,22 +220,22 @@
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 321.7738030733002,
-          "tg128": 34.847977370835636
+          "pp512": 351.302406026762,
+          "tg128": 35.078320524189216
         },
         "runtime": "ds4",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 13333.25,
-            "prefill_tokens_per_second": 277.58867148332956,
-            "report_decode_tokens_per_second": 27.980102605390588,
-            "sessions": 8,
+            "output_tokens_per_session": 13219.0,
+            "prefill_tokens_per_second": 271.5774318789135,
+            "report_decode_tokens_per_second": 31.89447793294857,
+            "sessions": 12,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 5.323311923690011,
+            "sessions_per_hour": 5.7937880552022705,
             "sessions_per_hour_range": [
-              5.062736432856135,
-              5.583887414523887
+              5.48598358655229,
+              6.202465925458173
             ]
           }
         },
