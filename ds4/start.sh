@@ -49,6 +49,11 @@ if [[ "${DS4_KV_DISK}" == 1 ]]; then
         args+=(--kv-cache-continued-interval-tokens "${DS4_KV_CONTINUED_INTERVAL_TOKENS}")
     fi
 fi
+# Reasoning limit, per model config: ds4 closes the reasoning there and the
+# model answers.
+if [[ -n "${DS4_THINK_BUDGET_TOKENS:-}" ]]; then
+    args+=(--think-budget-tokens "${DS4_THINK_BUDGET_TOKENS}")
+fi
 # Diagnostic trace of prompt rendering, cache decisions and tool parsing.
 # It records prompt text.
 if [[ -n "${DS4_TRACE:-}" ]]; then

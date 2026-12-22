@@ -41,6 +41,14 @@ in [BENCHMARKS.md](BENCHMARKS.md).
   #1170, #986 and #1373; drop a hunk when its upstream equivalent merges.
   Retest with interleaved deep sessions: `kv cache evicted`,
   `kv cache skipped` and `ctx=0..` prefills in the log.
+  It adds `--think-budget-tokens`, off by default: past the budget the
+  server emits the model's own closing token, and the model answers. GLM
+  5.3 Flash Q2 otherwise loops in its reasoning on some prompts until the
+  output limit. Issue #898 requests it upstream; open PR #958 closes the
+  reasoning relative to the request's output limit instead, and encodes
+  `</think>` as plain text. Drop the hunk when upstream gains an absolute
+  limit. Retest: `thinking closed at budget` in
+  the log, followed by an answer that parses.
   ds4's own Makefile needs GNU Make's built-in rules, so `install.sh`
   clears the `MAKEFLAGS` this repository's Makefile exports.
 - Model identity is the HF cache blob name, which is the LFS sha256 of the
@@ -61,7 +69,9 @@ in [BENCHMARKS.md](BENCHMARKS.md).
 - Disk KV checkpoints stay on by default. ds4 does not rewind its live
   state to a common prefix, and a resent history that drops reasoning
   diverges from it, so without checkpoints each agent step can re-prefill
-  the whole conversation. Retest: per-step `cached_tokens`, and
+  the whole conversation. GLM cannot rewind at all, and a growing
+  conversation rarely lands on the checkpoint spacing, so its clients must
+  resend `reasoning_content`. Retest: per-step `cached_tokens`, and
   `live kv cache miss` lines in the log.
 - Checkpoints deliberately outlive a run, under the XDG cache rather than
   the run-scoped state directory: interactive sessions resume across

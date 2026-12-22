@@ -42,6 +42,7 @@ Defaults are in `lib.sh` and the model configs.
 | `DS4_KV_DISK_DIR` | Checkpoint root, one subdirectory per model config |
 | `DS4_KV_DISK_MB` | Checkpoint budget per model config |
 | `DS4_KV_CONTINUED_INTERVAL_TOKENS` | Spacing between disk checkpoints during a session |
+| `DS4_THINK_BUDGET_TOKENS` | Generated tokens after which ds4 closes the reasoning; unset is no limit |
 | `DS4_MTP` | Built-in MTP speculative decoding at exact sampling, where supported |
 | `DS4_TRACE` | Trace file for prompt rendering, cache decisions and tool parsing |
 | `DS4_PORT` | Loopback port |
