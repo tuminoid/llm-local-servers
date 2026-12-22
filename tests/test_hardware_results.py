@@ -1,9 +1,12 @@
 """The docs/hardware page tables are the renderer's output from their records."""
 
 import importlib.util
+import os
 from pathlib import Path
 import unittest
+from unittest import mock
 
+from capability_check import resolve_shell_config
 import results_record
 
 REPO = Path(__file__).resolve().parents[1]
@@ -25,6 +28,20 @@ class HardwareResultsTest(unittest.TestCase):
                 runtime, profile = key.split("/", 1)
                 with self.subTest(record=key):
                     self.assertTrue((REPO / runtime / "models" / f"{profile}.conf").exists())
+
+    def test_results_ran_on_the_version_their_config_names(self):
+        # A profile moves to another engine version together with its results.
+        for path in sorted(HERE.glob("*.md")):
+            for key, record in results_record.load(HERE, path.stem)["profiles"].items():
+                runtime, profile = key.split("/", 1)
+                name = f"{runtime.upper()}_VERSION"
+                with mock.patch.dict(os.environ, {name: ""}):
+                    declared = resolve_shell_config(
+                        REPO / runtime / "models" / f"{profile}.conf", (name,))[name]
+                for part in ("session", "capability"):
+                    measured = (record.get(part) or {}).get("runtime_version")
+                    with self.subTest(record=key, part=part):
+                        self.assertIn(measured, (None, declared))
 
     def test_this_mac_names_its_page(self):
         # sysctl's machdep.cpu.brand_string and hw.memsize on the measured Mac.

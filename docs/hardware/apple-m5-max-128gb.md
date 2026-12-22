@@ -57,21 +57,21 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 
 | # | Profile | Runtime | Tier | Sessions/h | Range | 1x | Vuln score [95% CI] | Measured |
 | --: | -- | -- | -- | --: | -- | --: | -- | -- |
-| 1 | `qwen3.6-35b-a3b` | Splash | MoE | 76.33 @4x | 69.44-76.62 | 39.24 | +0.36 [+0.02, +0.60] | 2026-12-10 |
-| =1 | `swift-qwen4-35b-a3b` | Splash | MoE | 67.85 @4x | 64.32-75.28 | 38.16 | +0.50 [+0.15, +0.73] | 2026-12-14 |
-| 3 | `qwen4-35b-a3b` | Splash | MoE | 58.70 @4x | 51.92-61.68 | 28.82 | +0.43 [+0.08, +0.67] | 2026-12-13 |
-| =3 | `swift-inkling-2-mini` | Splash | MoE | 51.65 @4x | 47.37-56.72 | 37.06 | +0.86 [+0.52, +0.98] | 2026-12-14 |
-| 5 | `flint-gguf` | Splash | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
-| =5 | `ornith1.5-35b-a3b` | Splash | MoE | 29.79 @2x | 28.77-32.35 | 28.99 | +0.64 [+0.28, +0.84] | 2026-12-10 |
-| =5 | `clover-35b-a3b` | Kapitsa | MoE | 29.23 @2x | 14.78-38.30 | 22.13 | +0.36 [+0.00, +0.62] | 2026-12-11 |
-| =5 | `inkling-2-mini` | Splash | MoE | 28.25 @4x | 27.54-28.96 | 21.29 | +0.71 [+0.36, +0.89] | 2026-12-10 |
-| =5 | `nemotron-3.5-lightning-30b-mlx` | Ollama | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
-| =5 | `qwen3.8-flash-next-iq3s` | Splash | MoE | 18.50 @1x | 18.01-18.98 | 18.50 | +0.86 [+0.52, +0.98] | 2026-12-10 |
-| 11 | `muse-glimmer-30b-mlx` | Ollama | dense | 14.42 @1x | 13.30-15.54 | 14.42 | +0.71 [+0.36, +0.89] | 2026-12-11 |
-| 12 | `qwen3.8-27b` | Splash | dense | 11.49 @4x | 10.98-11.59 | 7.68 | +0.64 [+0.28, +0.84] | 2026-12-10 |
-| =12 | `bonsai2.5-27b-pq2` | Splash | dense | 11.14 @2x | 10.58-12.31 | 10.29 | +0.43 [+0.06, +0.69] | 2026-12-11 |
-| 14 | `nemotron-3.5-super-mlx` | Ollama | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | +0.57 [+0.20, +0.80] | 2026-12-11 |
-| 15 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama | hybrid MoE | 6.95 @1x | 5.89-8.00 | 6.95 | +0.21 [-0.15, +0.53] | 2026-12-11 |
+| 1 | `qwen3.6-35b-a3b` | Splash 1.8.0 | MoE | 76.33 @4x | 69.44-76.62 | 39.24 | +0.36 [+0.02, +0.60] | 2026-12-10 |
+| =1 | `swift-qwen4-35b-a3b` | Splash 1.8.0 | MoE | 67.85 @4x | 64.32-75.28 | 38.16 | +0.50 [+0.15, +0.73] | 2026-12-14 |
+| 3 | `qwen4-35b-a3b` | Splash 1.8.0 | MoE | 58.70 @4x | 51.92-61.68 | 28.82 | +0.43 [+0.08, +0.67] | 2026-12-13 |
+| =3 | `swift-inkling-2-mini` | Splash 1.8.0 | MoE | 51.65 @4x | 47.37-56.72 | 37.06 | +0.86 [+0.52, +0.98] | 2026-12-14 |
+| 5 | `flint-gguf` | Splash 1.8.0 | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
+| =5 | `ornith1.5-35b-a3b` | Splash 1.8.0 | MoE | 29.79 @2x | 28.77-32.35 | 28.99 | +0.64 [+0.28, +0.84] | 2026-12-10 |
+| =5 | `clover-35b-a3b` | Kapitsa 0.2.36 | MoE | 29.23 @2x | 14.78-38.30 | 22.13 | +0.36 [+0.00, +0.62] | 2026-12-11 |
+| =5 | `inkling-2-mini` | Splash 1.8.0 | MoE | 28.25 @4x | 27.54-28.96 | 21.29 | +0.71 [+0.36, +0.89] | 2026-12-10 |
+| =5 | `nemotron-3.5-lightning-30b-mlx` | Ollama 0.40.19 | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
+| =5 | `qwen3.8-flash-next-iq3s` | Splash 1.8.0 | MoE | 18.50 @1x | 18.01-18.98 | 18.50 | +0.86 [+0.52, +0.98] | 2026-12-10 |
+| 11 | `muse-glimmer-30b-mlx` | Ollama 0.40.19 | dense | 14.42 @1x | 13.30-15.54 | 14.42 | +0.71 [+0.36, +0.89] | 2026-12-11 |
+| 12 | `qwen3.8-27b` | Splash 1.8.0 | dense | 11.49 @4x | 10.98-11.59 | 7.68 | +0.64 [+0.28, +0.84] | 2026-12-10 |
+| =12 | `bonsai2.5-27b-pq2` | Splash 1.8.0 | dense | 11.14 @2x | 10.58-12.31 | 10.29 | +0.43 [+0.06, +0.69] | 2026-12-11 |
+| 14 | `nemotron-3.5-super-mlx` | Ollama 0.40.19 | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | +0.57 [+0.20, +0.80] | 2026-12-11 |
+| 15 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama 0.40.19 | hybrid MoE | 6.95 @1x | 5.89-8.00 | 6.95 | +0.21 [-0.15, +0.53] | 2026-12-11 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -155,9 +155,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
   Qwen4's template thinks adaptively: most tool steps stream no reasoning.
 - `clover-35b-a3b` decodes self-speculatively on Kapitsa.
 
-Sessions, by runtime: Splash 1.8.0 on 2026-12-10/11, Ollama 0.40.19 and
-Kapitsa 0.2.36 on 2026-12-11, all on llm-audit-bench 4.0.0 and macOS
-27.2.1.
+All sessions ran on llm-audit-bench 4.0.0 and macOS 27.2.1.
 
 ## Interactive profiles
 
@@ -168,11 +166,11 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 | Profile | Runtime | Tier | Sessions/h by streams | Measured |
 | -- | -- | -- | -- | -- |
-| `deepseek-v4-flash-q2` | ds4 | MoE | 1x 7.88 | 2026-12-19 |
-| `deepseek-v4.1-flash-1214-q2` | ds4 | MoE | 1x 2.58 | 2026-12-20 |
-| `glm5.3-flash-q2` | ds4 | MoE | 1x 5.79 | 2026-12-22 |
-| `mistral-5-nano-mxfp4` | ds4 | MoE | 1x 5.78 | 2026-12-19 |
-| `ornith1.5-122b` | Splash | MoE | 1x 17.19, 2x 19.18, 4x 24.29 | 2026-12-13 |
+| `deepseek-v4-flash-q2` | ds4 3ac9b79 | MoE | 1x 7.88 | 2026-12-19 |
+| `deepseek-v4.1-flash-1214-q2` | ds4 3ac9b79 | MoE | 1x 2.58 | 2026-12-20 |
+| `glm5.3-flash-q2` | ds4 3ac9b79 | MoE | 1x 5.79 | 2026-12-22 |
+| `mistral-5-nano-mxfp4` | ds4 3ac9b79 | MoE | 1x 5.78 | 2026-12-19 |
+| `ornith1.5-122b` | Splash 1.8.0 | MoE | 1x 17.19, 2x 19.18, 4x 24.29 | 2026-12-13 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -227,26 +225,26 @@ row's live model identity matched its config's pin.
 
 | Runtime | Profile | Compatibility | Clean samples | Exceptions | Audit aptitude |
 | -- | -- | -- | -- | -- | -- |
-| Kapitsa | `clover-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | schema unsupported (refused) | sound 8 of 8 |
+| Kapitsa 0.2.36 | `clover-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | schema unsupported (refused) | sound 8 of 8 |
 | Ollama | `muse-glimmer-30b-mlx` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Ollama | `nemotron-3.5-bolt-74b-a9b-q3kxl` | passed | 33 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Ollama | `nemotron-3.5-lightning-30b-mlx` | passed | 34 of 36; fitness 8 of 8 | none | sound 6 of 8 |
 | Ollama | `nemotron-3.5-super-mlx` | passed | 35 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash | `bonsai2.5-27b-pq2` | passed | 33 of 36; fitness 8 of 8 | none | sound 7 of 8 |
-| Splash | `flint-gguf` | passed | 35 of 36; fitness 7 of 8 | thinking off untested | sound 7 of 7 |
-| Splash | `inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
-| Splash | `ornith1.5-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash | `qwen3.6-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash | `qwen3.8-27b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash | `qwen4-35b-a3b` | passed | 34 of 36; fitness 7 of 8 | none | sound 7 of 7 |
-| Splash | `swift-inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
-| Splash | `swift-qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 7 of 8 |
+| Splash 1.8.0 | `bonsai2.5-27b-pq2` | passed | 33 of 36; fitness 8 of 8 | none | sound 7 of 8 |
+| Splash 1.8.0 | `flint-gguf` | passed | 35 of 36; fitness 7 of 8 | thinking off untested | sound 7 of 7 |
+| Splash 1.8.0 | `inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
+| Splash 1.8.0 | `ornith1.5-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.8.0 | `qwen3.6-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.8.0 | `qwen3.8-27b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.8.0 | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.8.0 | `qwen4-35b-a3b` | passed | 34 of 36; fitness 7 of 8 | none | sound 7 of 7 |
+| Splash 1.8.0 | `swift-inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
+| Splash 1.8.0 | `swift-qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 7 of 8 |
 | ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.35, +0.90]; sound 6 of 7 |
 | ds4 | `deepseek-v4.1-flash-1214-q2` | passed | 35 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
 | ds4 | `glm5.3-flash-q2` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
 | ds4 | `mistral-5-nano-mxfp4` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
-| Splash | `ornith1.5-122b` | failed (clean_rate) | 17 of 22; fitness 8 of 8 | none | not scored |
+| Splash 1.8.0 | `ornith1.5-122b` | failed (clean_rate) | 17 of 22; fitness 8 of 8 | none | not scored |
 
 <details>
 <summary>Campaign, identity and capability JSON per row</summary>
