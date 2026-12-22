@@ -30,8 +30,9 @@ The other profiles are in `models/`. There is no default model. Stop before
 pulling another model or installing a runtime. `make splash-logs` follows
 the current log. A guard Makefile rejects commands from this directory.
 
-The installer verifies the release archive pinned in the root Makefile
-(`SPLASH_VERSION`, `SPLASH_ARCHIVE_SHA256`) and extracts the standalone
+The installer verifies the release archives pinned in the root Makefile
+(`SPLASH_VERSIONS`), or only the one a `MODEL` or an exported
+`SPLASH_VERSION` names, and extracts each standalone
 runtime into `~/.local/share/splash/runtime/<SPLASH_VERSION>`. It owns no
 Homebrew installation. `uv run` executes the repository's adapters using
 the release's bundled interpreter and dependency set; installation,

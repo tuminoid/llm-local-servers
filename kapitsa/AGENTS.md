@@ -24,7 +24,9 @@ investigations in [BENCHMARKS.md](BENCHMARKS.md).
 - The pin is the release archive and its sha256, plus the release's source
   commit (the tag's merge commit) for the model converters the archive
   leaves out. The installed binary must report the pinned version, and the
-  source tree must sit at the commit with no local changes.
+  source tree must sit at the commit with no local changes. A model has one
+  pack, tied to its converter commit: serving it with another version needs
+  a new pull.
 - Kapitsa self-updates by default. Every engine invocation carries
   `KAPITSA_NO_AUTO_UPDATE=1`, and its home (`KAPITSA_HOME`) is the managed
   data tree, so its store, converter work folder and saved state never

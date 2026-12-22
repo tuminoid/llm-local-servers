@@ -12,10 +12,13 @@ in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Invariants and retest conditions
 
-- The pin is the source commit `DS4_COMMIT`; ds4 has no releases.
-  `install.sh` applies `compatibility.patch` on top, and the launcher
-  refuses a build tree at another commit or with any other change. The
-  patch types GLM tool arguments from the request's schema, else by
+- A version is a source commit with our patch; ds4 has no releases.
+  `install.sh` applies `patches/<version>.patch` on top, and the launcher
+  refuses a build tree at another commit or with any other change. A
+  change to the patch for one profile is a new version of the same commit,
+  `<commit>-2`: never edit a patch other profiles' results ran on. Delete
+  a patch with its version.
+  The patch types GLM tool arguments from the request's schema, else by
   whether the value parses as JSON, as ds4 already does on Qwen; upstream
   returns every GLM argument as a string. Drop that hunk when upstream
   types them. In Mistral 5's thinking-off mode, the patch ends the prompt

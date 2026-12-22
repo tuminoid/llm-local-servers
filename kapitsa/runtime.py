@@ -339,7 +339,8 @@ def owned_group(owner):
     if leader and (leader["group"] != pid or leader["started"] != owner["started"]):
         raise RuntimeError("managed PID has been reused; refusing to signal it")
     members = {key: value for key, value in all_processes.items() if value["group"] == pid}
-    allowed = (str(BINARY), str(ROOT / "start.sh"), str(ROOT / "runtime.py"))
+    # The recorded binary: stop and status resolve no version of their own.
+    allowed = (owner["command"][0], str(ROOT / "start.sh"), str(ROOT / "runtime.py"))
     if any(not member["state"].startswith("Z") and not any(path in member["command"] for path in allowed)
            for member in members.values()):
         raise RuntimeError("managed process group contains an unrecognized process")

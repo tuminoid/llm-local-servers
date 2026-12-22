@@ -39,7 +39,8 @@ def evidence(tag):
     identity = runtime.verify_model(tag, values)
     base, entry = runtime.check_live(tag, values, owner, identity)
     identity = {**identity, "checked": True, "matched": True, "managed_pid": owner["pid"],
-                "configured_context": entry["context_length"], "release": release}
+                "configured_context": entry["context_length"], "release": release,
+                "runtime_version": runtime.VERSION}
     return values, owner, base, entry, identity
 
 

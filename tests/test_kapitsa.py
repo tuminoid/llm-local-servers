@@ -142,6 +142,17 @@ class KapitsaTest(unittest.TestCase):
             with self.assertRaises(OSError):
                 runtime.port_free(listener.getsockname()[1])
 
+    def test_ownership_needs_no_version_of_its_own(self):
+        # stop and status run without a model, so without a version.
+        binary = "/data/runtime/0.2.36/kapitsa"
+        owner = {"pid": 123, "started": "original", "command": [binary, "serve"]}
+        entry = {"group": 123, "started": "original", "state": "S", "command": f"{binary} serve"}
+        with mock.patch.object(runtime, "processes", return_value={123: entry}):
+            self.assertEqual(runtime.owned_group(owner), {123: entry})
+            entry["command"] = "/bin/other"
+            with self.assertRaisesRegex(RuntimeError, "unrecognized"):
+                runtime.owned_group(owner)
+
     def test_stop_refuses_reused_pid_and_retains_evidence(self):
         with tempfile.TemporaryDirectory() as directory:
             pidfile = Path(directory) / "server.json"

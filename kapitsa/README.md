@@ -28,10 +28,11 @@ There is no default model. Stop before pulling or installing a runtime.
 `make kapitsa-logs` follows the current log. A guard Makefile rejects
 commands from this directory.
 
-Install verifies the release archive pinned in the root Makefile
-(`KAPITSA_VERSION`, `KAPITSA_ARCHIVE_SHA256`), extracts it into
+Install verifies the release archives pinned in the root Makefile
+(`KAPITSA_VERSIONS`), or only the one a `MODEL` or an exported
+`KAPITSA_VERSION` names, extracts each into
 `~/.local/share/kapitsa/runtime/<KAPITSA_VERSION>`, and fetches the
-release's source commit (`KAPITSA_SOURCE_COMMIT`) into
+release's source commit into
 `~/.local/share/kapitsa/source/` for its model converters.
 
 Pull downloads the pinned Hugging Face revision (a host `hf`, else a

@@ -126,6 +126,7 @@ def main() -> int:
             **identity,
             "runner": runner,
             "effective_slots": effective_slots,
+            "runtime_version": benchmark_adapter.runtime_version(),
             "loaded_digest": residency["digest"],
             "managed_pid": managed_pid,
             "reasoning_inline": inline,

@@ -21,7 +21,9 @@ or reimplement benchmark workloads.
 
 ## Invariants and retest conditions
 
-- Use the standalone archive and checksum pinned in the root Makefile.
+- Use the standalone archives and checksums pinned in the root Makefile.
+  The versions share one model store; pull a model with the version that
+  serves it.
   Installation never replaces an existing version tree or global runtime.
   Install records the engine binary and metallib digests from the
   checksum-verified archive (1.5.0's `release.json` no longer states them),

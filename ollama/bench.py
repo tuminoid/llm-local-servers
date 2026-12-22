@@ -401,6 +401,16 @@ def _residency(model: str, identity: dict) -> dict:
     }
 
 
+def runtime_version() -> str:
+    """The live server's version, which must be the one make resolved."""
+    with urllib.request.urlopen(f"{BASE}/api/version", timeout=30) as response:
+        live = json.load(response)["version"]
+    expected = os.environ.get("OLLAMA_VERSION")
+    if live != expected:
+        raise RuntimeError(f"the server is Ollama {live}, this run is for {expected}")
+    return live
+
+
 def _effective_runner() -> tuple[str, int]:
     if not SERVER_LOG.is_file():
         raise RuntimeError(f"managed Ollama log not found: {SERVER_LOG}")
@@ -572,6 +582,7 @@ def main() -> int:
         **identity,
         "runner": runner,
         "effective_slots": effective_slots,
+        "runtime_version": runtime_version(),
     }
     print(
         "identity: "

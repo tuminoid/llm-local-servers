@@ -59,11 +59,8 @@ in [README.md](README.md); shared server conventions live in
 - Keep Flash Attention enabled when using quantized KV. q8 is the quality-safe
   default; q4 is an explicit experiment.
 - Each conf declares its model's minimum Ollama release as
-  `OLLAMA_MIN_VERSION`. Profiles run on the root Makefile's default unless
-  their conf declares `OLLAMA_RUNTIME_VERSION`. Update a runtime's version
-  and all reviewed per-platform GitHub asset digests
-  (`OLLAMA_ARCHIVE_SHA256_DARWIN`, from the release's
-  `sha256sum.txt`) together.
+  `OLLAMA_MIN_VERSION`, and the release it runs on as `OLLAMA_VERSION`. A
+  release's digest in the root Makefile comes from its `sha256sum.txt`.
 - 0.40.x keeps a second model index, `manifests-v2/` (one symlink per tag
   to its manifest, stored as a blob), beside `manifests/`, and prefers it.
   0.40.1 rewrote older GGUF tags on first load (a `llamacpp/` runner
@@ -134,9 +131,9 @@ in [README.md](README.md); shared server conventions live in
   and runner checks do not fail before inference.
 - Stop by the recorded process group, never by a command-line pattern.
 - `start.sh` refuses a binary whose version differs from the effective
-  `OLLAMA_VERSION` (the fleet default or the conf's `OLLAMA_RUNTIME_VERSION`),
-  on top of the per-model minimum. The managed path encodes the version; the
-  guard exists for an explicit `OLLAMA_BIN` naming another runtime.
+  `OLLAMA_VERSION`, on top of the per-model minimum. The managed path
+  encodes the version; the guard exists for an explicit `OLLAMA_BIN` naming
+  another runtime.
 
 ## Verification
 
