@@ -56,6 +56,10 @@ class SplashTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "installed target differs"):
                 runtime.verify_model(values)
             assembly.verify.assert_called_once_with(Path("/models/assembly"), full=True)
+            assembly.verify.side_effect = ValueError("invalid resolved model record")
+            with self.assertRaisesRegex(RuntimeError, "invalid .* run make splash-pull"):
+                runtime.verify_model(values)
+            assembly.verify.side_effect = None
             assembly.verify.return_value["sources"]["target"]["revision"] = values["SPLASH_MODEL_REVISION"]
             with self.assertRaisesRegex(RuntimeError, "installed draft differs"):
                 runtime.verify_model(values)
