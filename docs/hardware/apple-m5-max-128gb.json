@@ -436,86 +436,6 @@
       },
       "tier": "MoE"
     },
-    "ollama/muse-glimmer-30b-mlx": {
-      "campaign": true,
-      "capability": {
-        "artifact": "20261202T102416.295438+0000_ollama_muse-glimmer-30b-mlx.json",
-        "audit_aptitude": {
-          "interval": [
-            0.3580174397081337,
-            0.8919825602918663
-          ],
-          "judged_samples": 8,
-          "scored": true,
-          "sound_samples": 8,
-          "vuln_score": 0.7142857142857144
-        },
-        "clean_rate": 1.0,
-        "clean_samples": 36,
-        "failed_checks": [],
-        "features": {
-          "json_schema": "supported",
-          "streaming_tool_call": "supported",
-          "structured_json": "supported",
-          "thinking_disabled": "supported",
-          "tool_call": "supported",
-          "tool_round_trip": "supported"
-        },
-        "fitness_clean": 8,
-        "fitness_samples": 8,
-        "halted": false,
-        "identity_check": "passed",
-        "model": "muse-glimmer:30b-mlx",
-        "model_identity": "015fa21845bead56096c2f8773aff7a2047063507fe82897e662ad544c5b2fa6",
-        "protocol": "capability-v3",
-        "reasoning": "passed",
-        "runtime": "ollama",
-        "runtime_version": null,
-        "samples": 36,
-        "schema_enforcement": "enforced",
-        "schema_version": 8,
-        "status": "passed",
-        "tag": "muse-glimmer-30b-mlx",
-        "unaided_document": "valid"
-      },
-      "engine": "MLX",
-      "note": null,
-      "role": "audit",
-      "session": {
-        "active_slots": 1,
-        "artifact": "20261211T061910.708098+0000_ollama_muse-glimmer-30b-mlx_session.json",
-        "canonical": true,
-        "configured_context": 131072,
-        "kv_pool_tokens": 131072,
-        "measured": "2026-12-11",
-        "model": "muse-glimmer:30b-mlx",
-        "model_identity": "015fa21845bead56096c2f8773aff7a2047063507fe82897e662ad544c5b2fa6",
-        "optimal_streams": 1,
-        "protocol": "audit-v4",
-        "publication_reasons": [],
-        "publishable": true,
-        "reference": null,
-        "runtime": "ollama",
-        "runtime_version": "0.40.19",
-        "schema_version": 10,
-        "streams": {
-          "1": {
-            "output_tokens_per_session": 9157.25,
-            "prefill_tokens_per_second": 699.6021020189266,
-            "report_decode_tokens_per_second": 53.884758446738715,
-            "sessions": 8,
-            "sessions_incomplete": 0,
-            "sessions_per_hour": 14.41934229051358,
-            "sessions_per_hour_range": [
-              13.30027235015417,
-              15.538412230872991
-            ]
-          }
-        },
-        "tag": "muse-glimmer-30b-mlx"
-      },
-      "tier": "dense"
-    },
     "ollama/nemotron-3.5-bolt-74b-a9b-q3kxl": {
       "campaign": true,
       "capability": {
@@ -1067,6 +987,113 @@
         "tag": "inkling-2-mini"
       },
       "tier": "MoE"
+    },
+    "splash/muse-glimmer-1.5-30b": {
+      "campaign": true,
+      "capability": {
+        "artifact": "20261222T112440.759238+0000_splash_muse-glimmer-1-5-30b.json",
+        "audit_aptitude": {
+          "interval": [
+            0.5208234850600961,
+            0.9791765149399039
+          ],
+          "judged_samples": 8,
+          "scored": true,
+          "sound_samples": 7,
+          "vuln_score": 0.8571428571428572
+        },
+        "clean_rate": 1.0,
+        "clean_samples": 36,
+        "failed_checks": [],
+        "features": {
+          "json_schema": "supported",
+          "streaming_tool_call": "supported",
+          "structured_json": "supported",
+          "thinking_disabled": "untested",
+          "tool_call": "supported",
+          "tool_round_trip": "supported"
+        },
+        "fitness_clean": 8,
+        "fitness_samples": 8,
+        "halted": false,
+        "identity_check": "passed",
+        "model": "meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K",
+        "model_identity": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+        "protocol": "capability-v3",
+        "reasoning": "passed",
+        "runtime": "splash",
+        "runtime_version": "1.9.1",
+        "samples": 36,
+        "schema_enforcement": "enforced",
+        "schema_version": 8,
+        "status": "passed",
+        "tag": "muse-glimmer-1.5-30b",
+        "unaided_document": "valid"
+      },
+      "engine": "Splash",
+      "note": "The 4x proof needs 14,400 s request timeouts.",
+      "role": "audit",
+      "session": {
+        "active_slots": 4,
+        "artifact": "20261222T135021.273448+0000_splash_muse-glimmer-1-5-30b_session.json",
+        "canonical": true,
+        "configured_context": 1048576,
+        "kv_pool_tokens": 6795168,
+        "measured": "2026-12-22",
+        "model": "meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K",
+        "model_identity": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+        "optimal_streams": 4,
+        "protocol": "audit-v4",
+        "publication_reasons": [],
+        "publishable": true,
+        "reference": {
+          "pp512": 1263.3226418016823,
+          "tg128": 123.54826937699032
+        },
+        "runtime": "splash",
+        "runtime_version": "1.9.1",
+        "schema_version": 10,
+        "streams": {
+          "1": {
+            "output_tokens_per_session": 14170.5,
+            "prefill_tokens_per_second": 898.9543998454851,
+            "report_decode_tokens_per_second": 106.74095560845763,
+            "sessions": 12,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 16.229221699328612,
+            "sessions_per_hour_range": [
+              16.06119322725246,
+              17.39259210858269
+            ]
+          },
+          "2": {
+            "output_tokens_per_session": 19464.5,
+            "prefill_tokens_per_second": 551.541174539729,
+            "report_decode_tokens_per_second": 77.20132116918361,
+            "sessions": 12,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 18.243809044008096,
+            "sessions_per_hour_range": [
+              17.646349019318308,
+              20.585808553963496
+            ]
+          },
+          "4": {
+            "output_tokens_per_session": 14906.0,
+            "prefill_tokens_per_second": 275.1585472093875,
+            "report_decode_tokens_per_second": 52.36754997630423,
+            "sessions": 8,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 24.54367582469878,
+            "sessions_per_hour_range": [
+              23.38630741334361,
+              25.70104423605395
+            ]
+          }
+        },
+        "tag": "muse-glimmer-1.5-30b"
+      },
+      "tier": "dense"
     },
     "splash/ornith1.5-122b": {
       "campaign": true,

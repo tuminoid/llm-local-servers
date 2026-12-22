@@ -22,8 +22,9 @@ or reimplement benchmark workloads.
 ## Invariants and retest conditions
 
 - Use the standalone archives and checksums pinned in the root Makefile.
-  The versions share one model store; pull a model with the version that
-  serves it.
+  The versions share one model store. A newer version serves what an older
+  one pulled, so trying one needs no pull; 1.8.0 refuses a model 1.9.1 has
+  pulled until it pulls it again, which downloads nothing.
   Installation never replaces an existing version tree or global runtime.
   Install records the engine binary and metallib digests from the
   checksum-verified archive (1.5.0's `release.json` no longer states them),
@@ -70,6 +71,10 @@ or reimplement benchmark workloads.
   default aborted healthy four-way Qwen3.8 near-context prefills with
   HTTP 504; since 1.2.0 there is no default, so this is the only bound.
   Lower it only after the same four-way near-context phase fits.
+  Muse Glimmer 1.5 at its 1M context needs more: Splash serves the four
+  prefills one after another, over three hours in all. Export
+  `SPLASH_REQUEST_TIMEOUT=14400` for its start and `AUDIT_BENCH_TIMEOUT=14400`
+  for its bench.
 - Splash expects top-level `reasoning_effort`. Do not use the shared
   vLLM control mapping, which nests it in `chat_template_kwargs`.
 - Keep trial full-run provenance intact: retained v1 full runs are

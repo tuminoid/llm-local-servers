@@ -124,7 +124,11 @@ def model_path(values):
 def verify_model(values):
     assembly, hub = upstream()
     path = model_path(values)
-    record = assembly.verify(path, full=True)
+    try:
+        record = assembly.verify(path, full=True)
+    except Exception as error:
+        # An older version refuses the record a newer one's pull wrote.
+        raise RuntimeError(f"{error}; run make splash-pull with Splash {VERSION}") from error
     target = record["sources"]["target"]
     # The record names a GGUF target's repository without its variant.
     repo = values["SPLASH_MODEL_REPO"].split(":")[0]
