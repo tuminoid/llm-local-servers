@@ -1,7 +1,10 @@
+import contextlib
 import importlib.util
+import io
 import os
 import pathlib
 import re
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -309,6 +312,32 @@ class OllamaIdentityTest(unittest.TestCase):
         self.assertEqual(profile["requested_slots"], 2)
         self.assertIsNone(profile["prompt_cache_ram_mib"])
         self.assertEqual(profile["model_digest"], "a" * 64)
+
+    def test_system_prompt_reaches_both_requests(self):
+        tag = sorted(MODELS_DIR.glob("*.conf"))[0].stem
+        identity = {"resolved_name": "m", "digest": "a" * 64, "format": None,
+                    "quantization": None, "architecture": None,
+                    "native_context": None}
+        adapter = mock.Mock(return_value=mock.Mock(output_tokens=1))
+        with mock.patch.dict(os.environ, {
+            "AUDIT_BENCH_SYSTEM_PROMPT": "Be brief.", "OLLAMA_CONTEXT_LENGTH": "4096",
+        }), mock.patch.object(sys, "argv", ["bench.py", tag]), mock.patch.multiple(
+            OLLAMA_BENCH,
+            OllamaAdapter=mock.Mock(return_value=adapter),
+            verified_identity=mock.Mock(return_value=identity),
+            _effective_runner=mock.Mock(
+                return_value=("llama.cpp", OLLAMA_BENCH.EXPECTED_SLOTS)),
+            _validate_runner=mock.DEFAULT,
+            runtime_version=mock.DEFAULT,
+            _residency=mock.Mock(return_value={"allocated_context": 4096}),
+            _runtime_profile=mock.DEFAULT,
+            openai_chat_fn=mock.DEFAULT,
+            run_benchmark=mock.DEFAULT,
+        ) as mocks, contextlib.redirect_stdout(io.StringIO()):
+            OLLAMA_BENCH.main()
+            self.assertEqual(OLLAMA_BENCH.OllamaAdapter.call_args.args[2], "Be brief.")
+        chat = mocks["openai_chat_fn"].call_args.kwargs
+        self.assertEqual(chat["system_prompt"], "Be brief.")
 
     def test_inline_reasoning_moves_the_field_into_content(self):
         messages = [
