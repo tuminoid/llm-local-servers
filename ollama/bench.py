@@ -515,18 +515,8 @@ def main() -> int:
             "OLLAMA_CONTEXT_LENGTH", _config_default(conf, "OLLAMA_CONTEXT_LENGTH")
         )
     )
-    # Model-documented decode-compliance control (AuditBench protocol): a
-    # per-model system message from the config, env wins. Exported so the
-    # shared harness records it in the run's settings.
-    system = (
-        os.environ.get("OLLAMA_BENCH_SYSTEM_PROMPT")
-        or _config_optional(conf, "OLLAMA_BENCH_SYSTEM_PROMPT")
-        or None
-    )
-    if system:
-        os.environ["AUDIT_BENCH_SYSTEM_PROMPT"] = system
-    # The same standing: a reasoning_effort for templates that default
-    # thinking off.
+    # A reasoning_effort for templates that default thinking off. Exported so
+    # the shared harness records it in the run's settings.
     effort = _config_setting(conf, "OLLAMA_BENCH_REASONING_EFFORT")
     if effort:
         os.environ["AUDIT_BENCH_REASONING_EFFORT"] = effort
@@ -538,9 +528,10 @@ def main() -> int:
     os.environ["AUDIT_BENCH_SAMPLING"] = os.environ.get(
         "OLLAMA_SAMPLING"
     ) or _config_default(conf, "OLLAMA_SAMPLING")
-    adapter = OllamaAdapter(model, context, system)
+    settings = Settings.from_env()
+    adapter = OllamaAdapter(model, context, settings.system_prompt)
 
-    if Settings.from_env().dry_run:
+    if settings.dry_run:
         return run_benchmark(
             runtime="ollama",
             tag=tag,
@@ -633,6 +624,7 @@ def main() -> int:
         f"{BASE}/v1", model,
         int(os.environ.get("AUDIT_BENCH_TIMEOUT", "7200")),
         reasoning_effort=effort or None,
+        system_prompt=settings.system_prompt,
     )
     return run_benchmark(
         runtime="ollama",
