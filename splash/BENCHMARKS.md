@@ -5,6 +5,35 @@
 Results on this hardware are on its page,
 [Apple M5 Max, 128 GB](../docs/hardware/apple-m5-max-128gb.md).
 
+### Splash 1.9.1 against Splash 1.8.0 (2026-12-23)
+
+Eight profiles ran Capability Check v3 and most a canonical session on 1.9.1
+(llm-audit-bench 4.0.0, macOS 27.2.1). The hardware page holds the rows that
+moved. Prefill in those sessions is 20-57% faster,
+leaving out Flash Next at two streams (below).
+
+- **`qwen3.6-35b-a3b` stays on 1.8.0.** Three checks on each version: 3 of 24
+  fitness samples ran away on 1.9.1 and none of 24 on 1.8.0, and 4 of 12
+  selection samples named invented entries against none of 12. One check
+  failed.
+- **`flint-gguf` stays on 1.8.0.** The check passed (35/36), but one session
+  at four streams repeated itself through three 65,536-token answers until the
+  prompt passed the context limit, which ended the run without a result.
+- **`ornith1.5-35b-a3b` stays on 1.8.0:** 29.99 sessions/h at two streams
+  against 29.79.
+- **The old 1.8.0 row of `qwen3.8-flash-next-iq3s` was too low.** Splash
+  paused memory growth 157 times in that run while macOS reported memory
+  pressure, so two streams lost to one. The profile needs its full
+  `SPLASH_MEMORY_GIB` free to gain from streams.
+- **`swift-inkling-2-mini` ran twice.** The first canonical session stopped at
+  two streams, where three of eight reports ended early; its best was 46.49
+  sessions/h at one stream. The page shows the second. Over both, 4 of 44
+  sessions ended early.
+
+The samples are too few to call the repetition a 1.9.1 defect. Server logs show
+no such loop in the profiles that moved. Repeat the Qwen3.6 check and the Flint
+session on the next Splash version.
+
 ### Splash 1.8.0 against Splash 1.7.6, Qwen4 (2026-12-09)
 
 Two noncanonical `AUDIT_BENCH_STREAMS=1,4` runs of `qwen4-35b-a3b` on
