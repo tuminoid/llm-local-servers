@@ -1830,19 +1830,19 @@
     "splash/swift-qwen4-35b-a3b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261214T092301.617245+0000_splash_swift-qwen4-35b-a3b.json",
+        "artifact": "20261223T025500.467180+0000_splash_swift-qwen4-35b-a3b.json",
         "audit_aptitude": {
           "interval": [
-            0.14535611956606043,
-            0.7296438804339396
+            0.20307960873324982,
+            0.7969203912667502
           ],
           "judged_samples": 8,
           "scored": true,
-          "sound_samples": 7,
-          "vuln_score": 0.5
+          "sound_samples": 8,
+          "vuln_score": 0.5714285714285714
         },
-        "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_rate": 0.9722222222222222,
+        "clean_samples": 35,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1861,7 +1861,7 @@
         "protocol": "capability-v3",
         "reasoning": "passed",
         "runtime": "splash",
-        "runtime_version": "1.8.0",
+        "runtime_version": "1.9.1",
         "samples": 36,
         "schema_enforcement": "enforced",
         "schema_version": 8,
@@ -1874,11 +1874,11 @@
       "role": "audit",
       "session": {
         "active_slots": 4,
-        "artifact": "20261214T152606.486149+0000_splash_swift-qwen4-35b-a3b_session.json",
+        "artifact": "20261223T025559.484858+0000_splash_swift-qwen4-35b-a3b_session.json",
         "canonical": true,
         "configured_context": 929792,
-        "kv_pool_tokens": 3719168,
-        "measured": "2026-12-14",
+        "kv_pool_tokens": 3751936,
+        "measured": "2026-12-23",
         "model": "ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M",
         "model_identity": "660ec6cb76afef682697c24d03c331ee2d9c0d05",
         "optimal_streams": 4,
@@ -1886,47 +1886,47 @@
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 4295.50569620433,
-          "tg128": 255.22276537110866
+          "pp512": 5745.029050230302,
+          "tg128": 294.5704137506759
         },
         "runtime": "splash",
-        "runtime_version": "1.8.0",
+        "runtime_version": "1.9.1",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 17527.25,
-            "prefill_tokens_per_second": 4372.308199042263,
-            "report_decode_tokens_per_second": 212.8098241012159,
+            "output_tokens_per_session": 16820.25,
+            "prefill_tokens_per_second": 5607.936259544774,
+            "report_decode_tokens_per_second": 241.45935533348478,
             "sessions": 8,
-            "sessions_incomplete": 0,
-            "sessions_per_hour": 38.16378804186796,
+            "sessions_incomplete": 1,
+            "sessions_per_hour": 39.36172189076966,
             "sessions_per_hour_range": [
-              37.1641948761856,
-              39.163381207550316
+              32.846038994450595,
+              45.87740478708873
             ]
           },
           "2": {
-            "output_tokens_per_session": 16087.25,
-            "prefill_tokens_per_second": 2993.730421656912,
-            "report_decode_tokens_per_second": 160.14131880423884,
+            "output_tokens_per_session": 15717.5,
+            "prefill_tokens_per_second": 3737.1850495071453,
+            "report_decode_tokens_per_second": 181.7309512645365,
             "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 54.04158539606396,
+            "sessions_per_hour": 62.8689943757598,
             "sessions_per_hour_range": [
-              51.282411922305414,
-              56.8007588698225
+              59.40747064082858,
+              66.33051811069102
             ]
           },
           "4": {
-            "output_tokens_per_session": 15407.5,
-            "prefill_tokens_per_second": 1437.4376419407713,
-            "report_decode_tokens_per_second": 126.19794141378219,
+            "output_tokens_per_session": 16307.0,
+            "prefill_tokens_per_second": 1918.8755366849864,
+            "report_decode_tokens_per_second": 138.75342046377105,
             "sessions": 12,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 67.85238170997712,
+            "sessions_per_hour": 75.00761651241895,
             "sessions_per_hour_range": [
-              64.31959945611445,
-              75.27980889081907
+              73.62405910055216,
+              82.58123718072623
             ]
           }
         },
