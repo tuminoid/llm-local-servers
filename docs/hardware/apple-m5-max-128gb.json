@@ -1509,16 +1509,16 @@
     "splash/qwen3.8-flash-next-iq3s": {
       "campaign": true,
       "capability": {
-        "artifact": "20261210T083338.011396+0000_splash_qwen3-8-flash-next-iq3s.json",
+        "artifact": "20261222T223110.327328+0000_splash_qwen3-8-flash-next-iq3s.json",
         "audit_aptitude": {
           "interval": [
-            0.5208234850600961,
-            0.9791765149399039
+            0.4368235713614062,
+            0.9381764286385939
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.8571428571428572
+          "vuln_score": 0.7857142857142856
         },
         "clean_rate": 1.0,
         "clean_samples": 36,
@@ -1540,7 +1540,7 @@
         "protocol": "capability-v3",
         "reasoning": "passed",
         "runtime": "splash",
-        "runtime_version": "1.8.0",
+        "runtime_version": "1.9.1",
         "samples": 36,
         "schema_enforcement": "enforced",
         "schema_version": 8,
@@ -1553,47 +1553,59 @@
       "role": "audit",
       "session": {
         "active_slots": 4,
-        "artifact": "20261210T083445.704322+0000_splash_qwen3-8-flash-next-iq3s_session.json",
+        "artifact": "20261222T223246.511879+0000_splash_qwen3-8-flash-next-iq3s_session.json",
         "canonical": true,
         "configured_context": 262144,
-        "kv_pool_tokens": 3293184,
-        "measured": "2026-12-10",
+        "kv_pool_tokens": 3325952,
+        "measured": "2026-12-22",
         "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S",
         "model_identity": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
-        "optimal_streams": 1,
+        "optimal_streams": 4,
         "protocol": "audit-v4",
         "publication_reasons": [],
         "publishable": true,
         "reference": {
-          "pp512": 2290.2941244419044,
-          "tg128": 244.08846106616159
+          "pp512": 2841.1639167813664,
+          "tg128": 279.48734160205663
         },
         "runtime": "splash",
-        "runtime_version": "1.8.0",
+        "runtime_version": "1.9.1",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 22251.5,
-            "prefill_tokens_per_second": 2086.8887689891003,
-            "report_decode_tokens_per_second": 144.92390880490615,
-            "sessions": 8,
+            "output_tokens_per_session": 24422.5,
+            "prefill_tokens_per_second": 2495.3618748913163,
+            "report_decode_tokens_per_second": 144.32046753158113,
+            "sessions": 12,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 18.495327771954237,
+            "sessions_per_hour": 17.547751707892196,
             "sessions_per_hour_range": [
-              18.00934874297895,
-              18.981306800929524
+              17.223081296125443,
+              18.337192383882837
             ]
           },
           "2": {
-            "output_tokens_per_session": 24527.5,
-            "prefill_tokens_per_second": 258.2825731591348,
-            "report_decode_tokens_per_second": 136.56389082397033,
-            "sessions": 12,
+            "output_tokens_per_session": 24179.25,
+            "prefill_tokens_per_second": 1698.21925470322,
+            "report_decode_tokens_per_second": 108.92973463745962,
+            "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 16.313843044893257,
+            "sessions_per_hour": 25.625792123099227,
             "sessions_per_hour_range": [
-              15.783306818577453,
-              16.546324350380498
+              24.891297885335668,
+              26.360286360862787
+            ]
+          },
+          "4": {
+            "output_tokens_per_session": 20969.0,
+            "prefill_tokens_per_second": 899.3759633340098,
+            "report_decode_tokens_per_second": 76.29462088973132,
+            "sessions": 8,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 35.0268109696885,
+            "sessions_per_hour_range": [
+              34.09307108315024,
+              35.96055085622675
             ]
           }
         },
