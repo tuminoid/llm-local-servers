@@ -59,7 +59,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | 1 | `qwen3.6-35b-a3b` | Splash 1.8.0 | MoE | 76.33 @4x | 69.44-76.62 | 39.24 | +0.36 [+0.02, +0.60] | 2026-12-10 |
 | =1 | `swift-qwen4-35b-a3b` | Splash 1.9.1 | MoE | 75.01 @4x | 73.62-82.58 | 39.36 | +0.57 [+0.20, +0.80] | 2026-12-23 |
 | 3 | `swift-inkling-2-mini` | Splash 1.9.1 | MoE | 67.10 @4x | 65.37-68.83 | 45.42 | +0.79 [+0.44, +0.94] | 2026-12-23 |
-| 4 | `qwen4-35b-a3b` | Splash 1.8.0 | MoE | 58.70 @4x | 51.92-61.68 | 28.82 | +0.43 [+0.08, +0.67] | 2026-12-13 |
+| 4 | `qwen4-35b-a3b` | Splash 1.9.1 | MoE | 60.23 @4x | 57.96-62.51 | 36.28 | +0.50 [+0.15, +0.73] | 2026-12-22 |
 | 5 | `inkling-2-mini` | Splash 1.9.1 | MoE | 42.91 @4x | 38.22-44.10 | 26.43 | +0.79 [+0.44, +0.94] | 2026-12-23 |
 | 6 | `qwen3.8-flash-next-iq3s` | Splash 1.9.1 | MoE | 35.03 @4x | 34.09-35.96 | 17.55 | +0.79 [+0.44, +0.94] | 2026-12-22 |
 | 7 | `flint-gguf` | Splash 1.8.0 | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
@@ -80,7 +80,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.6-35b-a3b` | `mlx-community/Qwen3.6-35B-A3B-4bit` | Splash | 262,144 | 4 | 4,382,720 | 1x 6/8, 2x 12/12, 4x 12/12 |
 | `swift-qwen4-35b-a3b` | `ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M` | Splash | 929,792 | 4 | 3,751,936 | 1x 7/8, 2x 8/8, 4x 12/12 |
 | `swift-inkling-2-mini` | `ukisai/Swift-Inkling-2-Mini-GGUF:Q4_K_M` | Splash | 262,144 | 4 | 2,790,240 | 1x 8/8, 2x 11/12, 4x 8/8 |
-| `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 929,792 | 4 | 3,719,168 | 1x 8/8, 2x 8/8, 4x 12/12 |
+| `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 929,792 | 4 | 3,751,936 | 1x 12/12, 2x 12/12, 4x 8/8 |
 | `inkling-2-mini` | `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M` | Splash | 262,144 | 4 | 2,872,160 | 1x 11/12, 2x 10/12, 4x 12/12 |
 | `qwen3.8-flash-next-iq3s` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S` | Splash | 262,144 | 4 | 3,325,952 | 1x 12/12, 2x 8/8, 4x 8/8 |
 | `flint-gguf` | `unsloth/flint-GGUF:UD-Q4_K_XL` | Splash | 262,144 | 4 | 2,810,272 | 1x 12/12, 2x 12/12, 4x 12/12 |
@@ -103,7 +103,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.6-35b-a3b` | 13,474 | 3,647.7 | 249.5 | 6,785 / 480.8 |
 | `swift-qwen4-35b-a3b` | 16,820 | 5,607.9 | 241.5 | 5,745 / 294.6 |
 | `swift-inkling-2-mini` | 8,800 | 2,982.1 | 159.4 | 4,065 / 159.2 |
-| `qwen4-35b-a3b` | 21,497 | 4,262.6 | 209.9 | 4,287 / 261.5 |
+| `qwen4-35b-a3b` | 21,640 | 5,458.7 | 236.3 | 5,692 / 268.9 |
 | `inkling-2-mini` | 17,712 | 2,855.9 | 161.7 | 4,164 / 155.1 |
 | `qwen3.8-flash-next-iq3s` | 24,422 | 2,495.4 | 144.3 | 2,841 / 279.5 |
 | `flint-gguf` | 26,684 | 2,815.3 | 230.7 | 5,254 / 285.5 |
@@ -126,7 +126,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.6-35b-a3b` | `20261210T115204.441625+0000_splash_qwen3-6-35b-a3b_session.json` |
 | `swift-qwen4-35b-a3b` | `20261223T025559.484858+0000_splash_swift-qwen4-35b-a3b_session.json` |
 | `swift-inkling-2-mini` | `20261223T044333.923613+0000_splash_swift-inkling-2-mini_session.json` |
-| `qwen4-35b-a3b` | `20261213T090219.286930+0000_splash_qwen4-35b-a3b_session.json` |
+| `qwen4-35b-a3b` | `20261222T205955.619335+0000_splash_qwen4-35b-a3b_session.json` |
 | `inkling-2-mini` | `20261223T053931.409022+0000_splash_inkling-2-mini_session.json` |
 | `qwen3.8-flash-next-iq3s` | `20261222T223246.511879+0000_splash_qwen3-8-flash-next-iq3s_session.json` |
 | `flint-gguf` | `20261210T125653.377566+0000_splash_flint-gguf_session.json` |
@@ -237,7 +237,7 @@ row's live model identity matched its config's pin.
 | Splash 1.8.0 | `qwen3.6-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash 1.8.0 | `qwen3.8-27b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Splash 1.9.1 | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash 1.8.0 | `qwen4-35b-a3b` | passed | 34 of 36; fitness 7 of 8 | none | sound 7 of 7 |
+| Splash 1.9.1 | `qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | unaided document ignored | sound 8 of 8 |
 | Splash 1.9.1 | `swift-inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 7 of 8 |
 | Splash 1.9.1 | `swift-qwen4-35b-a3b` | passed | 35 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.35, +0.90]; sound 6 of 7 |
@@ -263,7 +263,7 @@ row's live model identity matched its config's pin.
 | `qwen3.6-35b-a3b` | yes | `38740b847e4c` | 2026-12-10 | `20261210T115140.481683+0000_splash_qwen3-6-35b-a3b.json` |
 | `qwen3.8-27b` | yes | `10c35caafbb8` | 2026-12-10 | `20261210T151124.128232+0000_splash_qwen3-8-27b.json` |
 | `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-22 | `20261222T223110.327328+0000_splash_qwen3-8-flash-next-iq3s.json` |
-| `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-10 | `20261210T055220.683188+0000_splash_qwen4-35b-a3b.json` |
+| `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-22 | `20261222T205855.799943+0000_splash_qwen4-35b-a3b.json` |
 | `swift-inkling-2-mini` | yes | `9200a6d7c23b` | 2026-12-23 | `20261223T034951.546912+0000_splash_swift-inkling-2-mini.json` |
 | `swift-qwen4-35b-a3b` | yes | `660ec6cb76af` | 2026-12-23 | `20261223T025500.467180+0000_splash_swift-qwen4-35b-a3b.json` |
 | `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-12-19 | `20261219T230857.958594+0000_ds4_deepseek-v4-flash-q2.json` |
