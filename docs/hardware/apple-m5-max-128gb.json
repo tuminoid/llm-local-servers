@@ -436,6 +436,86 @@
       },
       "tier": "MoE"
     },
+    "kapitsa/hy4-flash": {
+      "campaign": true,
+      "capability": {
+        "artifact": "20261225T152213.175817+0000_kapitsa_hy4-flash.json",
+        "audit_aptitude": {
+          "interval": [
+            0.5208234850600961,
+            0.9791765149399039
+          ],
+          "judged_samples": 8,
+          "scored": true,
+          "sound_samples": 8,
+          "vuln_score": 0.8571428571428572
+        },
+        "clean_rate": 1.0,
+        "clean_samples": 36,
+        "failed_checks": [],
+        "features": {
+          "json_schema": "supported",
+          "streaming_tool_call": "supported",
+          "structured_json": "supported",
+          "thinking_disabled": "supported",
+          "tool_call": "supported",
+          "tool_round_trip": "supported"
+        },
+        "fitness_clean": 8,
+        "fitness_samples": 8,
+        "halted": false,
+        "identity_check": "passed",
+        "model": "hy4-flash",
+        "model_identity": "5f41b03efbd7b2c8ac82ae31834424770bb44d51",
+        "protocol": "capability-v3",
+        "reasoning": "passed",
+        "runtime": "kapitsa",
+        "runtime_version": "0.2.45",
+        "samples": 36,
+        "schema_enforcement": "enforced",
+        "schema_version": 8,
+        "status": "passed",
+        "tag": "hy4-flash",
+        "unaided_document": "valid"
+      },
+      "engine": "Kapitsa, Metal",
+      "note": null,
+      "role": "interactive",
+      "session": {
+        "active_slots": 1,
+        "artifact": "20261225T152441.055169+0000_kapitsa_hy4-flash_session.json",
+        "canonical": true,
+        "configured_context": 786432,
+        "kv_pool_tokens": 821581,
+        "measured": "2026-12-25",
+        "model": "hy4-flash",
+        "model_identity": "5f41b03efbd7b2c8ac82ae31834424770bb44d51",
+        "optimal_streams": 1,
+        "protocol": "audit-v4",
+        "publication_reasons": [],
+        "publishable": true,
+        "reference": null,
+        "runtime": "kapitsa",
+        "runtime_version": "0.2.45",
+        "schema_version": 10,
+        "streams": {
+          "1": {
+            "output_tokens_per_session": 20478.5,
+            "prefill_tokens_per_second": 656.8004305169028,
+            "report_decode_tokens_per_second": 34.12572865552363,
+            "sessions": 8,
+            "sessions_incomplete": 0,
+            "sessions_per_hour": 4.8130166744087735,
+            "sessions_per_hour_range": [
+              4.359740555349504,
+              5.266292793468042
+            ]
+          }
+        },
+        "tag": "hy4-flash"
+      },
+      "tier": "MoE"
+    },
     "ollama/nemotron-3.5-bolt-74b-a9b-q3kxl": {
       "campaign": true,
       "capability": {
