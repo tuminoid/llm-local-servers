@@ -121,7 +121,9 @@ KAPITSA_DIR := kapitsa
 KAPITSA_MODEL_CONF ?= $(KAPITSA_DIR)/models/$(MODEL).conf
 # The release's darwin-arm64 archive, and its source commit (the tag's merge
 # commit), which carries the model converters the archive leaves out.
-KAPITSA_VERSIONS := 0.2.36
+KAPITSA_VERSIONS := 0.2.45 0.2.36
+KAPITSA_ARCHIVE_SHA256_0.2.45 := ed5dc8906ec430cf79f9710ba1df143581aaa930082365c015ecd543bcfaa836
+KAPITSA_SOURCE_COMMIT_0.2.45 := 8c9319210b0255923a66eab7e9cc7759de29b0bb
 KAPITSA_ARCHIVE_SHA256_0.2.36 := c88e9eecad73dab17aa300aa6dfab4a4a3370bc06b8f44e04a3e6928c482d1b3
 KAPITSA_SOURCE_COMMIT_0.2.36 := fe6a17af95a58085dcea40f06764b893c2c58ec8
 override KAPITSA_VERSION := $(call version,KAPITSA,$(KAPITSA_MODEL_CONF))
