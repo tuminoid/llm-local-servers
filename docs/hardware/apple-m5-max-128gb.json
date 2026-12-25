@@ -335,7 +335,7 @@
     "kapitsa/clover-35b-a3b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261119T160555.416930+0000_kapitsa_clover-35b-a3b.json",
+        "artifact": "20261225T112131.095138+0000_kapitsa_clover-35b-a3b.json",
         "audit_aptitude": {
           "interval": [
             0.001690195819050777,
@@ -366,7 +366,7 @@
         "protocol": "capability-v3",
         "reasoning": "passed",
         "runtime": "kapitsa",
-        "runtime_version": "0.2.36",
+        "runtime_version": "0.2.45",
         "samples": 36,
         "schema_enforcement": "unsupported",
         "schema_version": 8,
@@ -379,11 +379,11 @@
       "role": "audit",
       "session": {
         "active_slots": 4,
-        "artifact": "20261211T141006.001206+0000_kapitsa_clover-35b-a3b_session.json",
+        "artifact": "20261225T112217.378227+0000_kapitsa_clover-35b-a3b_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 4367951,
-        "measured": "2026-12-11",
+        "measured": "2026-12-25",
         "model": "clover-35b-a3b",
         "model_identity": "4b0402b65e523d0183a14c431955438714cb16ff",
         "optimal_streams": 2,
@@ -392,43 +392,43 @@
         "publishable": true,
         "reference": null,
         "runtime": "kapitsa",
-        "runtime_version": "0.2.36",
+        "runtime_version": "0.2.45",
         "schema_version": 10,
         "streams": {
           "1": {
             "output_tokens_per_session": 12608.75,
-            "prefill_tokens_per_second": 2649.2896595127704,
-            "report_decode_tokens_per_second": 136.33848212844924,
+            "prefill_tokens_per_second": 2878.44106230653,
+            "report_decode_tokens_per_second": 144.60189488917516,
             "sessions": 8,
             "sessions_incomplete": 1,
-            "sessions_per_hour": 22.13324297512029,
+            "sessions_per_hour": 23.05421468222069,
             "sessions_per_hour_range": [
-              14.083394990350257,
-              30.18309095989032
+              15.040782783081482,
+              31.0676465813599
             ]
           },
           "2": {
             "output_tokens_per_session": 13180.0,
-            "prefill_tokens_per_second": 2184.6742752036494,
-            "report_decode_tokens_per_second": 71.31060890150012,
+            "prefill_tokens_per_second": 2213.351181239724,
+            "report_decode_tokens_per_second": 70.3953632971192,
             "sessions": 12,
             "sessions_incomplete": 1,
-            "sessions_per_hour": 29.232937680350528,
+            "sessions_per_hour": 29.1047720466237,
             "sessions_per_hour_range": [
-              14.784515038788324,
-              38.301424857076604
+              14.678291057336555,
+              37.31794724104368
             ]
           },
           "4": {
-            "output_tokens_per_session": 12020.5,
-            "prefill_tokens_per_second": 983.6434176784105,
-            "report_decode_tokens_per_second": 38.84482634117472,
-            "sessions": 8,
-            "sessions_incomplete": 2,
-            "sessions_per_hour": 14.42841255907246,
+            "output_tokens_per_session": 13613.5,
+            "prefill_tokens_per_second": 995.3610522505439,
+            "report_decode_tokens_per_second": 38.95215130006662,
+            "sessions": 12,
+            "sessions_incomplete": 4,
+            "sessions_per_hour": 13.625008093141002,
             "sessions_per_hour_range": [
-              13.975536068264681,
-              14.88128904988024
+              6.944782319083614,
+              14.740186011278086
             ]
           }
         },

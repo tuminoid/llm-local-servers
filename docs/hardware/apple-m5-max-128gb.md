@@ -64,7 +64,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | 6 | `qwen3.8-flash-next-iq3s` | Splash 1.9.1 | MoE | 35.03 @4x | 34.09-35.96 | 17.55 | +0.79 [+0.44, +0.94] | 2026-12-22 |
 | 7 | `flint-gguf` | Splash 1.8.0 | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
 | =7 | `ornith1.5-35b-a3b` | Splash 1.8.0 | MoE | 29.79 @2x | 28.77-32.35 | 28.99 | +0.64 [+0.28, +0.84] | 2026-12-10 |
-| =7 | `clover-35b-a3b` | Kapitsa 0.2.36 | MoE | 29.23 @2x | 14.78-38.30 | 22.13 | +0.36 [+0.00, +0.62] | 2026-12-11 |
+| =7 | `clover-35b-a3b` | Kapitsa 0.2.45 | MoE | 29.10 @2x | 14.68-37.32 | 23.05 | +0.36 [+0.00, +0.62] | 2026-12-25 |
 | =7 | `muse-glimmer-1.5-30b` | Splash 1.9.1 | dense | 24.54 @4x | 23.39-25.70 | 16.23 | +0.86 [+0.52, +0.98] | 2026-12-22 |
 | =7 | `nemotron-3.5-lightning-30b-mlx` | Ollama 0.40.19 | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
 | =7 | `qwen3.8-27b` | Splash 1.8.0 | dense | 11.49 @4x | 10.98-11.59 | 7.68 | +0.64 [+0.28, +0.84] | 2026-12-10 |
@@ -85,7 +85,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.8-flash-next-iq3s` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S` | Splash | 262,144 | 4 | 3,325,952 | 1x 12/12, 2x 8/8, 4x 8/8 |
 | `flint-gguf` | `unsloth/flint-GGUF:UD-Q4_K_XL` | Splash | 262,144 | 4 | 2,810,272 | 1x 12/12, 2x 12/12, 4x 12/12 |
 | `ornith1.5-35b-a3b` | `ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` | Splash | 262,144 | 4 | 4,472,832 | 1x 8/8, 2x 12/12 |
-| `clover-35b-a3b` | `clover-35b-a3b` | Kapitsa, Metal | 262,144 | 4 | 4,367,951 | 1x 7/8, 2x 11/12, 4x 6/8 |
+| `clover-35b-a3b` | `clover-35b-a3b` | Kapitsa, Metal | 262,144 | 4 | 4,367,951 | 1x 7/8, 2x 11/12, 4x 8/12 |
 | `muse-glimmer-1.5-30b` | `meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K` | Splash | 1,048,576 | 4 | 6,795,168 | 1x 12/12, 2x 12/12, 4x 8/8 |
 | `nemotron-3.5-lightning-30b-mlx` | `nemotron-3.5-lightning:30b-a3b-mlx` | MLX | 262,144 | 1 | 262,144 allocated | 9/12 |
 | `qwen3.8-27b` | `mlx-community/Qwen3.8-27B-4bit` | Splash | 262,144 | 4 | 1,425,408 | 1x 8/8, 2x 12/12, 4x 12/12 |
@@ -108,7 +108,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.8-flash-next-iq3s` | 24,422 | 2,495.4 | 144.3 | 2,841 / 279.5 |
 | `flint-gguf` | 26,684 | 2,815.3 | 230.7 | 5,254 / 285.5 |
 | `ornith1.5-35b-a3b` | 28,056 | 3,929.4 | 258.6 | 6,565 / 348.5 |
-| `clover-35b-a3b` | 12,609 | 2,649.3 | 136.3 | -- |
+| `clover-35b-a3b` | 12,609 | 2,878.4 | 144.6 | -- |
 | `muse-glimmer-1.5-30b` | 14,170 | 899.0 | 106.7 | 1,263 / 123.5 |
 | `nemotron-3.5-lightning-30b-mlx` | 18,920 | 2,949.4 | 149.4 | 3,343 / 175.3 |
 | `qwen3.8-27b` | 36,110 | 979.8 | 97.0 | 1,463 / 149.5 |
@@ -131,7 +131,7 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.8-flash-next-iq3s` | `20261222T223246.511879+0000_splash_qwen3-8-flash-next-iq3s_session.json` |
 | `flint-gguf` | `20261210T125653.377566+0000_splash_flint-gguf_session.json` |
 | `ornith1.5-35b-a3b` | `20261210T065959.812624+0000_splash_ornith1-5-35b-a3b_session.json` |
-| `clover-35b-a3b` | `20261211T141006.001206+0000_kapitsa_clover-35b-a3b_session.json` |
+| `clover-35b-a3b` | `20261225T112217.378227+0000_kapitsa_clover-35b-a3b_session.json` |
 | `muse-glimmer-1.5-30b` | `20261222T135021.273448+0000_splash_muse-glimmer-1-5-30b_session.json` |
 | `nemotron-3.5-lightning-30b-mlx` | `20261211T054219.416865+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json` |
 | `qwen3.8-27b` | `20261210T151155.839283+0000_splash_qwen3-8-27b_session.json` |
@@ -225,7 +225,7 @@ row's live model identity matched its config's pin.
 
 | Runtime | Profile | Compatibility | Clean samples | Exceptions | Audit aptitude |
 | -- | -- | -- | -- | -- | -- |
-| Kapitsa 0.2.36 | `clover-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | schema unsupported (refused) | sound 8 of 8 |
+| Kapitsa 0.2.45 | `clover-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | schema unsupported (refused) | sound 8 of 8 |
 | Ollama | `nemotron-3.5-bolt-74b-a9b-q3kxl` | passed | 33 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | Ollama | `nemotron-3.5-lightning-30b-mlx` | passed | 34 of 36; fitness 8 of 8 | none | sound 6 of 8 |
 | Ollama | `nemotron-3.5-super-mlx` | passed | 35 of 36; fitness 8 of 8 | none | sound 8 of 8 |
@@ -251,7 +251,7 @@ row's live model identity matched its config's pin.
 
 | Profile | Campaign | Model identity | Measured | Capability JSON |
 | -- | -- | -- | -- | -- |
-| `clover-35b-a3b` | yes | `4b0402b65e52` | 2026-11-19 | `20261119T160555.416930+0000_kapitsa_clover-35b-a3b.json` |
+| `clover-35b-a3b` | yes | `4b0402b65e52` | 2026-12-25 | `20261225T112131.095138+0000_kapitsa_clover-35b-a3b.json` |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | yes | `bdeed349c1c2` | 2026-12-02 | `20261202T171047.962888+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json` |
 | `nemotron-3.5-lightning-30b-mlx` | yes | `d1e17d7dabac` | 2026-12-02 | `20261202T112059.916295+0000_ollama_nemotron-3-5-lightning-30b-mlx.json` |
 | `nemotron-3.5-super-mlx` | yes | `aba4cee1e75e` | 2026-12-03 | `20261203T134952.273592+0000_ollama_nemotron-3-5-super-mlx.json` |
