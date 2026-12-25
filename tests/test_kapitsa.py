@@ -103,6 +103,38 @@ class KapitsaTest(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "checksum mismatch"):
                     runtime.verify_model("clover-35b-a3b", values)
 
+    def test_published_pack_is_adopted_with_its_hashes_and_no_converter(self):
+        values = runtime.config("hy4-flash")
+        with tempfile.TemporaryDirectory() as directory:
+            source, models = Path(directory) / "download", Path(directory) / "models"
+            (source / ".cache").mkdir(parents=True)
+            models.mkdir()
+            (source / ".cache" / "metadata").write_text("client state")
+            (source / "model.safetensors").write_bytes(b"weights")
+            (source / "config.json").write_text("{}")
+            (source / "generation_config.json").write_text("{}")
+            splits = [{"pattern": {"Regex": name}} for name in (*runtime.FLINT_SPLITS, "words", "bytes")]
+            (source / "tokenizer.json").write_text(json.dumps({"pre_tokenizer": {"pretokenizers": splits}}))
+            (source / "chat_template.jinja").write_text("{% for %}" + runtime.TOOL_ARGUMENTS + "rest")
+            pack = models / "hy4-flash"
+            runtime.adopt(source, pack)
+            (pack / "llm-local-servers.json").write_text(json.dumps(runtime.pack_record(values)))
+            self.assertFalse(source.exists())
+            self.assertFalse((pack / ".cache").exists())
+            with mock.patch.object(runtime, "MODELS", models):
+                runtime.write_view("hy4-flash", values)
+                identity = runtime.verify_model("hy4-flash", values)
+                self.assertNotIn("converter", identity)
+                self.assertEqual(identity["pack_fixes"], ["flint-split", "tool-probe"])
+                self.assertEqual((runtime.serve_dir("hy4-flash", values) / "chat_template.jinja").read_text(),
+                                 "{% for %}" + runtime.TOOL_ARGUMENTS + runtime.TOOL_PROBE + "rest")
+                view = json.loads((runtime.serve_dir("hy4-flash", values) / "tokenizer.json").read_text())
+                self.assertEqual([split["pattern"]["Regex"] for split in view["pre_tokenizer"]["pretokenizers"]],
+                                 [*runtime.FLINT_SPLITS, runtime.FLINT_WORDS, "bytes"])
+                (pack / "model.safetensors").write_bytes(b"changed")
+                with self.assertRaisesRegex(RuntimeError, "checksum mismatch"):
+                    runtime.verify_model("hy4-flash", values)
+
     def test_live_server_must_serve_the_configured_model_and_context(self):
         values = runtime.config("clover-35b-a3b")
         identity = {"source": values["KAPITSA_MODEL_REPO"]}

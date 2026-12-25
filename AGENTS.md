@@ -60,7 +60,7 @@ What this means in practice:
 | `ollama/` | Ollama native and OpenAI-compatible server | `ollama-{install,pull,start,stop,status,logs,bench,capability}` |
 | `splash/` | Splash native Metal server on Apple Silicon M3+ | `splash-{install,pull,start,stop,status,logs,bench,capability}` |
 | `ds4/` | ds4 (DwarfStar) native Metal server for large MoE models; interactive use | `ds4-{install,pull,start,stop,status,logs,bench,capability}` |
-| `kapitsa/` | Kapitsa native Metal server for DiffuSpace's Clover block-diffusion MoE | `kapitsa-{install,pull,start,stop,status,logs,bench,capability}` |
+| `kapitsa/` | Kapitsa native Metal server for MoE models Splash does not serve | `kapitsa-{install,pull,start,stop,status,logs,bench,capability}` |
 
 [README.md](README.md) is the front page and links one results page per hardware
 under `docs/hardware/`: the audit ranking, the interactive profiles and the
