@@ -34,12 +34,13 @@ investigations in [BENCHMARKS.md](BENCHMARKS.md).
 - `serve` defaults to `0.0.0.0` with no authentication and advertises
   itself over Bonjour. The launcher always passes `--private` (loopback,
   no Bonjour) and has no host knob: remote use is an ssh tunnel.
-- Models are converted by the source tree's converter from the pinned
-  Hugging Face revision. `llm-local-servers.json` records
-  the source, revision, converter and commit; `conversion.json` hashes
+- A model is converted by the source tree's converter from the pinned
+  Hugging Face revision, or, with `KAPITSA_CONVERTER` empty, is a published
+  pack taken as it is. `llm-local-servers.json` records the source and
+  revision, and the converter and its commit; `conversion.json` hashes
   every file. The conversion is deterministic: two separate conversions
   of the pinned revision produced identical files.
-- Kapitsa serves only Clover. Its Qwen3.6-35B-A3B and Qwen3.8-27B catalog
+- Kapitsa's Qwen3.6-35B-A3B and Qwen3.8-27B catalog
   profiles (DFlash2 drafters) lost to Splash
   on sessions/h (16.28 against 20.29, 6.65 against 8.01) and were dropped
   on 2026-10-29; reconsider with a release that moves those numbers.
@@ -48,6 +49,10 @@ investigations in [BENCHMARKS.md](BENCHMARKS.md).
   through a view: symlinks to the pack and its own `config.json`. A
   generation-config override (`KAPITSA_GENERATION`) goes the same way into
   the view's `generation_config.json`, and only for keys the pack has. The
+  pack fixes (`KAPITSA_PACK_FIXES`) go into its `tokenizer.json` and
+  `chat_template.jinja`. Both defects they answer are silent, so for every new
+  model check the `split=` Kapitsa logs at load, and that a prompt with tool
+  calls in its history renders as the reference template does. The
   view is derived, so start rewrites it. Never edit the pack.
 - Clover's end-of-reply ramp counts reasoning tokens and, at the
   checkpoint's strength, ends deep audit replies at about 16K with their

@@ -40,10 +40,27 @@ LOG = STATE / "server.log"
 REPOSITORY = "https://github.com/nace-ai/kapitsa"
 HF_HUB = "huggingface_hub[hf_xet]==1.25.1"
 CONFIG_KEYS = tuple("KAPITSA_" + name for name in (
-    "SERVED_NAME", "MODEL_REPO", "MODEL_REVISION", "CONVERTER", "MAX_POSITIONS", "CTX", "ENGINE_ENV", "GENERATION", "CAP_REASONING", "CAP_TOOLS", "CAP_REASONING_MODE",
+    "SERVED_NAME", "MODEL_REPO", "MODEL_REVISION", "CONVERTER", "MAX_POSITIONS", "CTX", "ENGINE_ENV", "GENERATION", "PACK_FIXES", "CAP_REASONING", "CAP_TOOLS", "CAP_REASONING_MODE",
     "CAP_DISABLE_MODE", "CAP_SYSTEM_PROMPT", "SAMPLING",
 ))
-CONVERTERS = {"convert_clover.py"}
+# Empty: the repository publishes a pack Kapitsa serves as it is.
+CONVERTERS = {"", "convert_clover.py"}
+# KAPITSA_PACK_FIXES: what the view restates so that Kapitsa reads a pack right.
+# flint-split: Kapitsa knows a tokenizer's split by its exact regexes and gives
+# any other Qwen's; this states Flint's word split, for a pack whose other
+# splits (digits in threes, CJK runs) are Flint's already.
+# tool-probe: its template library renders a dummy call with the argument
+# "argument_needle", and when it does not see one of two markups it knows, it
+# rewrites every tool call in the history as JSON text; this answers the probe.
+PACK_FIXES = {"flint-split", "tool-probe"}
+TOOL_ARGUMENTS = "{%- set arguments = func['arguments'] -%}"
+TOOL_PROBE = ("{%- if arguments is mapping and 'argument_needle' in arguments -%}"
+              "{{- '\"argument_needle\":' -}}{%- endif -%}")
+FLINT_SPLITS = [r"\p{N}{1,3}", "[\u4e00-\u9fa5\u3040-\u309f\u30a0-\u30ff]+"]
+FLINT_WORDS = (
+    r"[^\r\n\p{L}\p{N}]?[\p{Lu}\p{Lt}\p{Lm}\p{Lo}\p{M}]*[\p{Ll}\p{Lm}\p{Lo}\p{M}]+(?i:'s|'t|'re|'ve|'m|'ll|'d)?|"
+    r"[^\r\n\p{L}\p{N}]?[\p{Lu}\p{Lt}\p{Lm}\p{Lo}\p{M}]+[\p{Ll}\p{Lm}\p{Lo}\p{M}]*(?i:'s|'t|'re|'ve|'m|'ll|'d)?|"
+    r" ?[\p{P}\p{S}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+")
 
 
 def digest(path):
@@ -76,7 +93,9 @@ def config(tag):
     if not re.fullmatch(r"[0-9a-f]{40}", values["KAPITSA_MODEL_REVISION"]):
         raise ValueError("KAPITSA_MODEL_REVISION must be an immutable commit")
     if values["KAPITSA_CONVERTER"] not in CONVERTERS:
-        raise ValueError(f"KAPITSA_CONVERTER must be one of {sorted(CONVERTERS)}")
+        raise ValueError(f"KAPITSA_CONVERTER must be empty or one of {sorted(CONVERTERS - {''})}")
+    if not PACK_FIXES.issuperset(values["KAPITSA_PACK_FIXES"].split()):
+        raise ValueError(f"KAPITSA_PACK_FIXES takes {sorted(PACK_FIXES)}")
     engine_env(values)
     generation(values)
     if int(values["KAPITSA_CTX"]) <= 0:
@@ -206,15 +225,15 @@ def pack_dir(tag):
 
 def serve_dir(tag, values):
     """The folder the server reads: the pack, or for a positions or generation
-    override a view of it whose config.json or generation_config.json states
-    the override (Kapitsa clamps the context to max_position_embeddings)."""
-    if values["KAPITSA_MAX_POSITIONS"] or values["KAPITSA_GENERATION"]:
+    override or a pack fix a view of it whose own files state the change
+    (Kapitsa clamps the context to max_position_embeddings)."""
+    if values["KAPITSA_MAX_POSITIONS"] or values["KAPITSA_GENERATION"] or values["KAPITSA_PACK_FIXES"]:
         return MODELS / f"{tag}-view"
     return pack_dir(tag)
 
 
 def view_files(tag, values):
-    """The view's own files: the pack's, with the config's overrides."""
+    """The view's own files, as text: the pack's, with the config's changes."""
     pack = pack_dir(tag)
     model_config = json.loads((pack / "config.json").read_text())
     if values["KAPITSA_MAX_POSITIONS"]:
@@ -224,7 +243,22 @@ def view_files(tag, values):
         if key not in controls:
             raise ValueError(f"KAPITSA_GENERATION key {key} is not in the pack's generation_config.json")
         controls[key] = value
-    return {"config.json": model_config, "generation_config.json": controls}
+    files = {"config.json": model_config, "generation_config.json": controls}
+    fixes = values["KAPITSA_PACK_FIXES"].split()
+    if "flint-split" in fixes:
+        tokenizer = json.loads((pack / "tokenizer.json").read_text())
+        splits = tokenizer["pre_tokenizer"]["pretokenizers"]
+        if len(splits) != 4 or [split["pattern"]["Regex"] for split in splits[:2]] != FLINT_SPLITS:
+            raise ValueError("flint-split does not fit the pack's tokenizer")
+        splits[2]["pattern"]["Regex"] = FLINT_WORDS
+        files["tokenizer.json"] = tokenizer
+    files = {name: json.dumps(value, indent=2) + "\n" for name, value in files.items()}
+    if "tool-probe" in fixes:
+        template = (pack / "chat_template.jinja").read_text()
+        if template.count(TOOL_ARGUMENTS) != 1:
+            raise ValueError("tool-probe does not fit the pack's chat template")
+        files["chat_template.jinja"] = template.replace(TOOL_ARGUMENTS, TOOL_ARGUMENTS + TOOL_PROBE)
+    return files
 
 
 def write_view(tag, values):
@@ -234,63 +268,85 @@ def write_view(tag, values):
     for entry in sorted(pack.iterdir()):
         if entry.name not in files:
             (stage / entry.name).symlink_to(entry)
-    for name, value in files.items():
-        (stage / name).write_text(json.dumps(value, indent=2) + "\n")
+    for name, text in files.items():
+        (stage / name).write_text(text)
     if view.exists():
         shutil.rmtree(view)
     stage.rename(view)
 
 
+def pack_record(values):
+    """The pack's provenance; a published pack has no converter to tie it to."""
+    record = {"source": values["KAPITSA_MODEL_REPO"], "revision": values["KAPITSA_MODEL_REVISION"]}
+    if values["KAPITSA_CONVERTER"]:
+        record |= {"converter": values["KAPITSA_CONVERTER"], "converter_commit": COMMIT}
+    return record
+
+
 def verify_model(tag, values):
     pack = pack_dir(tag)
     record = json.loads((pack / "llm-local-servers.json").read_text())
-    expected = {"source": values["KAPITSA_MODEL_REPO"], "revision": values["KAPITSA_MODEL_REVISION"],
-                "converter": values["KAPITSA_CONVERTER"], "converter_commit": COMMIT}
-    if {key: record.get(key) for key in expected} != expected:
-        raise RuntimeError("the converted pack differs from the config; run make kapitsa-pull")
+    expected = pack_record(values)
+    if record != expected:
+        raise RuntimeError("the pack differs from the config; run make kapitsa-pull")
     conversion = json.loads((pack / "conversion.json").read_text())
     for name, entry in conversion["files"].items():
         if digest(pack / name) != entry["sha256"]:
-            raise RuntimeError(f"converted pack checksum mismatch: {name}; run make kapitsa-pull")
+            raise RuntimeError(f"pack checksum mismatch: {name}; run make kapitsa-pull")
     identity = {**expected, "recipe": conversion["recipe"],
                 "conversion_sha256": digest(pack / "conversion.json")}
     view = serve_dir(tag, values)
     if view != pack:
         files = view_files(tag, values)
-        if any(json.loads((view / name).read_text()) != value for name, value in files.items()) or any(
+        if any((view / name).read_text() != text for name, text in files.items()) or any(
                 (view / entry.name).resolve() != entry.resolve()
                 for entry in pack.iterdir() if entry.name not in files):
             raise RuntimeError("the serving view differs from the pack and config")
-        identity["max_position_embeddings"] = files["config.json"]["max_position_embeddings"]
+        if values["KAPITSA_MAX_POSITIONS"]:
+            identity["max_position_embeddings"] = int(values["KAPITSA_MAX_POSITIONS"])
+        if values["KAPITSA_PACK_FIXES"]:
+            identity["pack_fixes"] = values["KAPITSA_PACK_FIXES"].split()
         identity["generation_overrides"] = generation(values)
     return {**identity, "full_artifact_hash_verification": True}
+
+
+def adopt(source, pack):
+    """Move a published pack's download into the store and record its hashes."""
+    shutil.rmtree(source / ".cache", ignore_errors=True)
+    files = {str(path.relative_to(source)): {"sha256": digest(path)}
+             for path in sorted(source.rglob("*")) if path.is_file()}
+    save(source / "conversion.json", {"recipe": "published", "files": files})
+    source.rename(pack)
 
 
 def pull(tag, values):
     require_stopped()
     verify_release()
-    verify_source()
-    require_tool("c++")
+    if values["KAPITSA_CONVERTER"]:
+        verify_source()
+        require_tool("c++")
     MODELS.mkdir(parents=True, exist_ok=True)
-    # The source checkpoint is only the converter's input: download it into
-    # the managed tree, not the Hugging Face cache, and drop it once the pack
+    # Download into the managed tree, not the Hugging Face cache: a source
+    # checkpoint is only the converter's input and goes once the pack
     # verifies. A failed pull keeps it, so a rerun resumes the download.
     source = DATA / "work" / f"{tag}-{values['KAPITSA_MODEL_REVISION']}"
     subprocess.run([*hf_command(), "download", values["KAPITSA_MODEL_REPO"],
                     "--revision", values["KAPITSA_MODEL_REVISION"], "--local-dir", str(source),
-                    "--quiet"], check=True, stdout=subprocess.DEVNULL)
+                    "--exclude", "*.py", "--quiet"], check=True, stdout=subprocess.DEVNULL)
     pack = pack_dir(tag)
     if pack.exists():
         shutil.rmtree(pack)
-    subprocess.run([sys.executable, "-I", str(SOURCE / "tools" / values["KAPITSA_CONVERTER"]),
-                    str(source), str(pack)], check=True, env=engine_environment({}))
-    save(pack / "llm-local-servers.json", {
-        "source": values["KAPITSA_MODEL_REPO"], "revision": values["KAPITSA_MODEL_REVISION"],
-        "converter": values["KAPITSA_CONVERTER"], "converter_commit": COMMIT})
+    if values["KAPITSA_CONVERTER"]:
+        subprocess.run([sys.executable, "-I", str(SOURCE / "tools" / values["KAPITSA_CONVERTER"]),
+                        str(source), str(pack)], check=True, env=engine_environment({}))
+    else:
+        adopt(source, pack)
+    save(pack / "llm-local-servers.json", pack_record(values))
     if serve_dir(tag, values) != pack:
         write_view(tag, values)
     identity = verify_model(tag, values)
-    shutil.rmtree(source)
+    if source.exists():
+        shutil.rmtree(source)
     print(f"Verified {identity['source']} at {identity['revision']} in {serve_dir(tag, values)}")
 
 

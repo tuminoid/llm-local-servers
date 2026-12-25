@@ -479,7 +479,7 @@ and multi-request throughput come from:
 | vLLM-Metal | MLX checkpoints | vLLM's scheduler and paged KV with MLX as the execution backend; whole footprint planned at startup |
 | Splash | MLX, GGUF, with a pinned family draft | Native Metal; fixed slots inside a planned memory budget, Q8 KV, prefix and state caching, DFlash 2 speculative decode |
 | ds4 | its project's GGUFs | Native C/Metal for a few large MoE models; one slot by default, disk KV checkpoints, MTP, tables read from the file |
-| Kapitsa | converted Qwen3.5-family checkpoints | Native Metal; prefix reuse and self-speculative block-diffusion decode (Clover) |
+| Kapitsa | converted checkpoints, MLX packs | Native Metal; prefix reuse and self-speculative block-diffusion decode (Clover) |
 | LM Studio / mlx-lm | MLX, GGUF | Interactive single-user serving |
 
 The load-bearing distinctions:
