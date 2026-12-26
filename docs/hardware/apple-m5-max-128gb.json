@@ -1213,7 +1213,7 @@
         "unaided_document": "valid"
       },
       "engine": "Splash",
-      "note": null,
+      "note": "Fails the Capability Check (clean rate), so no score.",
       "role": "interactive",
       "session": {
         "active_slots": 4,

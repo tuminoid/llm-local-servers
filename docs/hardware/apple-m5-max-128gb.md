@@ -164,14 +164,14 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 <!-- results:interactive -->
 
-| Profile | Runtime | Tier | Sessions/h by streams | Measured |
-| -- | -- | -- | -- | -- |
-| `deepseek-v4-flash-q2` | ds4 3ac9b79 | MoE | 1x 7.88 | 2026-12-19 |
-| `deepseek-v4.1-flash-1214-q2` | ds4 3ac9b79 | MoE | 1x 2.58 | 2026-12-20 |
-| `glm5.3-flash-q2` | ds4 3ac9b79 | MoE | 1x 5.79 | 2026-12-22 |
-| `mistral-5-nano-mxfp4` | ds4 3ac9b79 | MoE | 1x 5.78 | 2026-12-19 |
-| `hy4-flash` | Kapitsa 0.2.45 | MoE | 1x 4.81 | 2026-12-25 |
-| `ornith1.5-122b` | Splash 1.8.0 | MoE | 1x 17.19, 2x 19.18, 4x 24.29 | 2026-12-13 |
+| Profile | Runtime | Tier | Sessions/h | Range | 1x | Vuln score [95% CI] | Measured |
+| -- | -- | -- | --: | -- | --: | -- | -- |
+| `deepseek-v4-flash-q2` | ds4 3ac9b79 | MoE | 7.88 @1x | 7.74-8.02 | 7.88 | +0.71 [+0.35, +0.90] | 2026-12-19 |
+| `deepseek-v4.1-flash-1214-q2` | ds4 3ac9b79 | MoE | 2.58 @1x | 2.52-2.65 | 2.58 | +0.86 [+0.52, +0.98] | 2026-12-20 |
+| `glm5.3-flash-q2` | ds4 3ac9b79 | MoE | 5.79 @1x | 5.49-6.20 | 5.79 | +0.86 [+0.52, +0.98] | 2026-12-22 |
+| `mistral-5-nano-mxfp4` | ds4 3ac9b79 | MoE | 5.78 @1x | 2.62-8.94 | 5.78 | +0.86 [+0.52, +0.98] | 2026-12-19 |
+| `hy4-flash` | Kapitsa 0.2.45 | MoE | 4.81 @1x | 4.36-5.27 | 4.81 | +0.86 [+0.52, +0.98] | 2026-12-25 |
+| `ornith1.5-122b` | Splash 1.8.0 | MoE | 24.29 @4x | 21.85-25.36 | 17.19 | not scored | 2026-12-13 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -214,6 +214,8 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `ornith1.5-122b` | `20261213T143435.274889+0000_splash_ornith1-5-122b_session.json` |
 
 </details>
+
+- `ornith1.5-122b`: Fails the Capability Check (clean rate), so no score.
 
 <!-- /results:interactive -->
 
