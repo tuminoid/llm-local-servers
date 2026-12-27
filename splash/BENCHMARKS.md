@@ -10,8 +10,9 @@ Results on this hardware are on its page,
 Ten profiles ran Capability Check v3 and a canonical session on 1.9.2
 (llm-audit-bench 4.0.0, macOS 27.2.1). The hardware page holds the rows that
 moved. At one stream those profiles prefill 29-49% faster than before, except
-`qwen3.8-flash-next-iq3s` with 13%. `qwen4-35b-a3b`, its Swift finetune and
-Muse Glimmer 1.5 also change from bf16 to int8 activations, the new default.
+`qwen3.8-flash-next-iq3s` with 13% and the Inkling pair with no gain.
+`qwen4-35b-a3b`, its Swift finetune and Muse Glimmer 1.5 also change from bf16
+to int8 activations, the new default.
 
 - **`qwen3.6-35b-a3b` moves.** It passed three of three checks. Of 24 fitness
   samples 1 ran away and 1 stopped without writing its files, and 1 of 12
@@ -28,10 +29,11 @@ Muse Glimmer 1.5 also change from bf16 to int8 activations, the new default.
   through three 65,536-token answers until the prompt passed the context
   limit. The logged precision settings are the same on all three versions; not
   root-caused. Repeat the session on the next Splash version.
-- **`inkling-2-mini` and `swift-inkling-2-mini` stay on 1.9.1.** Neither
-  prefill nor decode gains. Two sessions each: 35.57 at four streams and 27.61
-  at two (the ladder stopped there) against 42.91; 54.48 at two streams (the
-  ladder stopped there) and 64.10 at four against 67.10.
+- **`inkling-2-mini` and `swift-inkling-2-mini` move by operator decision,
+  without a gain:** prefill and decode are the same as on 1.9.1. Two sessions
+  each: 35.57 at four streams and 27.61 at two (the ladder stopped there)
+  against 42.91; 54.48 at two streams (the ladder stopped there) and 64.10 at
+  four against 67.10. The page shows the session that measured four streams.
 
 ### Splash 1.9.1 against Splash 1.8.0 (2026-12-23)
 
