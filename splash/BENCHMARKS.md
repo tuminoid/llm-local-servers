@@ -24,11 +24,11 @@ to int8 activations, the new default.
   10% less at one, where its answers were 9% longer. It still fails the check.
 - **`qwen3.8-flash-next-iq3s` moves by operator decision:** 4% slower at four
   streams, with answers 10% longer, and 16% faster at one.
-- **`flint-gguf` stays on 1.8.0.** The check passed (36/36), but the session
+- **`flint-gguf` was dropped.** The check passed (36/36), but the session
   failed the same way as on 1.9.1, this time at one stream: it repeated itself
   through three 65,536-token answers until the prompt passed the context
   limit. The logged precision settings are the same on all three versions; not
-  root-caused. Repeat the session on the next Splash version.
+  root-caused.
 - **`inkling-2-mini` and `swift-inkling-2-mini` move by operator decision,
   without a gain:** prefill and decode are the same as on 1.9.1. Two sessions
   each: 35.57 at four streams and 27.61 at two (the ladder stopped there)
