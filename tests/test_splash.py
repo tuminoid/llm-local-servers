@@ -42,7 +42,7 @@ class SplashTest(unittest.TestCase):
             runtime.config("../kapitsa/models/clover-35b-a3b")
 
     def test_installed_assembly_must_match_configured_target_and_draft(self):
-        values = runtime.config("qwen3.8-27b")
+        values = runtime.config("qwen3.6-35b-a3b")
         draft = Path("/hub/draft/snapshots") / values["SPLASH_DRAFT_REVISION"]
         assembly, hub = mock.Mock(), mock.Mock()
         assembly.verify.return_value = {
@@ -92,7 +92,7 @@ class SplashTest(unittest.TestCase):
             self.assertEqual(runtime.verify_model(values)["source"], values["SPLASH_MODEL_REPO"])
 
     def test_live_server_must_serve_the_configured_assembly(self):
-        values = runtime.config("qwen3.8-27b")
+        values = runtime.config("qwen3.6-35b-a3b")
         identity = {"source": values["SPLASH_MODEL_REPO"]}
         owner = {"pid": 123, "model_identity": identity, "context": int(values["SPLASH_MAX_LEN"]),
                  "command": ["python", "-u", "-P", "-m", "server.server", "/models/.resolved/other"]}
