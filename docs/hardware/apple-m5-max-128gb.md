@@ -20,13 +20,12 @@ its own.
 
 <!-- results:picks -->
 
-- **Many agents in parallel:** `qwen3.6-35b-a3b` (Splash), 76.33 sessions/h at
-  4 streams; within its measured range: `swift-qwen4-35b-a3b` (Splash).
-- **One agent at a time, fastest:** `swift-inkling-2-mini` (Splash), 45.42
-  sessions/h at one stream; within its measured range: `swift-qwen4-35b-a3b`
-  (Splash).
+- **Many agents in parallel:** `swift-qwen4-35b-a3b` (Splash), 83.12 sessions/h
+  at 4 streams; within its measured range: `qwen3.6-35b-a3b` (Splash).
+- **One agent at a time, fastest:** `qwen3.6-35b-a3b` (Splash), 57.31
+  sessions/h at one stream.
 - **One agent at a time, best audit score:** `muse-glimmer-1.5-30b` (Splash),
-  +0.86 [+0.52, +0.98], 16.23 sessions/h at one stream.
+  +0.86 [+0.52, +0.98], 22.05 sessions/h at one stream.
 
 <!-- /results:picks -->
 
@@ -56,16 +55,16 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 
 | # | Profile | Runtime | Tier | Sessions/h | Range | 1x | Vuln score [95% CI] | Measured |
 | --: | -- | -- | -- | --: | -- | --: | -- | -- |
-| 1 | `qwen3.6-35b-a3b` | Splash 1.8.0 | MoE | 76.33 @4x | 69.44-76.62 | 39.24 | +0.36 [+0.02, +0.60] | 2026-12-10 |
-| =1 | `swift-qwen4-35b-a3b` | Splash 1.9.1 | MoE | 75.01 @4x | 73.62-82.58 | 39.36 | +0.57 [+0.20, +0.80] | 2026-12-23 |
+| 1 | `swift-qwen4-35b-a3b` | Splash 1.9.2 | MoE | 83.12 @4x | 82.87-83.52 | 51.24 | +0.43 [+0.08, +0.67] | 2026-12-26 |
+| =1 | `qwen3.6-35b-a3b` | Splash 1.9.2 | MoE | 81.01 @2x | 77.15-84.86 | 57.31 | +0.29 [-0.06, +0.56] | 2026-12-26 |
 | 3 | `swift-inkling-2-mini` | Splash 1.9.1 | MoE | 67.10 @4x | 65.37-68.83 | 45.42 | +0.79 [+0.44, +0.94] | 2026-12-23 |
-| 4 | `qwen4-35b-a3b` | Splash 1.9.1 | MoE | 60.23 @4x | 57.96-62.51 | 36.28 | +0.50 [+0.15, +0.73] | 2026-12-22 |
-| 5 | `inkling-2-mini` | Splash 1.9.1 | MoE | 42.91 @4x | 38.22-44.10 | 26.43 | +0.79 [+0.44, +0.94] | 2026-12-23 |
-| 6 | `qwen3.8-flash-next-iq3s` | Splash 1.9.1 | MoE | 35.03 @4x | 34.09-35.96 | 17.55 | +0.79 [+0.44, +0.94] | 2026-12-22 |
-| 7 | `flint-gguf` | Splash 1.8.0 | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
-| =7 | `ornith1.5-35b-a3b` | Splash 1.8.0 | MoE | 29.79 @2x | 28.77-32.35 | 28.99 | +0.64 [+0.28, +0.84] | 2026-12-10 |
+| =3 | `qwen4-35b-a3b` | Splash 1.9.2 | MoE | 64.89 @4x | 53.61-66.17 | 43.53 | +0.57 [+0.20, +0.80] | 2026-12-26 |
+| 5 | `ornith1.5-35b-a3b` | Splash 1.9.2 | MoE | 44.02 @4x | 41.70-46.34 | 28.67 | +0.57 [+0.20, +0.80] | 2026-12-26 |
+| =5 | `inkling-2-mini` | Splash 1.9.1 | MoE | 42.91 @4x | 38.22-44.10 | 26.43 | +0.79 [+0.44, +0.94] | 2026-12-23 |
+| 7 | `qwen3.8-flash-next-iq3s` | Splash 1.9.2 | MoE | 33.51 @4x | 32.87-34.16 | 20.36 | +0.71 [+0.35, +0.90] | 2026-12-26 |
+| =7 | `flint-gguf` | Splash 1.8.0 | MoE | 32.43 @2x | 29.23-33.77 | 23.97 | +0.36 [-0.01, +0.64] | 2026-12-10 |
+| =7 | `muse-glimmer-1.5-30b` | Splash 1.9.2 | dense | 29.80 @4x | 26.96-33.97 | 22.05 | +0.86 [+0.52, +0.98] | 2026-12-26 |
 | =7 | `clover-35b-a3b` | Kapitsa 0.2.45 | MoE | 29.10 @2x | 14.68-37.32 | 23.05 | +0.36 [+0.00, +0.62] | 2026-12-25 |
-| =7 | `muse-glimmer-1.5-30b` | Splash 1.9.1 | dense | 24.54 @4x | 23.39-25.70 | 16.23 | +0.86 [+0.52, +0.98] | 2026-12-22 |
 | =7 | `nemotron-3.5-lightning-30b-mlx` | Ollama 0.40.19 | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
 | =7 | `qwen3.8-27b` | Splash 1.8.0 | dense | 11.49 @4x | 10.98-11.59 | 7.68 | +0.64 [+0.28, +0.84] | 2026-12-10 |
 | =7 | `bonsai2.5-27b-pq2` | Splash 1.8.0 | dense | 11.14 @2x | 10.58-12.31 | 10.29 | +0.43 [+0.06, +0.69] | 2026-12-11 |
@@ -77,16 +76,16 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 
 | Profile | Model | Engine | Context | Slots | KV pool | Complete |
 | -- | -- | -- | --: | --: | --: | -- |
-| `qwen3.6-35b-a3b` | `mlx-community/Qwen3.6-35B-A3B-4bit` | Splash | 262,144 | 4 | 4,382,720 | 1x 6/8, 2x 12/12, 4x 12/12 |
-| `swift-qwen4-35b-a3b` | `ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M` | Splash | 929,792 | 4 | 3,751,936 | 1x 7/8, 2x 8/8, 4x 12/12 |
+| `swift-qwen4-35b-a3b` | `ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M` | Splash | 929,792 | 4 | 3,784,704 | 1x 8/8, 2x 12/12, 4x 12/12 |
+| `qwen3.6-35b-a3b` | `mlx-community/Qwen3.6-35B-A3B-4bit` | Splash | 262,144 | 4 | 4,399,104 | 1x 8/8, 2x 8/8, 4x 10/12 |
 | `swift-inkling-2-mini` | `ukisai/Swift-Inkling-2-Mini-GGUF:Q4_K_M` | Splash | 262,144 | 4 | 2,790,240 | 1x 8/8, 2x 11/12, 4x 8/8 |
-| `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 929,792 | 4 | 3,751,936 | 1x 12/12, 2x 12/12, 4x 8/8 |
+| `qwen4-35b-a3b` | `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` | Splash | 929,792 | 4 | 3,784,704 | 1x 8/8, 2x 8/8, 4x 11/12 |
+| `ornith1.5-35b-a3b` | `ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` | Splash | 262,144 | 4 | 4,489,216 | 1x 12/12, 2x 11/12, 4x 8/8 |
 | `inkling-2-mini` | `unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M` | Splash | 262,144 | 4 | 2,872,160 | 1x 11/12, 2x 10/12, 4x 12/12 |
-| `qwen3.8-flash-next-iq3s` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S` | Splash | 262,144 | 4 | 3,325,952 | 1x 12/12, 2x 8/8, 4x 8/8 |
+| `qwen3.8-flash-next-iq3s` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S` | Splash | 262,144 | 4 | 3,334,144 | 1x 8/8, 2x 12/12, 4x 8/8 |
 | `flint-gguf` | `unsloth/flint-GGUF:UD-Q4_K_XL` | Splash | 262,144 | 4 | 2,810,272 | 1x 12/12, 2x 12/12, 4x 12/12 |
-| `ornith1.5-35b-a3b` | `ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit` | Splash | 262,144 | 4 | 4,472,832 | 1x 8/8, 2x 12/12 |
+| `muse-glimmer-1.5-30b` | `meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K` | Splash | 1,048,576 | 4 | 6,967,200 | 1x 12/12, 2x 8/8, 4x 11/12 |
 | `clover-35b-a3b` | `clover-35b-a3b` | Kapitsa, Metal | 262,144 | 4 | 4,367,951 | 1x 7/8, 2x 11/12, 4x 8/12 |
-| `muse-glimmer-1.5-30b` | `meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K` | Splash | 1,048,576 | 4 | 6,795,168 | 1x 12/12, 2x 12/12, 4x 8/8 |
 | `nemotron-3.5-lightning-30b-mlx` | `nemotron-3.5-lightning:30b-a3b-mlx` | MLX | 262,144 | 1 | 262,144 allocated | 9/12 |
 | `qwen3.8-27b` | `mlx-community/Qwen3.8-27B-4bit` | Splash | 262,144 | 4 | 1,425,408 | 1x 8/8, 2x 12/12, 4x 12/12 |
 | `bonsai2.5-27b-pq2` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0` | Splash | 262,144 | 4 | 1,683,456 | 1x 8/8, 2x 12/12 |
@@ -100,16 +99,16 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 
 | Profile | Out tok/session | Prefill tok/s | Report decode tok/s | pp512 / tg128 |
 | -- | --: | --: | --: | -- |
-| `qwen3.6-35b-a3b` | 13,474 | 3,647.7 | 249.5 | 6,785 / 480.8 |
-| `swift-qwen4-35b-a3b` | 16,820 | 5,607.9 | 241.5 | 5,745 / 294.6 |
+| `swift-qwen4-35b-a3b` | 14,348 | 7,303.4 | 242.1 | 6,713 / 330.6 |
+| `qwen3.6-35b-a3b` | 14,355 | 5,431.2 | 306.1 | 8,703 / 582.1 |
 | `swift-inkling-2-mini` | 8,800 | 2,982.1 | 159.4 | 4,065 / 159.2 |
-| `qwen4-35b-a3b` | 21,640 | 5,458.7 | 236.3 | 5,692 / 268.9 |
+| `qwen4-35b-a3b` | 17,084 | 7,275.9 | 246.6 | 6,717 / 312.7 |
+| `ornith1.5-35b-a3b` | 27,018 | 5,418.3 | 274.1 | 8,405 / 366.9 |
 | `inkling-2-mini` | 17,712 | 2,855.9 | 161.7 | 4,164 / 155.1 |
-| `qwen3.8-flash-next-iq3s` | 24,422 | 2,495.4 | 144.3 | 2,841 / 279.5 |
+| `qwen3.8-flash-next-iq3s` | 20,704 | 2,810.0 | 140.9 | 3,083 / 304.5 |
 | `flint-gguf` | 26,684 | 2,815.3 | 230.7 | 5,254 / 285.5 |
-| `ornith1.5-35b-a3b` | 28,056 | 3,929.4 | 258.6 | 6,565 / 348.5 |
+| `muse-glimmer-1.5-30b` | 14,078 | 1,242.3 | 129.2 | 2,289 / 139.4 |
 | `clover-35b-a3b` | 12,609 | 2,878.4 | 144.6 | -- |
-| `muse-glimmer-1.5-30b` | 14,170 | 899.0 | 106.7 | 1,263 / 123.5 |
 | `nemotron-3.5-lightning-30b-mlx` | 18,920 | 2,949.4 | 149.4 | 3,343 / 175.3 |
 | `qwen3.8-27b` | 36,110 | 979.8 | 97.0 | 1,463 / 149.5 |
 | `bonsai2.5-27b-pq2` | 36,535 | 753.6 | 139.4 | 1,066 / 216.7 |
@@ -123,16 +122,16 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 
 | Profile | Session JSON |
 | -- | -- |
-| `qwen3.6-35b-a3b` | `20261210T115204.441625+0000_splash_qwen3-6-35b-a3b_session.json` |
-| `swift-qwen4-35b-a3b` | `20261223T025559.484858+0000_splash_swift-qwen4-35b-a3b_session.json` |
+| `swift-qwen4-35b-a3b` | `20261226T122236.146597+0000_splash_swift-qwen4-35b-a3b_session.json` |
+| `qwen3.6-35b-a3b` | `20261226T101807.051811+0000_splash_qwen3-6-35b-a3b_session.json` |
 | `swift-inkling-2-mini` | `20261223T044333.923613+0000_splash_swift-inkling-2-mini_session.json` |
-| `qwen4-35b-a3b` | `20261222T205955.619335+0000_splash_qwen4-35b-a3b_session.json` |
+| `qwen4-35b-a3b` | `20261226T113548.348699+0000_splash_qwen4-35b-a3b_session.json` |
+| `ornith1.5-35b-a3b` | `20261226T152621.044606+0000_splash_ornith1-5-35b-a3b_session.json` |
 | `inkling-2-mini` | `20261223T053931.409022+0000_splash_inkling-2-mini_session.json` |
-| `qwen3.8-flash-next-iq3s` | `20261222T223246.511879+0000_splash_qwen3-8-flash-next-iq3s_session.json` |
+| `qwen3.8-flash-next-iq3s` | `20261226T170212.557667+0000_splash_qwen3-8-flash-next-iq3s_session.json` |
 | `flint-gguf` | `20261210T125653.377566+0000_splash_flint-gguf_session.json` |
-| `ornith1.5-35b-a3b` | `20261210T065959.812624+0000_splash_ornith1-5-35b-a3b_session.json` |
+| `muse-glimmer-1.5-30b` | `20261226T201712.030323+0000_splash_muse-glimmer-1-5-30b_session.json` |
 | `clover-35b-a3b` | `20261225T112217.378227+0000_kapitsa_clover-35b-a3b_session.json` |
-| `muse-glimmer-1.5-30b` | `20261222T135021.273448+0000_splash_muse-glimmer-1-5-30b_session.json` |
 | `nemotron-3.5-lightning-30b-mlx` | `20261211T054219.416865+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json` |
 | `qwen3.8-27b` | `20261210T151155.839283+0000_splash_qwen3-8-27b_session.json` |
 | `bonsai2.5-27b-pq2` | `20261211T022553.822915+0000_splash_bonsai2-5-27b-pq2_session.json` |
@@ -171,7 +170,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `glm5.3-flash-q2` | ds4 3ac9b79 | MoE | 5.79 @1x | 5.49-6.20 | 5.79 | +0.86 [+0.52, +0.98] | 2026-12-22 |
 | `mistral-5-nano-mxfp4` | ds4 3ac9b79 | MoE | 5.78 @1x | 2.62-8.94 | 5.78 | +0.86 [+0.52, +0.98] | 2026-12-19 |
 | `hy4-flash` | Kapitsa 0.2.45 | MoE | 4.81 @1x | 4.36-5.27 | 4.81 | +0.86 [+0.52, +0.98] | 2026-12-25 |
-| `ornith1.5-122b` | Splash 1.8.0 | MoE | 24.29 @4x | 21.85-25.36 | 17.19 | not scored | 2026-12-13 |
+| `ornith1.5-122b` | Splash 1.9.2 | MoE | 25.71 @4x | 21.12-30.31 | 15.43 | not scored | 2026-12-26 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -183,7 +182,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `glm5.3-flash-q2` | `glm-5.3-flash` | ds4, Metal | 524,288 | 1 | 524,288 | 12/12 |
 | `mistral-5-nano-mxfp4` | `mistral-5-nano` | ds4, Metal | 1,048,576 | 1 | 1,048,576 | 7/8 |
 | `hy4-flash` | `hy4-flash` | Kapitsa, Metal | 786,432 | 1 | 821,581 | 8/8 |
-| `ornith1.5-122b` | `ornith-ai/Ornith-1.5-122B-MLX-4bit` | Splash | 262,144 | 4 | 2,080,768 | 1x 11/12, 2x 8/8, 4x 12/12 |
+| `ornith1.5-122b` | `ornith-ai/Ornith-1.5-122B-MLX-4bit` | Splash | 262,144 | 4 | 2,105,344 | 1x 7/8, 2x 8/8, 4x 7/8 |
 
 </details>
 
@@ -197,7 +196,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `glm5.3-flash-q2` | 13,219 | 271.6 | 31.9 | 351 / 35.1 |
 | `mistral-5-nano-mxfp4` | 21,055 | 988.4 | 68.0 | 916 / 66.0 |
 | `hy4-flash` | 20,478 | 656.8 | 34.1 | -- |
-| `ornith1.5-122b` | 16,026 | 1,461.8 | 99.2 | 2,023 / 176.2 |
+| `ornith1.5-122b` | 17,430 | 1,881.3 | 110.8 | 2,825 / 214.1 |
 
 </details>
 
@@ -211,7 +210,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `glm5.3-flash-q2` | `20261222T064035.395959+0000_ds4_glm5-3-flash-q2_session.json` |
 | `mistral-5-nano-mxfp4` | `20261219T173442.387263+0000_ds4_mistral-5-nano-mxfp4_session.json` |
 | `hy4-flash` | `20261225T152441.055169+0000_kapitsa_hy4-flash_session.json` |
-| `ornith1.5-122b` | `20261213T143435.274889+0000_splash_ornith1-5-122b_session.json` |
+| `ornith1.5-122b` | `20261226T183306.704427+0000_splash_ornith1-5-122b_session.json` |
 
 </details>
 
@@ -238,20 +237,20 @@ row's live model identity matched its config's pin.
 | Splash 1.8.0 | `bonsai2.5-27b-pq2` | passed | 33 of 36; fitness 8 of 8 | none | sound 7 of 8 |
 | Splash 1.8.0 | `flint-gguf` | passed | 35 of 36; fitness 7 of 8 | thinking off untested | sound 7 of 7 |
 | Splash 1.9.1 | `inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
-| Splash 1.9.1 | `muse-glimmer-1.5-30b` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 7 of 8 |
-| Splash 1.8.0 | `ornith1.5-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash 1.8.0 | `qwen3.6-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.9.2 | `muse-glimmer-1.5-30b` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
+| Splash 1.9.2 | `ornith1.5-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | unaided document ignored | sound 8 of 8 |
+| Splash 1.9.2 | `qwen3.6-35b-a3b` | passed | 35 of 36; fitness 7 of 8 | none | sound 7 of 7 |
 | Splash 1.8.0 | `qwen3.8-27b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash 1.9.1 | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash 1.9.1 | `qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | unaided document ignored | sound 8 of 8 |
+| Splash 1.9.2 | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.9.2 | `qwen4-35b-a3b` | passed | 35 of 36; fitness 8 of 8 | none | sound 7 of 8 |
 | Splash 1.9.1 | `swift-inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 7 of 8 |
-| Splash 1.9.1 | `swift-qwen4-35b-a3b` | passed | 35 of 36; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.9.2 | `swift-qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
 | ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.35, +0.90]; sound 6 of 7 |
 | ds4 | `deepseek-v4.1-flash-1214-q2` | passed | 35 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
 | ds4 | `glm5.3-flash-q2` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
 | ds4 | `mistral-5-nano-mxfp4` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
 | Kapitsa 0.2.45 | `hy4-flash` | passed | 36 of 36; fitness 8 of 8 | none | +0.86 [+0.52, +0.98]; sound 8 of 8 |
-| Splash 1.8.0 | `ornith1.5-122b` | failed (clean_rate) | 17 of 22; fitness 8 of 8 | none | not scored |
+| Splash 1.9.2 | `ornith1.5-122b` | failed (clean_rate) | 22 of 26; fitness 8 of 8 | none | not scored |
 
 <details>
 <summary>Campaign, identity and capability JSON per row</summary>
@@ -265,28 +264,28 @@ row's live model identity matched its config's pin.
 | `bonsai2.5-27b-pq2` | yes | `28a7093cc25b` | 2026-12-10 | `20261210T201242.588592+0000_splash_bonsai2-5-27b-pq2.json` |
 | `flint-gguf` | yes | `20468edfc38a` | 2026-12-10 | `20261210T125630.532142+0000_splash_flint-gguf.json` |
 | `inkling-2-mini` | yes | `8078d149286e` | 2026-12-23 | `20261223T053844.094175+0000_splash_inkling-2-mini.json` |
-| `muse-glimmer-1.5-30b` | yes | `916bf4e6737f` | 2026-12-22 | `20261222T112440.759238+0000_splash_muse-glimmer-1-5-30b.json` |
-| `ornith1.5-35b-a3b` | yes | `19504d912fa8` | 2026-12-10 | `20261210T065939.720859+0000_splash_ornith1-5-35b-a3b.json` |
-| `qwen3.6-35b-a3b` | yes | `38740b847e4c` | 2026-12-10 | `20261210T115140.481683+0000_splash_qwen3-6-35b-a3b.json` |
+| `muse-glimmer-1.5-30b` | yes | `916bf4e6737f` | 2026-12-26 | `20261226T201620.286215+0000_splash_muse-glimmer-1-5-30b.json` |
+| `ornith1.5-35b-a3b` | yes | `19504d912fa8` | 2026-12-26 | `20261226T152532.508226+0000_splash_ornith1-5-35b-a3b.json` |
+| `qwen3.6-35b-a3b` | yes | `38740b847e4c` | 2026-12-26 | `20261226T100526.462950+0000_splash_qwen3-6-35b-a3b.json` |
 | `qwen3.8-27b` | yes | `10c35caafbb8` | 2026-12-10 | `20261210T151124.128232+0000_splash_qwen3-8-27b.json` |
-| `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-22 | `20261222T223110.327328+0000_splash_qwen3-8-flash-next-iq3s.json` |
-| `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-22 | `20261222T205855.799943+0000_splash_qwen4-35b-a3b.json` |
+| `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-26 | `20261226T170038.407801+0000_splash_qwen3-8-flash-next-iq3s.json` |
+| `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-26 | `20261226T113449.703972+0000_splash_qwen4-35b-a3b.json` |
 | `swift-inkling-2-mini` | yes | `9200a6d7c23b` | 2026-12-23 | `20261223T034951.546912+0000_splash_swift-inkling-2-mini.json` |
-| `swift-qwen4-35b-a3b` | yes | `660ec6cb76af` | 2026-12-23 | `20261223T025500.467180+0000_splash_swift-qwen4-35b-a3b.json` |
+| `swift-qwen4-35b-a3b` | yes | `660ec6cb76af` | 2026-12-26 | `20261226T122137.434347+0000_splash_swift-qwen4-35b-a3b.json` |
 | `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-12-19 | `20261219T230857.958594+0000_ds4_deepseek-v4-flash-q2.json` |
 | `deepseek-v4.1-flash-1214-q2` | no | `e16f882c5014` | 2026-12-20 | `20261220T053753.102276+0000_ds4_deepseek-v4-1-flash-1214-q2.json` |
 | `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-22 | `20261222T055300.266397+0000_ds4_glm5-3-flash-q2.json` |
 | `mistral-5-nano-mxfp4` | yes | `f945e289c70e` | 2026-12-19 | `20261219T164009.819469+0000_ds4_mistral-5-nano-mxfp4.json` |
 | `hy4-flash` | yes | `5f41b03efbd7` | 2026-12-25 | `20261225T152213.175817+0000_kapitsa_hy4-flash.json` |
-| `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-13 | `20261213T143258.093058+0000_splash_ornith1-5-122b.json` |
+| `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-26 | `20261226T183142.200422+0000_splash_ornith1-5-122b.json` |
 
 </details>
 
 <!-- /results:capability -->
 
-- Splash `ornith1.5-122b` fails on clean rate: five vulnerability answers
-  wrap a correct verdict in prose, past the floor, which stops the check
-  after 14 of 28 cases. Its 35B sibling passes. It is interactive by
+- Splash `ornith1.5-122b` fails on clean rate: four vulnerability answers
+  break the answer format, past the floor, which stops the check after 18 of
+  28 cases. Its 35B sibling passes. It is interactive by
   operator decision, so its session above is not ranked; its config holds
   the diagnosis and the retest condition.
 - ds4 `glm5.3-flash-q2` runs with the repository's GLM tool-argument patch;
