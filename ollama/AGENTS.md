@@ -106,7 +106,7 @@ in [README.md](README.md); shared server conventions live in
   `footprint` phys footprints per group member. macOS has no `setsid`; run.sh
   falls back to bash job control for the detached process group.
 - New and replacement measurements follow [AuditBench
-  v3](https://github.com/tuminoid/llm-audit-bench). Publish only canonical
+  v4](https://github.com/tuminoid/llm-audit-bench). Publish only canonical
   results, imported into the hardware record (`make results-import`) in the same
   change. Never combine a retired-harness rate with AuditBench or project
   results between hosts.

@@ -644,7 +644,7 @@
       },
       "engine": "llama.cpp",
       "note": null,
-      "role": "audit",
+      "role": "interactive",
       "session": {
         "active_slots": 1,
         "artifact": "20261211T104551.080273+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json",
@@ -736,7 +736,7 @@
       },
       "engine": "MLX",
       "note": null,
-      "role": "audit",
+      "role": "interactive",
       "session": {
         "active_slots": 1,
         "artifact": "20261211T075111.669164+0000_ollama_nemotron-3-5-super-mlx_session.json",
