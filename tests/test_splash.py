@@ -33,16 +33,16 @@ with mock.patch.dict(sys.modules, {"bench": bench}):
 class SplashTest(unittest.TestCase):
     def test_model_config_respects_overrides_and_rejects_mutable_revision(self):
         with mock.patch.dict(os.environ, {"SPLASH_MAX_LEN": "131072"}):
-            values = runtime.config("qwen3.6-35b-a3b")
+            values = runtime.config("inkling-2-mini")
         self.assertEqual(values["SPLASH_MAX_LEN"], "131072")
         with mock.patch.dict(os.environ, {"SPLASH_MODEL_REVISION": "main"}):
             with self.assertRaisesRegex(ValueError, "immutable"):
-                runtime.config("qwen3.6-35b-a3b")
+                runtime.config("inkling-2-mini")
         with self.assertRaises(ValueError):
             runtime.config("../kapitsa/models/clover-35b-a3b")
 
     def test_installed_assembly_must_match_configured_target_and_draft(self):
-        values = runtime.config("qwen3.6-35b-a3b")
+        values = runtime.config("ornith1.5-35b-a3b")
         draft = Path("/hub/draft/snapshots") / values["SPLASH_DRAFT_REVISION"]
         assembly, hub = mock.Mock(), mock.Mock()
         assembly.verify.return_value = {
@@ -92,7 +92,7 @@ class SplashTest(unittest.TestCase):
             self.assertEqual(runtime.verify_model(values)["source"], values["SPLASH_MODEL_REPO"])
 
     def test_live_server_must_serve_the_configured_assembly(self):
-        values = runtime.config("qwen3.6-35b-a3b")
+        values = runtime.config("inkling-2-mini")
         identity = {"source": values["SPLASH_MODEL_REPO"]}
         owner = {"pid": 123, "model_identity": identity, "context": int(values["SPLASH_MAX_LEN"]),
                  "command": ["python", "-u", "-P", "-m", "server.server", "/models/.resolved/other"]}
@@ -120,20 +120,20 @@ class SplashTest(unittest.TestCase):
                 self.assertEqual(runtime.memory_limit(values), "64G")
         with mock.patch.dict(os.environ, {"SPLASH_MAX_MEMORY": "80G"}):
             self.assertEqual(runtime.memory_limit(values), "80G")
-        self.assertEqual(runtime.config("qwen3.6-35b-a3b")["SPLASH_MEMORY_GIB"], "64")
+        self.assertEqual(runtime.config("inkling-2-mini")["SPLASH_MEMORY_GIB"], "64")
 
     def test_language_only_reaches_the_installer(self):
         with mock.patch.object(runtime, "draft_snapshot", return_value=Path("/draft")):
-            plain = runtime.config("qwen3.6-35b-a3b")
+            plain = runtime.config("inkling-2-mini")
             self.assertNotIn("--language-only", runtime.installer(plain, "link"))
             text = runtime.config("ornith1.5-35b-a3b")
             self.assertEqual(runtime.installer(text, "link")[-2:], ["--language-only", "link"])
         with mock.patch.dict(os.environ, {"SPLASH_LANGUAGE_ONLY": "yes"}):
             with self.assertRaisesRegex(ValueError, "SPLASH_LANGUAGE_ONLY"):
-                runtime.config("qwen3.6-35b-a3b")
+                runtime.config("inkling-2-mini")
 
     def test_bind_requires_auth_and_does_not_put_key_in_arguments(self):
-        values = runtime.config("qwen3.6-35b-a3b")
+        values = runtime.config("inkling-2-mini")
         with mock.patch.dict(os.environ, {"SPLASH_HOST": "0.0.0.0", "SPLASH_API_KEY": ""}), \
                 mock.patch.object(runtime, "model_path", return_value=Path(tempfile.gettempdir())):
             with self.assertRaisesRegex(RuntimeError, "requires SPLASH_API_KEY"):
@@ -181,7 +181,7 @@ class SplashTest(unittest.TestCase):
                 self.assertTrue(pidfile.exists())
 
     def test_failed_registration_closes_start_gate_and_reaps_child(self):
-        values = runtime.config("qwen3.6-35b-a3b")
+        values = runtime.config("inkling-2-mini")
         process = mock.Mock(pid=123, stdin=io.BytesIO())
         with tempfile.TemporaryDirectory() as directory:
             state = Path(directory)
@@ -197,12 +197,12 @@ class SplashTest(unittest.TestCase):
                     mock.patch.object(runtime, "save", side_effect=OSError("disk full")), \
                     mock.patch.object(runtime.subprocess, "Popen", return_value=process):
                 with self.assertRaisesRegex(OSError, "disk full"):
-                    runtime.start("qwen3.6-35b-a3b", values)
+                    runtime.start("inkling-2-mini", values)
                 self.assertTrue(process.stdin.closed)
                 process.wait.assert_called_once_with(timeout=10)
 
     def test_foreground_child_requires_parent_start_gate(self):
-        with mock.patch.object(sys, "argv", ["runtime.py", "serve", "qwen3.6-35b-a3b"]), \
+        with mock.patch.object(sys, "argv", ["runtime.py", "serve", "inkling-2-mini"]), \
                 mock.patch.object(sys, "stdin", io.TextIOWrapper(io.BytesIO(b""))):
             with self.assertRaisesRegex(RuntimeError, "internal"):
                 runtime.main()
@@ -285,7 +285,7 @@ class SplashTest(unittest.TestCase):
             capability.control("enable-thinking-false")
 
     def test_benchmark_supplies_multimessage_chat_transport_to_shared_profiles(self):
-        values = runtime.config("qwen3.6-35b-a3b")
+        values = runtime.config("inkling-2-mini")
         owner = {"command": ["splash"], "context": 262144, "release": {}}
         status = {"maximum_context_tokens": 262144,
                   "memory_plan": {"budget": {"maximum_batch_width": 4}}}
@@ -294,7 +294,7 @@ class SplashTest(unittest.TestCase):
         messages = [{"role": "user", "content": "Read the file"},
                     {"role": "tool", "tool_call_id": "call_1", "content": "evidence"}]
         tools = [{"type": "function", "function": {"name": "read_file"}}]
-        with mock.patch.object(sys, "argv", ["bench.py", "qwen3.6-35b-a3b"]), \
+        with mock.patch.object(sys, "argv", ["bench.py", "inkling-2-mini"]), \
                 mock.patch.object(bench, "evidence", return_value=(
                     values, owner, "http://127.0.0.1:8022", status, {})), \
                 mock.patch.object(bench, "capacity", return_value=(4, 4358144)), \

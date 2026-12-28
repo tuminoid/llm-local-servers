@@ -142,10 +142,10 @@ Run the complete lifecycle:
 ```bash
 make lint
 make ollama-install
-make ollama-start MODEL=nemotron-3.5-lightning-30b-mlx
+make ollama-start MODEL=nemotron-3.5-super-mlx
 make ollama-status
-make ollama-capability MODEL=nemotron-3.5-lightning-30b-mlx
-make ollama-bench MODEL=nemotron-3.5-lightning-30b-mlx
+make ollama-capability MODEL=nemotron-3.5-super-mlx
+make ollama-bench MODEL=nemotron-3.5-super-mlx
 make ollama-stop
 ```
 

@@ -6,12 +6,12 @@ repository root, then run opencode in your own project with that file
 layered over your settings; opencode merges configs:
 
 ```bash
-make splash-start MODEL=qwen3.6-35b-a3b       # in this repository
+make splash-start MODEL=swift-qwen4-35b-a3b   # in this repository
 
 export OPENCODE_CONFIG=/path/to/llm-local-servers/opencode/splash/opencode.json
 opencode models splash                        # the model ids it offers
 opencode                                      # in your project
-opencode run -m splash/mlx-community/Qwen3.6-35B-A3B-4bit "Summarise the auth flow."
+opencode run -m splash/ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M "Summarise the auth flow."
 ```
 
 - `MODEL` names a config in this repository; the opencode model id is its

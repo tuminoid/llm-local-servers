@@ -17,11 +17,11 @@ Results on this hardware are on its page,
 The MLX runner's post-prefill commit memory runaway, which kept the MLX
 profiles on 0.32.14, did not recur on 0.40.6 or 0.40.8: three cache-busted
 deep prefills per profile passed under a watchdog on 2026-10-17 and again on
-2026-10-23 for all four (lowest available memory: Lightning 83.9 GiB at
-245,760 tokens, Glimmer 83.6 at 122,880, Flint, a dropped profile, 12.0 at
-245,760, Super VL 10.0 at 491,520). A one-poll step of about 13 GiB at a
-post-prefill commit recurs on Lightning and Super VL and is released at
-once; Flint shows a 15.6 GiB step at about 41 GiB available.
+2026-10-23 for all four (lowest available memory: Lightning, a dropped
+profile, 83.9 GiB at 245,760 tokens, Glimmer 83.6 at 122,880, Flint, a dropped
+profile, 12.0 at 245,760, Super VL 10.0 at 491,520). A one-poll step of about
+13 GiB at a post-prefill commit recurs on Lightning and Super VL and is
+released at once; Flint shows a 15.6 GiB step at about 41 GiB available.
 
 ## Apple M5 Max MLX operating points
 

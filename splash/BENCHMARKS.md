@@ -14,14 +14,17 @@ moved. At one stream those profiles prefill 29-49% faster than before, except
 `qwen4-35b-a3b`, its Swift finetune and Muse Glimmer 1.5 also change from bf16
 to int8 activations, the new default.
 
-- **`qwen3.6-35b-a3b` moves.** It passed three of three checks. Of 24 fitness
-  samples 1 ran away and 1 stopped without writing its files, and 1 of 12
-  selection samples named invented entries, against 3, 1 and 4 on 1.9.1 and
-  none on 1.8.0. No answer in its session repeated itself. The page shows the
-  first check. Its best point moves from four streams to two: four streams
-  lose 10%, with 31% more output.
-- **`ornith1.5-122b` moves** with 6% more at four streams and 21% at two, but
-  10% less at one, where its answers were 9% longer. It still fails the check.
+- **`qwen3.6-35b-a3b` moved, and was dropped on 2026-12-28:** on Capability
+  Check v4 it had the most false alarms, 27 of 40, and the lowest score,
+  +0.32. On v3 it passed three of three checks. Of 24 fitness samples 1 ran
+  away and 1 stopped without writing its files, and 1 of 12 selection samples
+  named invented entries, against 3, 1 and 4 on 1.9.1 and none on 1.8.0. No
+  answer in its session repeated itself. Its best point moved from four
+  streams to two: four streams lost 10%, with 31% more output.
+- **`ornith1.5-122b` moved, and was dropped on 2026-12-28:** it ran 6%
+  faster at four streams and 21% at two, but 10% slower at one, where its
+  answers were 9% longer. It failed the check on v3, and on v4 with 10 broken
+  answer formats in 67 samples.
 - **`qwen3.8-flash-next-iq3s` moves by operator decision:** 4% slower at four
   streams, with answers 10% longer, and 16% faster at one.
 - **`flint-gguf` was dropped.** The check passed (36/36), but the session

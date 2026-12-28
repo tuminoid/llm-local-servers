@@ -32,13 +32,13 @@ are under [Results by hardware](#results-by-hardware).
 ```bash
 git clone https://github.com/tuminoid/llm-local-servers
 cd llm-local-servers
-make splash-install                      # pinned runtime, digest verified
-make splash-pull MODEL=qwen3.6-35b-a3b   # pinned weights; a large download
-make splash-start MODEL=qwen3.6-35b-a3b
-make splash-status                       # running, with which model
+make splash-install                          # pinned runtime, digest verified
+make splash-pull MODEL=swift-qwen4-35b-a3b   # pinned weights; a large download
+make splash-start MODEL=swift-qwen4-35b-a3b
+make splash-status                           # running, with which model
 
 export OPENCODE_CONFIG="$PWD/opencode/splash/opencode.json"
-opencode models splash                   # the model id to pick
+opencode models splash                       # the model id to pick
 # now run opencode in your own project; when done, back in this directory:
 make splash-stop
 ```
