@@ -43,6 +43,8 @@ CONFIG_KEYS = tuple("KAPITSA_" + name for name in (
     "SERVED_NAME", "MODEL_REPO", "MODEL_REVISION", "CONVERTER", "MAX_POSITIONS", "CTX", "ENGINE_ENV", "GENERATION", "PACK_FIXES", "CAP_REASONING", "CAP_TOOLS", "CAP_REASONING_MODE",
     "CAP_DISABLE_MODE", "CAP_SYSTEM_PROMPT", "SAMPLING",
 ))
+# A config may leave these out.
+OPTIONAL_KEYS = {"KAPITSA_PRESERVE_REASONING": "0"}
 # Empty: the repository publishes a pack Kapitsa serves as it is.
 CONVERTERS = {"", "convert_clover.py"}
 # KAPITSA_PACK_FIXES: what the view restates so that Kapitsa reads a pack right.
@@ -91,6 +93,10 @@ def config(tag):
     script = 'set -eu; source "$1"; shift; for name; do printf "%s\\0" "${!name}"; done'
     output = subprocess.check_output(["bash", "-c", script, "bash", str(path), *CONFIG_KEYS])
     values = dict(zip(CONFIG_KEYS, output.decode().split("\0")[:-1]))
+    optional = 'source "$1"; shift; for name; do printf "%s\\0" "${!name-}"; done'
+    output = subprocess.check_output(["bash", "-c", optional, "bash", str(path), *OPTIONAL_KEYS])
+    for (key, default), value in zip(OPTIONAL_KEYS.items(), output.decode().split("\0")[:-1]):
+        values[key] = value or default
     if not re.fullmatch(r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", values["KAPITSA_MODEL_REPO"]):
         raise ValueError("KAPITSA_MODEL_REPO must be a full Hugging Face repository ID")
     if not re.fullmatch(r"[0-9a-f]{40}", values["KAPITSA_MODEL_REVISION"]):
