@@ -106,7 +106,7 @@ in [README.md](README.md); shared server conventions live in
   `footprint` phys footprints per group member. macOS has no `setsid`; run.sh
   falls back to bash job control for the detached process group.
 - New and replacement measurements follow [AuditBench
-  v3](https://github.com/tuminoid/llm-audit-bench). Publish only canonical
+  v4](https://github.com/tuminoid/llm-audit-bench). Publish only canonical
   results, imported into the hardware record (`make results-import`) in the same
   change. Never combine a retired-harness rate with AuditBench or project
   results between hosts.
@@ -142,10 +142,10 @@ Run the complete lifecycle:
 ```bash
 make lint
 make ollama-install
-make ollama-start MODEL=nemotron-3.5-lightning-30b-mlx
+make ollama-start MODEL=nemotron-3.5-super-mlx
 make ollama-status
-make ollama-capability MODEL=nemotron-3.5-lightning-30b-mlx
-make ollama-bench MODEL=nemotron-3.5-lightning-30b-mlx
+make ollama-capability MODEL=nemotron-3.5-super-mlx
+make ollama-bench MODEL=nemotron-3.5-super-mlx
 make ollama-stop
 ```
 

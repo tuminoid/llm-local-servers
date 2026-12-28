@@ -17,11 +17,11 @@ Run every command from the repository root:
 
 ```bash
 make splash-install
-make splash-pull MODEL=qwen3.6-35b-a3b
-make splash-start MODEL=qwen3.6-35b-a3b
+make splash-pull MODEL=swift-qwen4-35b-a3b
+make splash-start MODEL=swift-qwen4-35b-a3b
 make splash-status
-make splash-capability MODEL=qwen3.6-35b-a3b
-make splash-bench MODEL=qwen3.6-35b-a3b
+make splash-capability MODEL=swift-qwen4-35b-a3b
+make splash-bench MODEL=swift-qwen4-35b-a3b
 make splash-stop
 make splash-status
 ```
@@ -108,7 +108,7 @@ With the repository's laptop power gate, which works for any runtime:
 
 ```bash
 AUDIT_BENCH_GATE_CMD=battery-gate.sh \
-  make splash-bench MODEL=qwen3.6-35b-a3b
+  make splash-bench MODEL=swift-qwen4-35b-a3b
 ```
 
 Retained v1 `full` results keep their provenance as history.

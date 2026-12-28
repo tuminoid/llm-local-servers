@@ -21,7 +21,7 @@ NAX kernels that the official archive uses.
 
 Runner selection is an artifact fact, not a host or env setting: a registry
 tag whose manifest is `model_format: safetensors` (for example
-`nemotron-3.5-lightning:30b-a3b-mlx`) is dispatched to the MLX runner, while
+`nemotron-3.5-super:120b-a12b-nvfp4`) is dispatched to the MLX runner, while
 GGUF tags keep using llama.cpp. The MLX profiles are named for the artifact
 with an `-mlx` suffix.
 
