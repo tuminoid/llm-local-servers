@@ -8,11 +8,11 @@ The workload everything is tuned for is deep-context security-audit calls;
 [AGENTS.md](AGENTS.md) states the mission and the invariants.
 
 Each hardware keeps the best provider per model: one runtime, chosen by
-Capability Check v3 and then the AuditBench session rate.
+Capability Check v4 and then the AuditBench session rate.
 
 Serving performance is measured with AuditBench v4, and engine and model
 compatibility (API semantics and clean audit-shaped work) is gated with
-Capability Check v3. Both live in the sibling [llm-audit-bench](https://github.com/tuminoid/llm-audit-bench)
+Capability Check v4. Both live in the sibling [llm-audit-bench](https://github.com/tuminoid/llm-audit-bench)
 repository (`docs/PROTOCOL.md` and `docs/CAPABILITY.md` are the
 canonical protocol documents); this repository holds the runtime
 adapters, model configs, and results.
@@ -84,7 +84,7 @@ prints the full list. The lifecycle verbs are uniform across runtimes:
 | `make <runtime>-status` | Process, memory split, context allocation, KV sizing |
 | `make <runtime>-logs` | Follow the server log |
 | `make <runtime>-bench MODEL=<name>` | Run AuditBench v4 |
-| `make <runtime>-capability MODEL=<name>` | Run Capability Check v3 |
+| `make <runtime>-capability MODEL=<name>` | Run Capability Check v4 |
 
 where `<runtime>` is a runtime directory's name, plus its `install` and
 `pull` verbs for runtime and model installation.
@@ -115,7 +115,7 @@ Issues, not pull requests: see [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Results by hardware
 
 Each page ranks the measured profiles by completed audit sessions per hour
-(AuditBench v4, at the optimal stream count, gated by Capability Check v3),
+(AuditBench v4, at the optimal stream count, gated by Capability Check v4),
 lists the interactive profiles, and gives every profile's capability
 verdict. Each Mac has one page under [docs/hardware/](docs/hardware/), such
 as [Apple M5 Max, 128 GB](docs/hardware/apple-m5-max-128gb.md).

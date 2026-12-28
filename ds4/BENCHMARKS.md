@@ -55,7 +55,7 @@ from disk and 276,027 on a live follow-up. Replaying the serialized
 near-limit transcript restored 1,026,315 tokens in a 4.41 s request and
 reused 1,026,333 on a 0.31 s live follow-up.
 
-## Capability Check v3
+## Capability Check
 
 The ds4 capability rows are on the
 [Apple M5 Max](../docs/hardware/apple-m5-max-128gb.md#capability-check) page.
@@ -64,10 +64,10 @@ The ds4 capability rows are on the
   structured output: `ds4_server.c` never parses `response_format`. It
   never gates. Each model writes a valid document when the schema is
   stated in words.
-- Qwen3.8-Flash-Next scores +0.86, the highest on the M5. V4 Flash passes
-  with three format failures (33 of 36 clean) and V4.1 Flash with two (34
-  of 36, the same +0.71), in 10.9 hours from SSD. GLM failed on its tool
-  calls until patched.
+- On v4 (2026-12-27 and 2026-12-28) all four profiles pass. Mistral 5 Nano
+  has the only perfect vulnerability score on the M5, +1.00, and V4.1 Flash
+  is next with +0.98, in 5.6 hours from SSD. GLM failed on its tool calls
+  until patched.
 - GLM's tool parser emits every argument as a JSON string
   (`tool_call_json_args_add(..., "true")` in its `<arg_value>` parser), so
   `{"issue_number": 42}` arrives as `"42"`. GLM's tool format carries no
