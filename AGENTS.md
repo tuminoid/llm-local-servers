@@ -76,7 +76,7 @@ measurements, and never feed a hardware record.
 
 ## The shared harness
 
-AuditBench v4 (the serving benchmark) and Capability Check v3 (the model gate)
+AuditBench v4 (the serving benchmark) and Capability Check v4 (the model gate)
 are defined and implemented in the sibling
 [llm-audit-bench](https://github.com/tuminoid/llm-audit-bench) repository:
 `docs/PROTOCOL.md`, `docs/CAPABILITY.md`, and the stdlib-only modules under
@@ -330,7 +330,7 @@ KV capacity of that workload.
 
 ### Gate agent API capabilities separately
 
-Run Capability Check v3 before promoting a model for agent workloads. Its
+Run Capability Check v4 before promoting a model for agent workloads. Its
 compatibility verdict must pass: the configured reasoning semantics, the
 features the model config declares (tool calls, tool-result continuation,
 thinking off), and audit-shaped work without engine failures at the
@@ -351,7 +351,7 @@ Never infer them from a parser name or registry capability list.
 ### Keep the best provider per model
 
 A host serves each model from one runtime: the best measured one, judged by
-Capability Check v3 first and the AuditBench session rate second. When a
+Capability Check v4 first and the AuditBench session rate second. When a
 second runtime on the same host serves the same model, drop the losing
 profile with its config, its hardware record entry and its generated provider
 entries; launcher rationale that rests on its measurements stays, marked as
@@ -365,7 +365,7 @@ A model is an interactive profile on a host when its served quant and
 full-context KV do not fit entirely in the host's GPU memory, or when it
 is too slow for audit work there: role `interactive`, never ranked for
 audits, and its goal is one stream. One that does not fit runs at
-admission 1. Either kind passes Capability Check v3 at concurrency 1 like
+admission 1. Either kind passes Capability Check v4 at concurrency 1 like
 any other profile. Its session is measured at one stream; higher stream
 counts are recorded when they complete and never disqualify it. The
 best-provider rule judges it at one stream.

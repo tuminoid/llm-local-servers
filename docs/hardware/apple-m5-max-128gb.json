@@ -3,19 +3,31 @@
     "ds4/deepseek-v4-flash-q2": {
       "campaign": false,
       "capability": {
-        "artifact": "20261219T230857.958594+0000_ds4_deepseek-v4-flash-q2.json",
+        "artifact": "20261228T035721.008064+0000_ds4_deepseek-v4-flash-q2.json",
         "audit_aptitude": {
           "interval": [
-            0.3545273234687097,
-            0.8954726765312904
+            0.6295192418282598,
+            0.8942902819812639
           ],
           "judged_samples": 7,
           "scored": true,
           "sound_samples": 6,
-          "vuln_score": 0.7142857142857142
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 4,
+              "unjudged": 4
+            }
+          },
+          "vuln_score": 0.8
         },
-        "clean_rate": 0.9166666666666666,
-        "clean_samples": 33,
+        "clean_rate": 0.9431818181818182,
+        "clean_samples": 83,
         "failed_checks": [],
         "features": {
           "json_schema": "broken",
@@ -31,11 +43,11 @@
         "identity_check": "passed",
         "model": "deepseek-v4-flash",
         "model_identity": "f71f23d552d664e523b422157b2befbf74040380",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ds4",
-        "runtime_version": null,
-        "samples": 36,
+        "runtime_version": "3ac9b79bea2dbd8375c47ddf347fe35535197038",
+        "samples": 88,
         "schema_enforcement": "ignored",
         "schema_version": 8,
         "status": "passed",
@@ -86,19 +98,31 @@
     "ds4/deepseek-v4.1-flash-1214-q2": {
       "campaign": false,
       "capability": {
-        "artifact": "20261220T053753.102276+0000_ds4_deepseek-v4-1-flash-1214-q2.json",
+        "artifact": "20261228T145914.621177+0000_ds4_deepseek-v4-1-flash-1214-q2.json",
         "audit_aptitude": {
           "interval": [
-            0.5208234850600961,
-            0.9791765149399039
+            0.8493623755908879,
+            1.0
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.8571428571428572
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 39,
+              "unjudged": 1
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 0,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 0.9750000000000001
         },
-        "clean_rate": 0.9722222222222222,
-        "clean_samples": 35,
+        "clean_rate": 0.9886363636363636,
+        "clean_samples": 87,
         "failed_checks": [],
         "features": {
           "json_schema": "broken",
@@ -114,11 +138,11 @@
         "identity_check": "passed",
         "model": "deepseek-v4.1-flash",
         "model_identity": "e16f882c5014e9e85d1187180c93ea44f651b741",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ds4",
-        "runtime_version": null,
-        "samples": 36,
+        "runtime_version": "3ac9b79bea2dbd8375c47ddf347fe35535197038",
+        "samples": 88,
         "schema_enforcement": "ignored",
         "schema_version": 8,
         "status": "passed",
@@ -169,19 +193,31 @@
     "ds4/glm5.3-flash-q2": {
       "campaign": true,
       "capability": {
-        "artifact": "20261222T055300.266397+0000_ds4_glm5-3-flash-q2.json",
+        "artifact": "20261227T214318.074934+0000_ds4_glm5-3-flash-q2.json",
         "audit_aptitude": {
           "interval": [
-            0.5249531298817955,
-            0.9750468701182045
+            0.5194454926662053,
+            0.8138878406671277
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.8571428571428572
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 8,
+              "unjudged": 4
+            }
+          },
+          "vuln_score": 0.7
         },
-        "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_rate": 0.9545454545454546,
+        "clean_samples": 84,
         "failed_checks": [],
         "features": {
           "json_schema": "broken",
@@ -197,11 +233,11 @@
         "identity_check": "passed",
         "model": "glm-5.3-flash",
         "model_identity": "b2fa29d7a6b410db11221c904973967b80b760f5",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ds4",
-        "runtime_version": null,
-        "samples": 36,
+        "runtime_version": "3ac9b79bea2dbd8375c47ddf347fe35535197038",
+        "samples": 88,
         "schema_enforcement": "ignored",
         "schema_version": 8,
         "status": "passed",
@@ -252,19 +288,31 @@
     "ds4/mistral-5-nano-mxfp4": {
       "campaign": true,
       "capability": {
-        "artifact": "20261219T164009.819469+0000_ds4_mistral-5-nano-mxfp4.json",
+        "artifact": "20261227T155522.784395+0000_ds4_mistral-5-nano-mxfp4.json",
         "audit_aptitude": {
           "interval": [
-            0.5208234850600961,
-            0.9791765149399039
+            0.8871747268204135,
+            1.0
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.8571428571428572
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 0,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 1.0
         },
         "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_samples": 88,
         "failed_checks": [],
         "features": {
           "json_schema": "broken",
@@ -280,11 +328,11 @@
         "identity_check": "passed",
         "model": "mistral-5-nano",
         "model_identity": "f945e289c70ea361978573377000f3b740b55923",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ds4",
-        "runtime_version": null,
-        "samples": 36,
+        "runtime_version": "3ac9b79bea2dbd8375c47ddf347fe35535197038",
+        "samples": 88,
         "schema_enforcement": "ignored",
         "schema_version": 8,
         "status": "passed",
@@ -335,19 +383,31 @@
     "kapitsa/clover-35b-a3b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261225T112131.095138+0000_kapitsa_clover-35b-a3b.json",
+        "artifact": "20261227T141541.191714+0000_kapitsa_clover-35b-a3b.json",
         "audit_aptitude": {
           "interval": [
-            0.001690195819050777,
-            0.6233098041809493
+            0.4930177226371891,
+            0.7926965630770965
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.3571428571428572
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 12,
+              "unjudged": 1
+            }
+          },
+          "vuln_score": 0.675
         },
-        "clean_rate": 0.9444444444444444,
-        "clean_samples": 34,
+        "clean_rate": 0.9886363636363636,
+        "clean_samples": 87,
         "failed_checks": [],
         "features": {
           "json_schema": "refused",
@@ -363,11 +423,11 @@
         "identity_check": "passed",
         "model": "clover-35b-a3b",
         "model_identity": "4b0402b65e523d0183a14c431955438714cb16ff",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "kapitsa",
         "runtime_version": "0.2.45",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "unsupported",
         "schema_version": 8,
         "status": "passed",
@@ -439,19 +499,31 @@
     "kapitsa/hy4-flash": {
       "campaign": true,
       "capability": {
-        "artifact": "20261225T152213.175817+0000_kapitsa_hy4-flash.json",
+        "artifact": "20261227T183223.828653+0000_kapitsa_hy4-flash.json",
         "audit_aptitude": {
           "interval": [
-            0.5208234850600961,
-            0.9791765149399039
+            0.8142489631867211,
+            0.9952748463370882
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.8571428571428572
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 2,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 0.95
         },
         "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_samples": 88,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -467,11 +539,11 @@
         "identity_check": "passed",
         "model": "hy4-flash",
         "model_identity": "5f41b03efbd7b2c8ac82ae31834424770bb44d51",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "kapitsa",
         "runtime_version": "0.2.45",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -519,19 +591,31 @@
     "ollama/nemotron-3.5-bolt-74b-a9b-q3kxl": {
       "campaign": true,
       "capability": {
-        "artifact": "20261202T171047.962888+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json",
+        "artifact": "20261228T092228.450312+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json",
         "audit_aptitude": {
           "interval": [
-            -0.1521476805087884,
-            0.5271476805087885
+            0.28801911126564106,
+            0.6167427934962636
           ],
-          "judged_samples": 8,
+          "judged_samples": 7,
           "scored": true,
-          "sound_samples": 8,
-          "vuln_score": 0.2142857142857144
+          "sound_samples": 7,
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 39,
+              "unjudged": 1
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 16,
+              "unjudged": 4
+            }
+          },
+          "vuln_score": 0.4750000000000001
         },
-        "clean_rate": 0.9166666666666666,
-        "clean_samples": 33,
+        "clean_rate": 0.9318181818181818,
+        "clean_samples": 82,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -541,17 +625,17 @@
           "tool_call": "supported",
           "tool_round_trip": "supported"
         },
-        "fitness_clean": 8,
+        "fitness_clean": 7,
         "fitness_samples": 8,
         "halted": false,
         "identity_check": "passed",
         "model": "nemotron-3.5-bolt:74b-a9b-q3kxl",
         "model_identity": "bdeed349c1c2a9407439d562614bdb9ceb835ca61e0f20a3422bfd773133a653",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ollama",
-        "runtime_version": null,
-        "samples": 36,
+        "runtime_version": "0.40.19",
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -599,20 +683,15 @@
     "ollama/nemotron-3.5-lightning-30b-mlx": {
       "campaign": true,
       "capability": {
-        "artifact": "20261202T112059.916295+0000_ollama_nemotron-3-5-lightning-30b-mlx.json",
+        "artifact": "20261227T230900.458600+0000_ollama_nemotron-3-5-lightning-30b-mlx.json",
         "audit_aptitude": {
-          "interval": [
-            0.08125531919709594,
-            0.6687446808029041
-          ],
-          "judged_samples": 8,
-          "scored": true,
-          "sound_samples": 6,
-          "vuln_score": 0.4285714285714286
+          "scored": false
         },
-        "clean_rate": 0.9444444444444444,
-        "clean_samples": 34,
-        "failed_checks": [],
+        "clean_rate": 0.847457627118644,
+        "clean_samples": 50,
+        "failed_checks": [
+          "clean_rate"
+        ],
         "features": {
           "json_schema": "supported",
           "streaming_tool_call": "supported",
@@ -627,14 +706,14 @@
         "identity_check": "passed",
         "model": "nemotron-3.5-lightning:30b-a3b-mlx",
         "model_identity": "d1e17d7dabacb401dec6440b4ec987ea053b9568b01f89fb3d54f8b2e71397be",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ollama",
-        "runtime_version": null,
-        "samples": 36,
+        "runtime_version": "0.40.19",
+        "samples": 59,
         "schema_enforcement": "enforced",
         "schema_version": 8,
-        "status": "passed",
+        "status": "failed",
         "tag": "nemotron-3.5-lightning-30b-mlx",
         "unaided_document": "valid"
       },
@@ -682,19 +761,31 @@
     "ollama/nemotron-3.5-super-mlx": {
       "campaign": true,
       "capability": {
-        "artifact": "20261203T134952.273592+0000_ollama_nemotron-3-5-super-mlx.json",
+        "artifact": "20261228T015040.779363+0000_ollama_nemotron-3-5-super-mlx.json",
         "audit_aptitude": {
           "interval": [
-            0.20307960873324982,
-            0.7969203912667502
+            0.44130208159510054,
+            0.7491741088810902
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.5714285714285714
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 15,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 0.625
         },
-        "clean_rate": 0.9722222222222222,
-        "clean_samples": 35,
+        "clean_rate": 1.0,
+        "clean_samples": 88,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -710,11 +801,11 @@
         "identity_check": "passed",
         "model": "nemotron-3.5-super:120b-a12b-nvfp4",
         "model_identity": "aba4cee1e75e178a69e0fa82ea888b4ae4e1715fc7b51dc03f751adffb2b5a49",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ollama",
-        "runtime_version": null,
-        "samples": 36,
+        "runtime_version": "0.40.19",
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -762,19 +853,31 @@
     "splash/inkling-2-mini": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T135814.526494+0000_splash_inkling-2-mini.json",
+        "artifact": "20261227T123034.834157+0000_splash_inkling-2-mini.json",
         "audit_aptitude": {
           "interval": [
-            0.4368235713614062,
-            0.9381764286385939
+            0.6583187220959648,
+            0.9131098493326064
           ],
           "judged_samples": 8,
           "scored": true,
-          "sound_samples": 8,
-          "vuln_score": 0.7857142857142856
+          "sound_samples": 7,
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 7,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 0.825
         },
         "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_samples": 88,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -790,11 +893,11 @@
         "identity_check": "passed",
         "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M",
         "model_identity": "8078d149286eec7193795413b9e0643da6d11fa1",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -869,19 +972,31 @@
     "splash/muse-glimmer-1.5-30b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T201620.286215+0000_splash_muse-glimmer-1-5-30b.json",
+        "artifact": "20261227T111726.716899+0000_splash_muse-glimmer-1-5-30b.json",
         "audit_aptitude": {
           "interval": [
-            0.5208234850600961,
-            0.9791765149399039
+            0.7809153507715154,
+            0.9809894111332464
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.8571428571428572
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 3,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 0.925
         },
         "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_samples": 88,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -897,11 +1012,11 @@
         "identity_check": "passed",
         "model": "meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K",
         "model_identity": "916bf4e6737f6e99751310a7d4c569f21da516aa",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -976,12 +1091,12 @@
     "splash/ornith1.5-122b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T183142.200422+0000_splash_ornith1-5-122b.json",
+        "artifact": "20261227T144705.248821+0000_splash_ornith1-5-122b.json",
         "audit_aptitude": {
           "scored": false
         },
-        "clean_rate": 0.8461538461538461,
-        "clean_samples": 22,
+        "clean_rate": 0.8507462686567164,
+        "clean_samples": 57,
         "failed_checks": [
           "clean_rate"
         ],
@@ -999,11 +1114,11 @@
         "identity_check": "passed",
         "model": "ornith-ai/Ornith-1.5-122B-MLX-4bit",
         "model_identity": "06a57aba4fbae218efc9716bcdf7d6b3035331c8",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 26,
+        "samples": 67,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "failed",
@@ -1078,19 +1193,31 @@
     "splash/ornith1.5-35b-a3b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T152532.508226+0000_splash_ornith1-5-35b-a3b.json",
+        "artifact": "20261227T125052.978237+0000_splash_ornith1-5-35b-a3b.json",
         "audit_aptitude": {
           "interval": [
-            0.19993750650906073,
-            0.8000624934909393
+            0.4930177226371891,
+            0.7926965630770965
           ],
           "judged_samples": 8,
           "scored": true,
-          "sound_samples": 8,
-          "vuln_score": 0.5714285714285714
+          "sound_samples": 7,
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 12,
+              "unjudged": 1
+            }
+          },
+          "vuln_score": 0.675
         },
-        "clean_rate": 0.9444444444444444,
-        "clean_samples": 34,
+        "clean_rate": 0.9886363636363636,
+        "clean_samples": 87,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1106,16 +1233,16 @@
         "identity_check": "passed",
         "model": "ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit",
         "model_identity": "19504d912fa8fc7622bf6b1de3db5d5d890b1f02",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
         "tag": "ornith1.5-35b-a3b",
-        "unaided_document": "ignored"
+        "unaided_document": "json_only"
       },
       "engine": "Splash",
       "note": null,
@@ -1185,19 +1312,31 @@
     "splash/qwen3.6-35b-a3b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T100526.462950+0000_splash_qwen3-6-35b-a3b.json",
+        "artifact": "20261227T112711.444633+0000_splash_qwen3-6-35b-a3b.json",
         "audit_aptitude": {
           "interval": [
-            -0.05929733873733861,
-            0.5592973387373386
+            0.15968438930385587,
+            0.4593632297437632
           ],
           "judged_samples": 7,
           "scored": true,
-          "sound_samples": 7,
-          "vuln_score": 0.2857142857142856
+          "sound_samples": 6,
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 27,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 0.32499999999999996
         },
-        "clean_rate": 0.9722222222222222,
-        "clean_samples": 35,
+        "clean_rate": 0.9886363636363636,
+        "clean_samples": 87,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1213,11 +1352,11 @@
         "identity_check": "passed",
         "model": "mlx-community/Qwen3.6-35B-A3B-4bit",
         "model_identity": "38740b847e4cb78f352aba30aa41c76e08e6eb46",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -1292,19 +1431,31 @@
     "splash/qwen3.8-flash-next-iq3s": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T170038.407801+0000_splash_qwen3-8-flash-next-iq3s.json",
+        "artifact": "20261227T134420.045079+0000_splash_qwen3-8-flash-next-iq3s.json",
         "audit_aptitude": {
           "interval": [
-            0.3545273234687097,
-            0.8954726765312904
+            0.7809153507715154,
+            0.9809894111332464
           ],
           "judged_samples": 8,
           "scored": true,
-          "sound_samples": 8,
-          "vuln_score": 0.7142857142857142
+          "sound_samples": 7,
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 3,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 0.925
         },
         "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_samples": 88,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1320,11 +1471,11 @@
         "identity_check": "passed",
         "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S",
         "model_identity": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -1399,19 +1550,31 @@
     "splash/qwen4-35b-a3b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T113449.703972+0000_splash_qwen4-35b-a3b.json",
+        "artifact": "20261227T104445.070135+0000_splash_qwen4-35b-a3b.json",
         "audit_aptitude": {
           "interval": [
-            0.20307960873324982,
-            0.7969203912667502
+            0.34207362240353656,
+            0.6579263775964634
           ],
           "judged_samples": 8,
           "scored": true,
-          "sound_samples": 7,
-          "vuln_score": 0.5714285714285714
+          "sound_samples": 8,
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 16,
+              "unjudged": 3
+            }
+          },
+          "vuln_score": 0.5249999999999999
         },
-        "clean_rate": 0.9722222222222222,
-        "clean_samples": 35,
+        "clean_rate": 0.9659090909090909,
+        "clean_samples": 85,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1427,11 +1590,11 @@
         "identity_check": "passed",
         "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
         "model_identity": "85a51187d937d87d799be9a10fa30732ee31432c",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -1506,19 +1669,31 @@
     "splash/swift-inkling-2-mini": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T131044.940464+0000_splash_swift-inkling-2-mini.json",
+        "artifact": "20261227T120654.925001+0000_splash_swift-inkling-2-mini.json",
         "audit_aptitude": {
           "interval": [
-            0.5208234850600961,
-            0.9791765149399039
+            0.7798840139188981,
+            0.9820207479858638
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.8571428571428572
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 39,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 2,
+              "unjudged": 0
+            }
+          },
+          "vuln_score": 0.9249999999999998
         },
         "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_samples": 88,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1534,11 +1709,11 @@
         "identity_check": "passed",
         "model": "ukisai/Swift-Inkling-2-Mini-GGUF:Q4_K_M",
         "model_identity": "9200a6d7c23bbc6f9c4438788855b07ec7a645eb",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",
@@ -1613,19 +1788,31 @@
     "splash/swift-qwen4-35b-a3b": {
       "campaign": true,
       "capability": {
-        "artifact": "20261226T122137.434347+0000_splash_swift-qwen4-35b-a3b.json",
+        "artifact": "20261227T115641.879983+0000_splash_swift-qwen4-35b-a3b.json",
         "audit_aptitude": {
           "interval": [
-            0.08125531919709594,
-            0.6687446808029041
+            0.44130208159510054,
+            0.7491741088810902
           ],
           "judged_samples": 8,
           "scored": true,
           "sound_samples": 8,
-          "vuln_score": 0.4285714285714286
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 40,
+              "unjudged": 0
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 14,
+              "unjudged": 1
+            }
+          },
+          "vuln_score": 0.625
         },
-        "clean_rate": 1.0,
-        "clean_samples": 36,
+        "clean_rate": 0.9886363636363636,
+        "clean_samples": 87,
         "failed_checks": [],
         "features": {
           "json_schema": "supported",
@@ -1641,11 +1828,11 @@
         "identity_check": "passed",
         "model": "ukisai/Swift-Qwen4-35B-A3B-GGUF:Q4_K_M",
         "model_identity": "660ec6cb76afef682697c24d03c331ee2d9c0d05",
-        "protocol": "capability-v3",
+        "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "splash",
         "runtime_version": "1.9.2",
-        "samples": 36,
+        "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
         "status": "passed",

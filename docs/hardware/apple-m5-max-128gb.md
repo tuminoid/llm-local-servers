@@ -24,9 +24,10 @@ its own.
   at 4 streams; within its measured range: `qwen3.6-35b-a3b` (Splash).
 - **One agent at a time, fastest:** `qwen3.6-35b-a3b` (Splash), 57.31
   sessions/h at one stream.
-- **One agent at a time, best audit score:** `swift-inkling-2-mini` (Splash),
-  +0.86 [+0.52, +0.98], 39.96 sessions/h at one stream; same score:
-  `muse-glimmer-1.5-30b` (Splash).
+- **One agent at a time, best audit score:** `muse-glimmer-1.5-30b` (Splash),
+  +0.93 [+0.78, +0.98] with 40/40 (100%) vulnerabilities found and 3/40 (8%)
+  false alarms, 22.05 sessions/h at one stream; same score:
+  `qwen3.8-flash-next-iq3s` (Splash).
 
 <!-- /results:picks -->
 
@@ -39,35 +40,41 @@ every call capped at a quarter of the context. Each batch drains a queue
 of at least four sessions. The harness climbs 1, 2, 4 and 8 streams while
 at least 3/4 of a rung's sessions complete and it gains 10%.
 
-- A row ranks when it passes Capability Check v3 and publishes a stream
+- A row ranks when it passes Capability Check v4 and publishes a stream
   count at which at least 3/4 of the sessions completed. Sessions/h counts
   completed sessions only. `=n` marks a row whose measured
   range reaches the row above it.
 - Sessions/h is the median at that stream count, Range the lowest and
   highest of its two or three samples, 1x the median at one stream.
 - The vuln score is the Capability Check's audit aptitude: true-positive
-  minus false-positive rate on 28 OWASP BenchmarkPython cases (+1 perfect,
-  0 chance), with its 95% interval of about +-0.3. It never ranks.
+  minus false-positive rate on 80 OWASP BenchmarkPython cases, half of them
+  vulnerable (+1 perfect, 0 chance), with its 95% interval of about +-0.15.
+  An unjudged case counts against it. It never ranks.
 - A row's model, quantization and runtime are measured together: rows
   compare deployments, not runtimes, and a MoE or hybrid row is not
   comparable with a dense one.
 
 <!-- results:audit -->
 
-| # | Profile | Runtime | Tier | Sessions/h | Range | 1x | Vuln score [95% CI] | Measured |
-| --: | -- | -- | -- | --: | -- | --: | -- | -- |
-| 1 | `swift-qwen4-35b-a3b` | Splash 1.9.2 | MoE | 83.12 @4x | 82.87-83.52 | 51.24 | +0.43 [+0.08, +0.67] | 2026-12-26 |
-| =1 | `qwen3.6-35b-a3b` | Splash 1.9.2 | MoE | 81.01 @2x | 77.15-84.86 | 57.31 | +0.29 [-0.06, +0.56] | 2026-12-26 |
-| 3 | `qwen4-35b-a3b` | Splash 1.9.2 | MoE | 64.89 @4x | 53.61-66.17 | 43.53 | +0.57 [+0.20, +0.80] | 2026-12-26 |
-| =3 | `swift-inkling-2-mini` | Splash 1.9.2 | MoE | 64.10 @4x | 61.71-66.49 | 39.96 | +0.86 [+0.52, +0.98] | 2026-12-27 |
-| 5 | `ornith1.5-35b-a3b` | Splash 1.9.2 | MoE | 44.02 @4x | 41.70-46.34 | 28.67 | +0.57 [+0.20, +0.80] | 2026-12-26 |
-| 6 | `inkling-2-mini` | Splash 1.9.2 | MoE | 35.57 @4x | 28.23-38.96 | 25.92 | +0.79 [+0.44, +0.94] | 2026-12-26 |
-| =6 | `qwen3.8-flash-next-iq3s` | Splash 1.9.2 | MoE | 33.51 @4x | 32.87-34.16 | 20.36 | +0.71 [+0.35, +0.90] | 2026-12-26 |
-| =6 | `muse-glimmer-1.5-30b` | Splash 1.9.2 | dense | 29.80 @4x | 26.96-33.97 | 22.05 | +0.86 [+0.52, +0.98] | 2026-12-26 |
-| =6 | `clover-35b-a3b` | Kapitsa 0.2.45 | MoE | 29.10 @2x | 14.68-37.32 | 23.05 | +0.36 [+0.00, +0.62] | 2026-12-25 |
-| =6 | `nemotron-3.5-lightning-30b-mlx` | Ollama 0.40.19 | hybrid MoE | 23.69 @1x | 3.75-29.02 | 23.69 | +0.43 [+0.08, +0.67] | 2026-12-11 |
-| =6 | `nemotron-3.5-super-mlx` | Ollama 0.40.19 | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | +0.57 [+0.20, +0.80] | 2026-12-11 |
-| 12 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama 0.40.19 | hybrid MoE | 6.95 @1x | 5.89-8.00 | 6.95 | +0.21 [-0.15, +0.53] | 2026-12-11 |
+| # | Profile | Runtime | Tier | Sessions/h | Range | 1x | Vulns found | False alarms | Vuln score [95% CI] | Measured |
+| --: | -- | -- | -- | --: | -- | --: | -- | -- | -- | -- |
+| 1 | `swift-qwen4-35b-a3b` | Splash 1.9.2 | MoE | 83.12 @4x | 82.87-83.52 | 51.24 | 40/40 (100%) | 14/40 (35%), 1 unjudged | +0.62 [+0.44, +0.75] | 2026-12-26 |
+| =1 | `qwen3.6-35b-a3b` | Splash 1.9.2 | MoE | 81.01 @2x | 77.15-84.86 | 57.31 | 40/40 (100%) | 27/40 (68%) | +0.32 [+0.16, +0.46] | 2026-12-26 |
+| 3 | `qwen4-35b-a3b` | Splash 1.9.2 | MoE | 64.89 @4x | 53.61-66.17 | 43.53 | 40/40 (100%) | 16/40 (40%), 3 unjudged | +0.52 [+0.34, +0.66] | 2026-12-26 |
+| =3 | `swift-inkling-2-mini` | Splash 1.9.2 | MoE | 64.10 @4x | 61.71-66.49 | 39.96 | 39/40 (98%) | 2/40 (5%) | +0.92 [+0.78, +0.98] | 2026-12-27 |
+| 5 | `ornith1.5-35b-a3b` | Splash 1.9.2 | MoE | 44.02 @4x | 41.70-46.34 | 28.67 | 40/40 (100%) | 12/40 (30%), 1 unjudged | +0.68 [+0.49, +0.79] | 2026-12-26 |
+| 6 | `inkling-2-mini` | Splash 1.9.2 | MoE | 35.57 @4x | 28.23-38.96 | 25.92 | 40/40 (100%) | 7/40 (18%) | +0.82 [+0.66, +0.91] | 2026-12-26 |
+| =6 | `qwen3.8-flash-next-iq3s` | Splash 1.9.2 | MoE | 33.51 @4x | 32.87-34.16 | 20.36 | 40/40 (100%) | 3/40 (8%) | +0.93 [+0.78, +0.98] | 2026-12-26 |
+| =6 | `muse-glimmer-1.5-30b` | Splash 1.9.2 | dense | 29.80 @4x | 26.96-33.97 | 22.05 | 40/40 (100%) | 3/40 (8%) | +0.93 [+0.78, +0.98] | 2026-12-26 |
+| =6 | `clover-35b-a3b` | Kapitsa 0.2.45 | MoE | 29.10 @2x | 14.68-37.32 | 23.05 | 40/40 (100%) | 12/40 (30%), 1 unjudged | +0.68 [+0.49, +0.79] | 2026-12-25 |
+| 10 | `nemotron-3.5-super-mlx` | Ollama 0.40.19 | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | 40/40 (100%) | 15/40 (38%) | +0.62 [+0.44, +0.75] | 2026-12-11 |
+| 11 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama 0.40.19 | hybrid MoE | 6.95 @1x | 5.89-8.00 | 6.95 | 39/40 (98%), 1 unjudged | 16/40 (40%), 4 unjudged | +0.48 [+0.29, +0.62] | 2026-12-11 |
+
+Not ranked:
+
+| Profile | Runtime | Sessions/h | Why |
+| -- | -- | --: | -- |
+| `nemotron-3.5-lightning-30b-mlx` | Ollama 0.40.19 | 23.69 @1x | Capability Check failed (clean_rate) |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -83,9 +90,9 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.8-flash-next-iq3s` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S` | Splash | 262,144 | 4 | 3,334,144 | 1x 8/8, 2x 12/12, 4x 8/8 |
 | `muse-glimmer-1.5-30b` | `meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K` | Splash | 1,048,576 | 4 | 6,967,200 | 1x 12/12, 2x 8/8, 4x 11/12 |
 | `clover-35b-a3b` | `clover-35b-a3b` | Kapitsa, Metal | 262,144 | 4 | 4,367,951 | 1x 7/8, 2x 11/12, 4x 8/12 |
-| `nemotron-3.5-lightning-30b-mlx` | `nemotron-3.5-lightning:30b-a3b-mlx` | MLX | 262,144 | 1 | 262,144 allocated | 9/12 |
 | `nemotron-3.5-super-mlx` | `nemotron-3.5-super:120b-a12b-nvfp4` | MLX | 524,288 | 1 | 524,288 allocated | 8/8 |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | `nemotron-3.5-bolt:74b-a9b-q3kxl` | llama.cpp | 262,144 | 1 | 262,144 allocated | 8/8 |
+| `nemotron-3.5-lightning-30b-mlx` | `nemotron-3.5-lightning:30b-a3b-mlx` | MLX | 262,144 | 1 | 262,144 allocated | 9/12 |
 
 </details>
 
@@ -103,9 +110,9 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.8-flash-next-iq3s` | 20,704 | 2,810.0 | 140.9 | 3,083 / 304.5 |
 | `muse-glimmer-1.5-30b` | 14,078 | 1,242.3 | 129.2 | 2,289 / 139.4 |
 | `clover-35b-a3b` | 12,609 | 2,878.4 | 144.6 | -- |
-| `nemotron-3.5-lightning-30b-mlx` | 18,920 | 2,949.4 | 149.4 | 3,343 / 175.3 |
 | `nemotron-3.5-super-mlx` | 18,848 | 991.9 | 61.2 | -- |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | 16,850 | 908.8 | 38.1 | -- |
+| `nemotron-3.5-lightning-30b-mlx` | 18,920 | 2,949.4 | 149.4 | 3,343 / 175.3 |
 
 </details>
 
@@ -123,9 +130,9 @@ at least 3/4 of a rung's sessions complete and it gains 10%.
 | `qwen3.8-flash-next-iq3s` | `20261226T170212.557667+0000_splash_qwen3-8-flash-next-iq3s_session.json` |
 | `muse-glimmer-1.5-30b` | `20261226T201712.030323+0000_splash_muse-glimmer-1-5-30b_session.json` |
 | `clover-35b-a3b` | `20261225T112217.378227+0000_kapitsa_clover-35b-a3b_session.json` |
-| `nemotron-3.5-lightning-30b-mlx` | `20261211T054219.416865+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json` |
 | `nemotron-3.5-super-mlx` | `20261211T075111.669164+0000_ollama_nemotron-3-5-super-mlx_session.json` |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | `20261211T104551.080273+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json` |
+| `nemotron-3.5-lightning-30b-mlx` | `20261211T054219.416865+0000_ollama_nemotron-3-5-lightning-30b-mlx_session.json` |
 
 </details>
 
@@ -152,14 +159,14 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 <!-- results:interactive -->
 
-| Profile | Runtime | Tier | Sessions/h | Range | 1x | Vuln score [95% CI] | Measured |
-| -- | -- | -- | --: | -- | --: | -- | -- |
-| `deepseek-v4-flash-q2` | ds4 3ac9b79 | MoE | 7.88 @1x | 7.74-8.02 | 7.88 | +0.71 [+0.35, +0.90] | 2026-12-19 |
-| `deepseek-v4.1-flash-1214-q2` | ds4 3ac9b79 | MoE | 2.58 @1x | 2.52-2.65 | 2.58 | +0.86 [+0.52, +0.98] | 2026-12-20 |
-| `glm5.3-flash-q2` | ds4 3ac9b79 | MoE | 5.79 @1x | 5.49-6.20 | 5.79 | +0.86 [+0.52, +0.98] | 2026-12-22 |
-| `mistral-5-nano-mxfp4` | ds4 3ac9b79 | MoE | 5.78 @1x | 2.62-8.94 | 5.78 | +0.86 [+0.52, +0.98] | 2026-12-19 |
-| `hy4-flash` | Kapitsa 0.2.45 | MoE | 4.81 @1x | 4.36-5.27 | 4.81 | +0.86 [+0.52, +0.98] | 2026-12-25 |
-| `ornith1.5-122b` | Splash 1.9.2 | MoE | 25.71 @4x | 21.12-30.31 | 15.43 | not scored | 2026-12-26 |
+| Profile | Runtime | Tier | Sessions/h | Range | 1x | Vulns found | False alarms | Vuln score [95% CI] | Measured |
+| -- | -- | -- | --: | -- | --: | -- | -- | -- | -- |
+| `deepseek-v4-flash-q2` | ds4 3ac9b79 | MoE | 7.88 @1x | 7.74-8.02 | 7.88 | 40/40 (100%) | 4/40 (10%), 4 unjudged | +0.80 [+0.63, +0.89] | 2026-12-19 |
+| `deepseek-v4.1-flash-1214-q2` | ds4 3ac9b79 | MoE | 2.58 @1x | 2.52-2.65 | 2.58 | 39/40 (98%), 1 unjudged | 0/40 (0%) | +0.98 [+0.85, +1.00] | 2026-12-20 |
+| `glm5.3-flash-q2` | ds4 3ac9b79 | MoE | 5.79 @1x | 5.49-6.20 | 5.79 | 40/40 (100%) | 8/40 (20%), 4 unjudged | +0.70 [+0.52, +0.81] | 2026-12-22 |
+| `mistral-5-nano-mxfp4` | ds4 3ac9b79 | MoE | 5.78 @1x | 2.62-8.94 | 5.78 | 40/40 (100%) | 0/40 (0%) | +1.00 [+0.89, +1.00] | 2026-12-19 |
+| `hy4-flash` | Kapitsa 0.2.45 | MoE | 4.81 @1x | 4.36-5.27 | 4.81 | 40/40 (100%) | 2/40 (5%) | +0.95 [+0.81, +1.00] | 2026-12-25 |
+| `ornith1.5-122b` | Splash 1.9.2 | MoE | 25.71 @4x | 21.12-30.31 | 15.43 | -- | -- | not scored | 2026-12-26 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -209,7 +216,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 
 ## Capability Check
 
-[Capability Check v3](https://github.com/tuminoid/llm-audit-bench) on the
+[Capability Check v4](https://github.com/tuminoid/llm-audit-bench) on the
 runtimes and dates above; the runbook is
 [CAPABILITIES.md](../../CAPABILITIES.md). Exceptions lists every result
 other than a plain pass; an audit row's score is in the ranking. Every
@@ -219,61 +226,64 @@ row's live model identity matched its config's pin.
 
 | Runtime | Profile | Compatibility | Clean samples | Exceptions | Audit aptitude |
 | -- | -- | -- | -- | -- | -- |
-| Kapitsa 0.2.45 | `clover-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | schema unsupported (refused) | sound 8 of 8 |
-| Ollama | `nemotron-3.5-bolt-74b-a9b-q3kxl` | passed | 33 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Ollama | `nemotron-3.5-lightning-30b-mlx` | passed | 34 of 36; fitness 8 of 8 | none | sound 6 of 8 |
-| Ollama | `nemotron-3.5-super-mlx` | passed | 35 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash 1.9.2 | `inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
-| Splash 1.9.2 | `muse-glimmer-1.5-30b` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
-| Splash 1.9.2 | `ornith1.5-35b-a3b` | passed | 34 of 36; fitness 8 of 8 | unaided document ignored | sound 8 of 8 |
-| Splash 1.9.2 | `qwen3.6-35b-a3b` | passed | 35 of 36; fitness 7 of 8 | none | sound 7 of 7 |
-| Splash 1.9.2 | `qwen3.8-flash-next-iq3s` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| Splash 1.9.2 | `qwen4-35b-a3b` | passed | 35 of 36; fitness 8 of 8 | none | sound 7 of 8 |
-| Splash 1.9.2 | `swift-inkling-2-mini` | passed | 36 of 36; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
-| Splash 1.9.2 | `swift-qwen4-35b-a3b` | passed | 36 of 36; fitness 8 of 8 | none | sound 8 of 8 |
-| ds4 | `deepseek-v4-flash-q2` | passed | 33 of 36; fitness 7 of 8 | schema ignored (broken) | +0.71 [+0.35, +0.90]; sound 6 of 7 |
-| ds4 | `deepseek-v4.1-flash-1214-q2` | passed | 35 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
-| ds4 | `glm5.3-flash-q2` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
-| ds4 | `mistral-5-nano-mxfp4` | passed | 36 of 36; fitness 8 of 8 | schema ignored (broken) | +0.86 [+0.52, +0.98]; sound 8 of 8 |
-| Kapitsa 0.2.45 | `hy4-flash` | passed | 36 of 36; fitness 8 of 8 | none | +0.86 [+0.52, +0.98]; sound 8 of 8 |
-| Splash 1.9.2 | `ornith1.5-122b` | failed (clean_rate) | 22 of 26; fitness 8 of 8 | none | not scored |
+| Kapitsa 0.2.45 | `clover-35b-a3b` | passed | 87 of 88; fitness 8 of 8 | schema unsupported (refused) | sound 8 of 8 |
+| Ollama 0.40.19 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | passed | 82 of 88; fitness 7 of 8 | none | sound 7 of 7 |
+| Ollama 0.40.19 | `nemotron-3.5-super-mlx` | passed | 88 of 88; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.9.2 | `inkling-2-mini` | passed | 88 of 88; fitness 8 of 8 | thinking off untested | sound 7 of 8 |
+| Splash 1.9.2 | `muse-glimmer-1.5-30b` | passed | 88 of 88; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
+| Splash 1.9.2 | `ornith1.5-35b-a3b` | passed | 87 of 88; fitness 8 of 8 | unaided document json_only | sound 7 of 8 |
+| Splash 1.9.2 | `qwen3.6-35b-a3b` | passed | 87 of 88; fitness 7 of 8 | none | sound 6 of 7 |
+| Splash 1.9.2 | `qwen3.8-flash-next-iq3s` | passed | 88 of 88; fitness 8 of 8 | none | sound 7 of 8 |
+| Splash 1.9.2 | `qwen4-35b-a3b` | passed | 85 of 88; fitness 8 of 8 | none | sound 8 of 8 |
+| Splash 1.9.2 | `swift-inkling-2-mini` | passed | 88 of 88; fitness 8 of 8 | thinking off untested | sound 8 of 8 |
+| Splash 1.9.2 | `swift-qwen4-35b-a3b` | passed | 87 of 88; fitness 8 of 8 | none | sound 8 of 8 |
+| Ollama 0.40.19 | `nemotron-3.5-lightning-30b-mlx` | failed (clean_rate) | 50 of 59; fitness 8 of 8 | none | not scored |
+| ds4 3ac9b79 | `deepseek-v4-flash-q2` | passed | 83 of 88; fitness 7 of 8 | schema ignored (broken) | +0.80 [+0.63, +0.89]; sound 6 of 7 |
+| ds4 3ac9b79 | `deepseek-v4.1-flash-1214-q2` | passed | 87 of 88; fitness 8 of 8 | schema ignored (broken) | +0.98 [+0.85, +1.00]; sound 8 of 8 |
+| ds4 3ac9b79 | `glm5.3-flash-q2` | passed | 84 of 88; fitness 8 of 8 | schema ignored (broken) | +0.70 [+0.52, +0.81]; sound 8 of 8 |
+| ds4 3ac9b79 | `mistral-5-nano-mxfp4` | passed | 88 of 88; fitness 8 of 8 | schema ignored (broken) | +1.00 [+0.89, +1.00]; sound 8 of 8 |
+| Kapitsa 0.2.45 | `hy4-flash` | passed | 88 of 88; fitness 8 of 8 | none | +0.95 [+0.81, +1.00]; sound 8 of 8 |
+| Splash 1.9.2 | `ornith1.5-122b` | failed (clean_rate) | 57 of 67; fitness 8 of 8 | none | not scored |
 
 <details>
 <summary>Campaign, identity and capability JSON per row</summary>
 
 | Profile | Campaign | Model identity | Measured | Capability JSON |
 | -- | -- | -- | -- | -- |
-| `clover-35b-a3b` | yes | `4b0402b65e52` | 2026-12-25 | `20261225T112131.095138+0000_kapitsa_clover-35b-a3b.json` |
-| `nemotron-3.5-bolt-74b-a9b-q3kxl` | yes | `bdeed349c1c2` | 2026-12-02 | `20261202T171047.962888+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json` |
-| `nemotron-3.5-lightning-30b-mlx` | yes | `d1e17d7dabac` | 2026-12-02 | `20261202T112059.916295+0000_ollama_nemotron-3-5-lightning-30b-mlx.json` |
-| `nemotron-3.5-super-mlx` | yes | `aba4cee1e75e` | 2026-12-03 | `20261203T134952.273592+0000_ollama_nemotron-3-5-super-mlx.json` |
-| `inkling-2-mini` | yes | `8078d149286e` | 2026-12-26 | `20261226T135814.526494+0000_splash_inkling-2-mini.json` |
-| `muse-glimmer-1.5-30b` | yes | `916bf4e6737f` | 2026-12-26 | `20261226T201620.286215+0000_splash_muse-glimmer-1-5-30b.json` |
-| `ornith1.5-35b-a3b` | yes | `19504d912fa8` | 2026-12-26 | `20261226T152532.508226+0000_splash_ornith1-5-35b-a3b.json` |
-| `qwen3.6-35b-a3b` | yes | `38740b847e4c` | 2026-12-26 | `20261226T100526.462950+0000_splash_qwen3-6-35b-a3b.json` |
-| `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-26 | `20261226T170038.407801+0000_splash_qwen3-8-flash-next-iq3s.json` |
-| `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-26 | `20261226T113449.703972+0000_splash_qwen4-35b-a3b.json` |
-| `swift-inkling-2-mini` | yes | `9200a6d7c23b` | 2026-12-26 | `20261226T131044.940464+0000_splash_swift-inkling-2-mini.json` |
-| `swift-qwen4-35b-a3b` | yes | `660ec6cb76af` | 2026-12-26 | `20261226T122137.434347+0000_splash_swift-qwen4-35b-a3b.json` |
-| `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-12-19 | `20261219T230857.958594+0000_ds4_deepseek-v4-flash-q2.json` |
-| `deepseek-v4.1-flash-1214-q2` | no | `e16f882c5014` | 2026-12-20 | `20261220T053753.102276+0000_ds4_deepseek-v4-1-flash-1214-q2.json` |
-| `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-22 | `20261222T055300.266397+0000_ds4_glm5-3-flash-q2.json` |
-| `mistral-5-nano-mxfp4` | yes | `f945e289c70e` | 2026-12-19 | `20261219T164009.819469+0000_ds4_mistral-5-nano-mxfp4.json` |
-| `hy4-flash` | yes | `5f41b03efbd7` | 2026-12-25 | `20261225T152213.175817+0000_kapitsa_hy4-flash.json` |
-| `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-26 | `20261226T183142.200422+0000_splash_ornith1-5-122b.json` |
+| `clover-35b-a3b` | yes | `4b0402b65e52` | 2026-12-27 | `20261227T141541.191714+0000_kapitsa_clover-35b-a3b.json` |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | yes | `bdeed349c1c2` | 2026-12-28 | `20261228T092228.450312+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json` |
+| `nemotron-3.5-super-mlx` | yes | `aba4cee1e75e` | 2026-12-28 | `20261228T015040.779363+0000_ollama_nemotron-3-5-super-mlx.json` |
+| `inkling-2-mini` | yes | `8078d149286e` | 2026-12-27 | `20261227T123034.834157+0000_splash_inkling-2-mini.json` |
+| `muse-glimmer-1.5-30b` | yes | `916bf4e6737f` | 2026-12-27 | `20261227T111726.716899+0000_splash_muse-glimmer-1-5-30b.json` |
+| `ornith1.5-35b-a3b` | yes | `19504d912fa8` | 2026-12-27 | `20261227T125052.978237+0000_splash_ornith1-5-35b-a3b.json` |
+| `qwen3.6-35b-a3b` | yes | `38740b847e4c` | 2026-12-27 | `20261227T112711.444633+0000_splash_qwen3-6-35b-a3b.json` |
+| `qwen3.8-flash-next-iq3s` | yes | `ed59f92082b1` | 2026-12-27 | `20261227T134420.045079+0000_splash_qwen3-8-flash-next-iq3s.json` |
+| `qwen4-35b-a3b` | yes | `85a51187d937` | 2026-12-27 | `20261227T104445.070135+0000_splash_qwen4-35b-a3b.json` |
+| `swift-inkling-2-mini` | yes | `9200a6d7c23b` | 2026-12-27 | `20261227T120654.925001+0000_splash_swift-inkling-2-mini.json` |
+| `swift-qwen4-35b-a3b` | yes | `660ec6cb76af` | 2026-12-27 | `20261227T115641.879983+0000_splash_swift-qwen4-35b-a3b.json` |
+| `nemotron-3.5-lightning-30b-mlx` | yes | `d1e17d7dabac` | 2026-12-27 | `20261227T230900.458600+0000_ollama_nemotron-3-5-lightning-30b-mlx.json` |
+| `deepseek-v4-flash-q2` | no | `f71f23d552d6` | 2026-12-28 | `20261228T035721.008064+0000_ds4_deepseek-v4-flash-q2.json` |
+| `deepseek-v4.1-flash-1214-q2` | no | `e16f882c5014` | 2026-12-28 | `20261228T145914.621177+0000_ds4_deepseek-v4-1-flash-1214-q2.json` |
+| `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-27 | `20261227T214318.074934+0000_ds4_glm5-3-flash-q2.json` |
+| `mistral-5-nano-mxfp4` | yes | `f945e289c70e` | 2026-12-27 | `20261227T155522.784395+0000_ds4_mistral-5-nano-mxfp4.json` |
+| `hy4-flash` | yes | `5f41b03efbd7` | 2026-12-27 | `20261227T183223.828653+0000_kapitsa_hy4-flash.json` |
+| `ornith1.5-122b` | yes | `06a57aba4fba` | 2026-12-27 | `20261227T144705.248821+0000_splash_ornith1-5-122b.json` |
 
 </details>
 
 <!-- /results:capability -->
 
-- Splash `ornith1.5-122b` fails on clean rate: four vulnerability answers
-  break the answer format, past the floor, which stops the check after 18 of
-  28 cases. Its 35B sibling passes. It is interactive by
+- Splash `ornith1.5-122b` fails on clean rate: ten vulnerability answers
+  break the answer format, past the floor, which stops the check after 59 of
+  80 cases. Its 35B sibling passes. It is interactive by
   operator decision, so its session above is not ranked; its config holds
   the diagnosis and the retest condition.
+- Ollama `nemotron-3.5-lightning-30b-mlx` fails on clean rate: five
+  vulnerability answers break the answer format and four leak a raw
+  `</think>`, past the floor, which stops the check after 51 of 80 cases.
 - ds4 `glm5.3-flash-q2` runs with the repository's GLM tool-argument patch;
   unpatched ds4 returns every argument as a JSON string (see
-  [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md#capability-check-v3)).
+  [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md#capability-check)).
   Its config also limits the reasoning, because the model otherwise loops
   until the output limit and fails most checks (see
   [the measurements](../../ds4/BENCHMARKS.md#glm-53-flash-with-a-reasoning-limit-2026-12-22)).

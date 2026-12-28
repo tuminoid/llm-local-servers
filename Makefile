@@ -23,7 +23,7 @@ MAKEFLAGS += --no-builtin-rules
 	$(MAKE) --no-print-directory help >&2; \
 	exit 1
 
-# The AuditBench v4 and Capability Check v3 harnesses live in the sibling
+# The AuditBench v4 and Capability Check v4 harnesses live in the sibling
 # llm-audit-bench repository, with the results_record renderer. Bench,
 # capability, test and results targets import them via PYTHONPATH.
 AUDIT_BENCH_DIR ?= $(abspath ../llm-audit-bench)
@@ -170,7 +170,7 @@ help:
 	@echo "  make all         - Run lint and test"
 	@echo "  make clean       - Remove Python bytecode and editor droppings"
 	@echo ""
-	@echo "  AuditBench v4 and Capability Check v3 run from the sibling"
+	@echo "  AuditBench v4 and Capability Check v4 run from the sibling"
 	@echo "  llm-audit-bench checkout: AUDIT_BENCH_DIR=$(AUDIT_BENCH_DIR)"
 	@echo ""
 	@echo "  Usage: make <runtime>-<verb> [MODEL=<name>]"
