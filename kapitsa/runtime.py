@@ -52,7 +52,10 @@ CONVERTERS = {"", "convert_clover.py"}
 # tool-probe: its template library renders a dummy call with the argument
 # "argument_needle", and when it does not see one of two markups it knows, it
 # rewrites every tool call in the history as JSON text; this answers the probe.
-PACK_FIXES = {"flint-split", "tool-probe"}
+# layer-names: transformers 5 renamed Nemotron-H's layer kinds in config.json;
+# this gives Kapitsa the names it reads.
+PACK_FIXES = {"flint-split", "layer-names", "tool-probe"}
+LAYER_NAMES = {"linear_attention": "mamba", "full_attention": "attention", "moe": "moe"}
 TOOL_ARGUMENTS = "{%- set arguments = func['arguments'] -%}"
 TOOL_PROBE = ("{%- if arguments is mapping and 'argument_needle' in arguments -%}"
               "{{- '\"argument_needle\":' -}}{%- endif -%}")
@@ -245,6 +248,11 @@ def view_files(tag, values):
         controls[key] = value
     files = {"config.json": model_config, "generation_config.json": controls}
     fixes = values["KAPITSA_PACK_FIXES"].split()
+    if "layer-names" in fixes:
+        kinds = model_config.get("layers_block_type", [])
+        if model_config.get("model_type") != "nemotron_h" or not kinds or not LAYER_NAMES.keys() >= set(kinds):
+            raise ValueError("layer-names does not fit the pack's config")
+        model_config["layers_block_type"] = [LAYER_NAMES[kind] for kind in kinds]
     if "flint-split" in fixes:
         tokenizer = json.loads((pack / "tokenizer.json").read_text())
         splits = tokenizer["pre_tokenizer"]["pretokenizers"]
