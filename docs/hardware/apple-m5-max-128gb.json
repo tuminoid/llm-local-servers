@@ -588,37 +588,37 @@
       },
       "tier": "MoE"
     },
-    "ollama/nemotron-3.5-bolt-74b-a9b-q3kxl": {
+    "kapitsa/nemotron-cascade-3": {
       "campaign": true,
       "capability": {
-        "artifact": "20261228T092228.450312+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json",
+        "artifact": "20261228T234155.537522+0000_kapitsa_nemotron-cascade-3.json",
         "audit_aptitude": {
           "interval": [
-            0.28801911126564106,
-            0.6167427934962636
+            0.5735469228762121,
+            0.8550245056952167
           ],
           "judged_samples": 7,
           "scored": true,
-          "sound_samples": 7,
+          "sound_samples": 5,
           "vuln_cases": {
             "real": {
               "cases": 40,
-              "reported": 39,
-              "unjudged": 1
+              "reported": 40,
+              "unjudged": 0
             },
             "safe": {
               "cases": 40,
-              "reported": 16,
-              "unjudged": 4
+              "reported": 10,
+              "unjudged": 0
             }
           },
-          "vuln_score": 0.4750000000000001
+          "vuln_score": 0.75
         },
-        "clean_rate": 0.9318181818181818,
-        "clean_samples": 82,
+        "clean_rate": 0.9886363636363636,
+        "clean_samples": 87,
         "failed_checks": [],
         "features": {
-          "json_schema": "supported",
+          "json_schema": "broken",
           "streaming_tool_call": "supported",
           "structured_json": "supported",
           "thinking_disabled": "supported",
@@ -629,12 +629,116 @@
         "fitness_samples": 8,
         "halted": false,
         "identity_check": "passed",
+        "model": "nemotron-cascade-3",
+        "model_identity": "5cd3070c1816508ffea02b73d42e818178336131",
+        "protocol": "capability-v4",
+        "reasoning": "passed",
+        "runtime": "kapitsa",
+        "runtime_version": "0.2.45",
+        "samples": 88,
+        "schema_enforcement": "truncated",
+        "schema_version": 8,
+        "status": "passed",
+        "tag": "nemotron-cascade-3",
+        "unaided_document": "valid"
+      },
+      "engine": "Kapitsa, Metal",
+      "note": null,
+      "role": "audit",
+      "session": {
+        "active_slots": 4,
+        "artifact": "20261228T234212.203726+0000_kapitsa_nemotron-cascade-3_session.json",
+        "canonical": true,
+        "configured_context": 1048576,
+        "kv_pool_tokens": 14744671,
+        "measured": "2026-12-28",
+        "model": "nemotron-cascade-3",
+        "model_identity": "5cd3070c1816508ffea02b73d42e818178336131",
+        "optimal_streams": 1,
+        "protocol": "audit-v4",
+        "publication_reasons": [],
+        "publishable": true,
+        "reference": null,
+        "runtime": "kapitsa",
+        "runtime_version": "0.2.45",
+        "schema_version": 10,
+        "streams": {
+          "1": {
+            "output_tokens_per_session": 17983.25,
+            "prefill_tokens_per_second": 4142.152810772281,
+            "report_decode_tokens_per_second": 99.74189203580855,
+            "sessions": 8,
+            "sessions_incomplete": 1,
+            "sessions_per_hour": 15.050507999035126,
+            "sessions_per_hour_range": [
+              13.79796088486032,
+              16.303055113209933
+            ]
+          },
+          "2": {
+            "output_tokens_per_session": 22429.0,
+            "prefill_tokens_per_second": 3094.917660046869,
+            "report_decode_tokens_per_second": 47.62685792946165,
+            "sessions": 12,
+            "sessions_incomplete": 1,
+            "sessions_per_hour": 12.714659343981097,
+            "sessions_per_hour_range": [
+              8.889278807834224,
+              15.191426558135712
+            ]
+          }
+        },
+        "tag": "nemotron-cascade-3"
+      },
+      "tier": "hybrid MoE"
+    },
+    "ollama/nemotron-3.5-bolt-74b-a9b-q3kxl": {
+      "campaign": true,
+      "capability": {
+        "artifact": "20261229T142646.587172+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json",
+        "audit_aptitude": {
+          "interval": [
+            0.31198644772904366,
+            0.6403945046519088
+          ],
+          "judged_samples": 8,
+          "scored": true,
+          "sound_samples": 8,
+          "vuln_cases": {
+            "real": {
+              "cases": 40,
+              "reported": 39,
+              "unjudged": 1
+            },
+            "safe": {
+              "cases": 40,
+              "reported": 17,
+              "unjudged": 2
+            }
+          },
+          "vuln_score": 0.5
+        },
+        "clean_rate": 0.9659090909090909,
+        "clean_samples": 85,
+        "failed_checks": [],
+        "features": {
+          "json_schema": "supported",
+          "streaming_tool_call": "supported",
+          "structured_json": "supported",
+          "thinking_disabled": "supported",
+          "tool_call": "supported",
+          "tool_round_trip": "supported"
+        },
+        "fitness_clean": 8,
+        "fitness_samples": 8,
+        "halted": false,
+        "identity_check": "passed",
         "model": "nemotron-3.5-bolt:74b-a9b-q3kxl",
         "model_identity": "bdeed349c1c2a9407439d562614bdb9ceb835ca61e0f20a3422bfd773133a653",
         "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ollama",
-        "runtime_version": "0.40.19",
+        "runtime_version": "0.40.26",
         "samples": 88,
         "schema_enforcement": "enforced",
         "schema_version": 8,
@@ -647,11 +751,11 @@
       "role": "interactive",
       "session": {
         "active_slots": 1,
-        "artifact": "20261211T104551.080273+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json",
+        "artifact": "20261229T055759.097013+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json",
         "canonical": true,
         "configured_context": 262144,
         "kv_pool_tokens": 262144,
-        "measured": "2026-12-11",
+        "measured": "2026-12-29",
         "model": "nemotron-3.5-bolt:74b-a9b-q3kxl",
         "model_identity": "bdeed349c1c2a9407439d562614bdb9ceb835ca61e0f20a3422bfd773133a653",
         "optimal_streams": 1,
@@ -660,19 +764,19 @@
         "publishable": true,
         "reference": null,
         "runtime": "ollama",
-        "runtime_version": "0.40.19",
+        "runtime_version": "0.40.26",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 16850.25,
-            "prefill_tokens_per_second": 908.775233808638,
-            "report_decode_tokens_per_second": 38.069321362716565,
+            "output_tokens_per_session": 18793.5,
+            "prefill_tokens_per_second": 886.1073207894119,
+            "report_decode_tokens_per_second": 35.830463898095225,
             "sessions": 8,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 6.947606638144281,
+            "sessions_per_hour": 5.569471949317757,
             "sessions_per_hour_range": [
-              5.891526487837826,
-              8.003686788450736
+              5.290387888181173,
+              5.848556010454341
             ]
           }
         },
@@ -683,11 +787,11 @@
     "ollama/nemotron-3.5-super-mlx": {
       "campaign": true,
       "capability": {
-        "artifact": "20261228T015040.779363+0000_ollama_nemotron-3-5-super-mlx.json",
+        "artifact": "20261229T095604.908894+0000_ollama_nemotron-3-5-super-mlx.json",
         "audit_aptitude": {
           "interval": [
-            0.44130208159510054,
-            0.7491741088810902
+            0.3663764104401147,
+            0.6812426371789327
           ],
           "judged_samples": 8,
           "scored": true,
@@ -700,17 +804,17 @@
             },
             "safe": {
               "cases": 40,
-              "reported": 15,
-              "unjudged": 0
+              "reported": 17,
+              "unjudged": 1
             }
           },
-          "vuln_score": 0.625
+          "vuln_score": 0.55
         },
-        "clean_rate": 1.0,
-        "clean_samples": 88,
+        "clean_rate": 0.9886363636363636,
+        "clean_samples": 87,
         "failed_checks": [],
         "features": {
-          "json_schema": "supported",
+          "json_schema": "broken",
           "streaming_tool_call": "supported",
           "structured_json": "supported",
           "thinking_disabled": "supported",
@@ -726,9 +830,9 @@
         "protocol": "capability-v4",
         "reasoning": "passed",
         "runtime": "ollama",
-        "runtime_version": "0.40.19",
+        "runtime_version": "0.40.26",
         "samples": 88,
-        "schema_enforcement": "enforced",
+        "schema_enforcement": "whitespace_runaway",
         "schema_version": 8,
         "status": "passed",
         "tag": "nemotron-3.5-super-mlx",
@@ -739,11 +843,11 @@
       "role": "interactive",
       "session": {
         "active_slots": 1,
-        "artifact": "20261211T075111.669164+0000_ollama_nemotron-3-5-super-mlx_session.json",
+        "artifact": "20261229T042834.969314+0000_ollama_nemotron-3-5-super-mlx_session.json",
         "canonical": true,
         "configured_context": 524288,
         "kv_pool_tokens": 524288,
-        "measured": "2026-12-11",
+        "measured": "2026-12-29",
         "model": "nemotron-3.5-super:120b-a12b-nvfp4",
         "model_identity": "aba4cee1e75e178a69e0fa82ea888b4ae4e1715fc7b51dc03f751adffb2b5a49",
         "optimal_streams": 1,
@@ -752,19 +856,19 @@
         "publishable": true,
         "reference": null,
         "runtime": "ollama",
-        "runtime_version": "0.40.19",
+        "runtime_version": "0.40.26",
         "schema_version": 10,
         "streams": {
           "1": {
-            "output_tokens_per_session": 18847.75,
-            "prefill_tokens_per_second": 991.9193037002347,
-            "report_decode_tokens_per_second": 61.21026887985637,
-            "sessions": 8,
+            "output_tokens_per_session": 16439.0,
+            "prefill_tokens_per_second": 970.9357092774892,
+            "report_decode_tokens_per_second": 58.98076489234461,
+            "sessions": 12,
             "sessions_incomplete": 0,
-            "sessions_per_hour": 9.673902745611313,
+            "sessions_per_hour": 10.509187803677102,
             "sessions_per_hour_range": [
-              9.056233262810963,
-              10.291572228411663
+              8.132928911309898,
+              10.736727045574042
             ]
           }
         },

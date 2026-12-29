@@ -43,6 +43,8 @@ CONFIG_KEYS = tuple("KAPITSA_" + name for name in (
     "SERVED_NAME", "MODEL_REPO", "MODEL_REVISION", "CONVERTER", "MAX_POSITIONS", "CTX", "ENGINE_ENV", "GENERATION", "PACK_FIXES", "CAP_REASONING", "CAP_TOOLS", "CAP_REASONING_MODE",
     "CAP_DISABLE_MODE", "CAP_SYSTEM_PROMPT", "SAMPLING",
 ))
+# A config may leave these out.
+OPTIONAL_KEYS = {"KAPITSA_PRESERVE_REASONING": "0"}
 # Empty: the repository publishes a pack Kapitsa serves as it is.
 CONVERTERS = {"", "convert_clover.py"}
 # KAPITSA_PACK_FIXES: what the view restates so that Kapitsa reads a pack right.
@@ -52,7 +54,10 @@ CONVERTERS = {"", "convert_clover.py"}
 # tool-probe: its template library renders a dummy call with the argument
 # "argument_needle", and when it does not see one of two markups it knows, it
 # rewrites every tool call in the history as JSON text; this answers the probe.
-PACK_FIXES = {"flint-split", "tool-probe"}
+# layer-names: transformers 5 renamed Nemotron-H's layer kinds in config.json;
+# this gives Kapitsa the names it reads.
+PACK_FIXES = {"flint-split", "layer-names", "tool-probe"}
+LAYER_NAMES = {"linear_attention": "mamba", "full_attention": "attention", "moe": "moe"}
 TOOL_ARGUMENTS = "{%- set arguments = func['arguments'] -%}"
 TOOL_PROBE = ("{%- if arguments is mapping and 'argument_needle' in arguments -%}"
               "{{- '\"argument_needle\":' -}}{%- endif -%}")
@@ -88,6 +93,10 @@ def config(tag):
     script = 'set -eu; source "$1"; shift; for name; do printf "%s\\0" "${!name}"; done'
     output = subprocess.check_output(["bash", "-c", script, "bash", str(path), *CONFIG_KEYS])
     values = dict(zip(CONFIG_KEYS, output.decode().split("\0")[:-1]))
+    optional = 'source "$1"; shift; for name; do printf "%s\\0" "${!name-}"; done'
+    output = subprocess.check_output(["bash", "-c", optional, "bash", str(path), *OPTIONAL_KEYS])
+    for (key, default), value in zip(OPTIONAL_KEYS.items(), output.decode().split("\0")[:-1]):
+        values[key] = value or default
     if not re.fullmatch(r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", values["KAPITSA_MODEL_REPO"]):
         raise ValueError("KAPITSA_MODEL_REPO must be a full Hugging Face repository ID")
     if not re.fullmatch(r"[0-9a-f]{40}", values["KAPITSA_MODEL_REVISION"]):
@@ -245,6 +254,11 @@ def view_files(tag, values):
         controls[key] = value
     files = {"config.json": model_config, "generation_config.json": controls}
     fixes = values["KAPITSA_PACK_FIXES"].split()
+    if "layer-names" in fixes:
+        kinds = model_config.get("layers_block_type", [])
+        if model_config.get("model_type") != "nemotron_h" or not kinds or not LAYER_NAMES.keys() >= set(kinds):
+            raise ValueError("layer-names does not fit the pack's config")
+        model_config["layers_block_type"] = [LAYER_NAMES[kind] for kind in kinds]
     if "flint-split" in fixes:
         tokenizer = json.loads((pack / "tokenizer.json").read_text())
         splits = tokenizer["pre_tokenizer"]["pretokenizers"]

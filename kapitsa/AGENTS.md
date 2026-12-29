@@ -61,6 +61,11 @@ investigations in [BENCHMARKS.md](BENCHMARKS.md).
   limit; doubled at the checkpoint's 4,096 start it cuts thinking to 8K and
   the model loops on tool calls instead. The conf doubles it and starts it
   at 16,384. Retest with a checkpoint revision that changes either ramp.
+- A model whose template keeps past reasoning declares
+  `KAPITSA_PRESERVE_REASONING=1`. Kapitsa reads it only from
+  `reasoning_content`, so `capability.py` resends it there. Without it
+  Cascade 3 ran away in 2 of 4 workflow samples; with it, in none
+  (2026-12-28).
 - Ambient `NI_*` variables are dropped; a model's decode switches come only
   from `KAPITSA_ENGINE_ENV`. Clover decodes self-speculatively
   (`NI_CLOVER_DECODE=spec`) with threshold acceptance: exact acceptance

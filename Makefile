@@ -132,16 +132,16 @@ OLLAMA_DIR := ollama
 # Managed Ollama runtimes, all reviewed releases with the digest of the
 # universal ollama-darwin.tgz from the release's sha256sum.txt; ollama-install
 # refuses an unverified archive.
-# 0.40.19: llama.cpp b12734, past the Metal mul_mat_id fix for nine-expert
-# MoE layers and the first whose Metal backend runs NVFP4 matmuls. The M5's
+# 0.40.26: llama.cpp b13665; its MLX runner pages conversations to disk,
+# which start.sh turns off. The M5's
 # MLX profiles passed the post-prefill commit memory runaway retest on 0.40.6
 # (2026-10-17: three cache-busted deep prefills under a watchdog), which
 # 0.33.2, 0.33.3 and 0.34.2 failed; all four passed it again on 0.40.8
 # (2026-10-23, ollama/BENCHMARKS.md). 0.40.x keeps a second model index,
 # manifests-v2/; 0.40.1's local compat migration rewrote older GGUF tags
 # there, which 0.40.3 and later no longer do on load (ollama/AGENTS.md).
-OLLAMA_VERSIONS := 0.40.19
-OLLAMA_ARCHIVE_SHA256_0.40.19 := c335802128e9ac33fc0599fa9da661c3d44fbe0dc0176bb6a2f4134386205942
+OLLAMA_VERSIONS := 0.40.26
+OLLAMA_ARCHIVE_SHA256_0.40.26 := 9398294c675959cbe0e01aa87682dc01efd36a38d307eaa7ce1ba4bae040ab3c
 override OLLAMA_VERSION := $(call version,OLLAMA,$(OLLAMA_DIR)/models/$(MODEL).conf)
 override OLLAMA_ARCHIVE_SHA256 := $(call pin,OLLAMA,ARCHIVE_SHA256)
 export OLLAMA_VERSION OLLAMA_ARCHIVE_SHA256
