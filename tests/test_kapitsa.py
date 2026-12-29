@@ -135,6 +135,33 @@ class KapitsaTest(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "checksum mismatch"):
                     runtime.verify_model("hy4-flash", values)
 
+    def test_layer_names_are_restated_in_the_view_only(self):
+        tag = "nemotron-cascade-3"
+        values = runtime.config(tag)
+        with tempfile.TemporaryDirectory() as directory, \
+                mock.patch.object(runtime, "MODELS", Path(directory)):
+            pack = runtime.pack_dir(tag)
+            pack.mkdir()
+            (pack / "generation_config.json").write_text("{}")
+            for model_type, kinds, ok in (
+                ("nemotron_h", ["linear_attention", "moe", "full_attention"], True),
+                ("nemotron_h", ["linear_attention", "other"], False),
+                ("qwen", ["linear_attention"], False),
+            ):
+                text = json.dumps({"model_type": model_type, "layers_block_type": kinds})
+                (pack / "config.json").write_text(text)
+                if not ok:
+                    with self.assertRaisesRegex(ValueError, "layer-names does not fit"):
+                        runtime.view_files(tag, values)
+                    continue
+                view = json.loads(runtime.view_files(tag, values)["config.json"])
+                self.assertEqual(view["layers_block_type"], ["mamba", "moe", "attention"])
+                self.assertEqual((pack / "config.json").read_text(), text)
+
+    def test_only_a_config_that_asks_resends_reasoning(self):
+        self.assertEqual(runtime.config("nemotron-cascade-3")["KAPITSA_PRESERVE_REASONING"], "1")
+        self.assertEqual(runtime.config("clover-35b-a3b")["KAPITSA_PRESERVE_REASONING"], "0")
+
     def test_live_server_must_serve_the_configured_model_and_context(self):
         values = runtime.config("clover-35b-a3b")
         identity = {"source": values["KAPITSA_MODEL_REPO"]}
