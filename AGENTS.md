@@ -15,7 +15,7 @@ sessions. A call of that shape is a deep-context request -- tens to
 hundreds of thousands of evidence tokens -- with tool calls landing
 mid-context and complex reasoning over the whole window. The fleet is
 tuned, benchmarked, and judged on completed sessions per hour at real
-depths, nothing else.
+depths, weighted by how well they find vulnerabilities, nothing else.
 
 **Every decision in this tree must serve this mission.** Model
 selection, quantization choice, context sizing, cache policy, scheduler
@@ -29,12 +29,17 @@ metric.
 
 What this means in practice:
 
-- Sessions/hour on the AuditBench agent session, at the optimal operating
-  point, is the primary metric: the fastest measured stream count at
-  which at least 3/4 of the sessions completed. One stream qualifies as
-  much as N; on the M5 concurrency rarely beats one stream. A model or
-  setting that wins a short-prompt decode sweep but loses sessions/hour
-  loses, period.
+- `score^2*s/h` ranks the models: sessions/hour on the AuditBench agent
+  session at the optimal operating point, times the square of the Capability
+  Check's vulnerability score. False alarms cost review time that
+  sessions/hour does not show. The score comes from 80 cases, so close models
+  are not in a firm order.
+- Sessions/hour alone decides between settings and engine versions of one
+  model, because the score moves too much between runs for that. The
+  optimal operating point is the fastest measured stream count at which at
+  least 3/4 of the sessions completed. One stream qualifies as much as N; on
+  the M5 concurrency rarely beats one stream. A setting that wins a
+  short-prompt decode sweep but loses sessions/hour loses, period.
 - Deep context is the product, not an edge case. Survivable context
   depth is proven per model and per artifact digest; a config that
   parses 262k but cannot serve repeated deep prefills is broken, not

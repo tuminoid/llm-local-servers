@@ -58,6 +58,14 @@ class HardwareResultsTest(unittest.TestCase):
                 with self.subTest(page=path.name, markup=markup):
                     self.assertNotIn(markup, text)
 
+    def test_score_columns_stand_under_their_topic(self):
+        lines = show.table([
+            "| # | `score^2*s/h` 1x | Sessions/h | Sessions/h 1x | Vulns found |",
+            "| --: | --: | --: | --: | --: |", "| 1 | 5.8 | 9.10 @2x | 5.78 | 39/40 |"])
+        self.assertEqual(lines[0], "#  score^2*s/h  Sessions/h      " + show.VULNS)
+        self.assertEqual(lines[1].split(), ["1x", "best", "1x", "Found"])
+        self.assertEqual(lines[3].split(), ["1", "5.8", "9.10", "@2x", "5.78", "39"])
+
 
 if __name__ == "__main__":
     unittest.main()

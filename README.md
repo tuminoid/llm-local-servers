@@ -114,11 +114,13 @@ Issues, not pull requests: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Results by hardware
 
-Each page ranks the measured profiles by completed audit sessions per hour
-(AuditBench v4, at the optimal stream count, gated by Capability Check v4),
-lists the interactive profiles, and gives every profile's capability
-verdict. Each Mac has one page under [docs/hardware/](docs/hardware/), such
-as [Apple M5 Max, 128 GB](docs/hardware/apple-m5-max-128gb.md).
+Each page ranks the measured profiles by `score^2*s/h`: completed audit
+sessions per hour (AuditBench v4, at the optimal stream count) times the
+square of the vulnerability score (Capability Check v4, which a profile must
+pass to rank). It also lists the interactive profiles and gives every
+profile's capability verdict. Each Mac has one page under
+[docs/hardware/](docs/hardware/), such as [Apple M5 Max, 128
+GB](docs/hardware/apple-m5-max-128gb.md).
 `make models` prints the picks, ranking and interactive profiles of the
 page for the Mac it runs on, or of `HARDWARE=<slug>`.
 

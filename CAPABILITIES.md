@@ -12,7 +12,8 @@ from the retained JSON report to the tables below -- is defined in
 campaign inventory and results are on its page under
 [docs/hardware/](docs/hardware/), linked from the [README](README.md#results-by-hardware).
 
-Capability results never rank model quality or serving performance.
+The verdict and fitness never rank a model. The vulnerability score does,
+with the session rate: a hardware page orders its profiles by `score^2*s/h`.
 
 Schema enforcement is recorded and never gates: no audit client depends on
 constrained decoding yet, and its failures are engine gaps.

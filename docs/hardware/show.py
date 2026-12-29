@@ -30,6 +30,13 @@ def this_hardware() -> str:
     brand, memsize = done.stdout.splitlines()
     return slug(brand, int(memsize))
 
+# The page's flat score headers as a topic row over a detail row.
+VULNS = "Vulnerabilities (40 real, 40 safe)"
+TOPICS = {"score^2*s/h": ("score^2*s/h", "best"), "score^2*s/h 1x": ("score^2*s/h", "1x"),
+          "Sessions/h": ("Sessions/h", "best"), "Sessions/h 1x": ("Sessions/h", "1x"),
+          "Vuln score [95% CI]": (VULNS, "Score [95% CI]"),
+          "Vulns found": (VULNS, "Found"), "False alarms": (VULNS, "False")}
+
 
 def plain(text: str) -> str:
     return text.replace("`", "").replace("**", "")
@@ -40,11 +47,32 @@ def table(rows: list[str]) -> list[str]:
     cells = [[plain(cell.strip()) for cell in row.strip().strip("|").split("|")]
              for row in rows]
     header, align, body = cells[0], cells[1], cells[2:]
+    topics = None
+    if "Vulns found" in header:
+        # A full set's count needs no "/40": the topic states it.
+        body = [[cell.removesuffix("/40") for cell in row] for row in body]
+        topics = [TOPICS.get(cell, (cell, ""))[0] for cell in header]
+        header = [TOPICS.get(cell, (cell, ""))[1] for cell in header]
     widths = [max(len(row[i]) for row in (header, *body)) for i in range(len(header))]
+    if topics:
+        # A topic wider than its columns widens the last of them.
+        for i, topic in enumerate(topics):
+            if topics[i + 1:i + 2] != [topic]:
+                first = topics.index(topic)
+                span = sum(widths[first:i + 1]) + 2 * (i - first)
+                widths[i] += max(0, len(topic) - span)
     rule = ["-" * width for width in widths]
-    return ["  ".join(cell.rjust(width) if mark.endswith(":") else cell.ljust(width)
-                      for cell, width, mark in zip(row, widths, align)).rstrip()
-            for row in (header, rule, *body)]
+    lines = ["  ".join(cell.rjust(width) if mark.endswith(":") else cell.ljust(width)
+                       for cell, width, mark in zip(row, widths, align)).rstrip()
+             for row in (header, rule, *body)]
+    if topics:
+        top, start = "", 0
+        for i, (topic, width) in enumerate(zip(topics, widths)):
+            if i == 0 or topics[i - 1] != topic:
+                top = top.ljust(start) + topic
+            start += width + 2
+        lines.insert(0, top)
+    return lines
 
 
 def section(text: str) -> list[str]:
