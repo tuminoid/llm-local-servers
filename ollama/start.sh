@@ -44,6 +44,9 @@ OLLAMA_MAX_QUEUE="${OLLAMA_MAX_QUEUE:-64}"
 OLLAMA_KEEP_ALIVE="${OLLAMA_KEEP_ALIVE:--1}"
 OLLAMA_NO_CLOUD="${OLLAMA_NO_CLOUD:-1}"
 OLLAMA_LOAD_TIMEOUT="${OLLAMA_LOAD_TIMEOUT:-30m}"
+# The MLX runner's on-disk conversation cache, by default up to a tenth of the
+# filesystem: off, so no run reads an earlier run's prompts.
+OLLAMA_KV_CACHE_DISK_SIZE="${OLLAMA_KV_CACHE_DISK_SIZE:-0}"
 LLAMA_ARG_FIT="${LLAMA_ARG_FIT:-1}"
 # Device memory llama.cpp's fit leaves free: 1024 MiB leaves room for the
 # display and the rest of unified memory.
@@ -106,7 +109,7 @@ fi
 export OLLAMA_HOST OLLAMA_CONTEXT_LENGTH OLLAMA_NUM_PARALLEL
 export OLLAMA_FLASH_ATTENTION OLLAMA_MAX_LOADED_MODELS
 export OLLAMA_MAX_QUEUE OLLAMA_KEEP_ALIVE OLLAMA_NO_CLOUD OLLAMA_LOAD_TIMEOUT
-export LLAMA_ARG_FIT LLAMA_ARG_FIT_TARGET
+export OLLAMA_KV_CACHE_DISK_SIZE LLAMA_ARG_FIT LLAMA_ARG_FIT_TARGET
 if [[ "${OLLAMA_KV_CACHE_TYPE}" != "mlx-native" ]]; then
     export OLLAMA_KV_CACHE_TYPE
 fi
@@ -119,9 +122,9 @@ fi
 printf 'config: model=%s context=%s parallel=%s aggregate=%s kv=%s\n' \
     "${OLLAMA_MODEL}" "${OLLAMA_CONTEXT_LENGTH}" "${OLLAMA_NUM_PARALLEL}" \
     "$((OLLAMA_CONTEXT_LENGTH * OLLAMA_NUM_PARALLEL))" "${OLLAMA_KV_CACHE_TYPE}"
-printf 'config: host=%s flash_attention=%s fit_target=%sMiB cache_ram=%s version=%s\n' \
+printf 'config: host=%s flash_attention=%s fit_target=%sMiB cache_ram=%s version=%s disk_cache=%s\n' \
     "${OLLAMA_HOST}" "${OLLAMA_FLASH_ATTENTION}" "${LLAMA_ARG_FIT_TARGET}" \
-    "${LLAMA_ARG_CACHE_RAM:-default}" "${actual_version}"
+    "${LLAMA_ARG_CACHE_RAM:-default}" "${actual_version}" "${OLLAMA_KV_CACHE_DISK_SIZE}"
 # Ollama 0.40 refuses a relative model directory ("manifest path ... resolves
 # outside manifest directory"), so a relative OLLAMA_MODELS is made absolute.
 if [[ -n "${OLLAMA_MODELS:-}" && "${OLLAMA_MODELS}" != /* ]]; then
