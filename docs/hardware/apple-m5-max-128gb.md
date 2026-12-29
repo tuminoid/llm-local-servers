@@ -147,8 +147,8 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `glm5.3-flash-q2` | ds4 3ac9b79 | MoE | 5.79 @1x | 5.49-6.20 | 5.79 | 40/40 (100%) | 8/40 (20%), 4 unjudged | +0.70 [+0.52, +0.81] | 2026-12-22 |
 | `mistral-5-nano-mxfp4` | ds4 3ac9b79 | MoE | 5.78 @1x | 2.62-8.94 | 5.78 | 40/40 (100%) | 0/40 (0%) | +1.00 [+0.89, +1.00] | 2026-12-19 |
 | `hy4-flash` | Kapitsa 0.2.45 | MoE | 4.81 @1x | 4.36-5.27 | 4.81 | 40/40 (100%) | 2/40 (5%) | +0.95 [+0.81, +1.00] | 2026-12-25 |
-| `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama 0.40.19 | hybrid MoE | 6.95 @1x | 5.89-8.00 | 6.95 | 39/40 (98%), 1 unjudged | 16/40 (40%), 4 unjudged | +0.48 [+0.29, +0.62] | 2026-12-11 |
-| `nemotron-3.5-super-mlx` | Ollama 0.40.19 | hybrid MoE | 9.67 @1x | 9.06-10.29 | 9.67 | 40/40 (100%) | 15/40 (38%) | +0.62 [+0.44, +0.75] | 2026-12-11 |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | Ollama 0.40.26 | hybrid MoE | 5.57 @1x | 5.29-5.85 | 5.57 | 39/40 (98%), 1 unjudged | 17/40 (42%), 2 unjudged | +0.50 [+0.31, +0.64] | 2026-12-29 |
+| `nemotron-3.5-super-mlx` | Ollama 0.40.26 | hybrid MoE | 10.51 @1x | 8.13-10.74 | 10.51 | 40/40 (100%) | 17/40 (42%), 1 unjudged | +0.55 [+0.37, +0.68] | 2026-12-29 |
 
 <details>
 <summary>Model, operating point and completed sessions</summary>
@@ -161,7 +161,7 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `mistral-5-nano-mxfp4` | `mistral-5-nano` | ds4, Metal | 1,048,576 | 1 | 1,048,576 | 7/8 |
 | `hy4-flash` | `hy4-flash` | Kapitsa, Metal | 786,432 | 1 | 821,581 | 8/8 |
 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | `nemotron-3.5-bolt:74b-a9b-q3kxl` | llama.cpp | 262,144 | 1 | 262,144 allocated | 8/8 |
-| `nemotron-3.5-super-mlx` | `nemotron-3.5-super:120b-a12b-nvfp4` | MLX | 524,288 | 1 | 524,288 allocated | 8/8 |
+| `nemotron-3.5-super-mlx` | `nemotron-3.5-super:120b-a12b-nvfp4` | MLX | 524,288 | 1 | 524,288 allocated | 12/12 |
 
 </details>
 
@@ -175,8 +175,8 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `glm5.3-flash-q2` | 13,219 | 271.6 | 31.9 | 351 / 35.1 |
 | `mistral-5-nano-mxfp4` | 21,055 | 988.4 | 68.0 | 916 / 66.0 |
 | `hy4-flash` | 20,478 | 656.8 | 34.1 | -- |
-| `nemotron-3.5-bolt-74b-a9b-q3kxl` | 16,850 | 908.8 | 38.1 | -- |
-| `nemotron-3.5-super-mlx` | 18,848 | 991.9 | 61.2 | -- |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | 18,794 | 886.1 | 35.8 | -- |
+| `nemotron-3.5-super-mlx` | 16,439 | 970.9 | 59.0 | -- |
 
 </details>
 
@@ -190,8 +190,8 @@ decode measurements are in [ds4/BENCHMARKS.md](../../ds4/BENCHMARKS.md).
 | `glm5.3-flash-q2` | `20261222T064035.395959+0000_ds4_glm5-3-flash-q2_session.json` |
 | `mistral-5-nano-mxfp4` | `20261219T173442.387263+0000_ds4_mistral-5-nano-mxfp4_session.json` |
 | `hy4-flash` | `20261225T152441.055169+0000_kapitsa_hy4-flash_session.json` |
-| `nemotron-3.5-bolt-74b-a9b-q3kxl` | `20261211T104551.080273+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json` |
-| `nemotron-3.5-super-mlx` | `20261211T075111.669164+0000_ollama_nemotron-3-5-super-mlx_session.json` |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | `20261229T055759.097013+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl_session.json` |
+| `nemotron-3.5-super-mlx` | `20261229T042834.969314+0000_ollama_nemotron-3-5-super-mlx_session.json` |
 
 </details>
 
@@ -228,8 +228,8 @@ row's live model identity matched its config's pin.
 | ds4 3ac9b79 | `glm5.3-flash-q2` | passed | 84 of 88; fitness 8 of 8 | schema ignored (broken) | +0.70 [+0.52, +0.81]; sound 8 of 8 |
 | ds4 3ac9b79 | `mistral-5-nano-mxfp4` | passed | 88 of 88; fitness 8 of 8 | schema ignored (broken) | +1.00 [+0.89, +1.00]; sound 8 of 8 |
 | Kapitsa 0.2.45 | `hy4-flash` | passed | 88 of 88; fitness 8 of 8 | none | +0.95 [+0.81, +1.00]; sound 8 of 8 |
-| Ollama 0.40.19 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | passed | 82 of 88; fitness 7 of 8 | none | +0.48 [+0.29, +0.62]; sound 7 of 7 |
-| Ollama 0.40.19 | `nemotron-3.5-super-mlx` | passed | 88 of 88; fitness 8 of 8 | none | +0.62 [+0.44, +0.75]; sound 8 of 8 |
+| Ollama 0.40.26 | `nemotron-3.5-bolt-74b-a9b-q3kxl` | passed | 85 of 88; fitness 8 of 8 | none | +0.50 [+0.31, +0.64]; sound 8 of 8 |
+| Ollama 0.40.26 | `nemotron-3.5-super-mlx` | passed | 87 of 88; fitness 8 of 8 | schema whitespace_runaway (broken) | +0.55 [+0.37, +0.68]; sound 8 of 8 |
 
 <details>
 <summary>Campaign, identity and capability JSON per row</summary>
@@ -250,8 +250,8 @@ row's live model identity matched its config's pin.
 | `glm5.3-flash-q2` | yes | `b2fa29d7a6b4` | 2026-12-27 | `20261227T214318.074934+0000_ds4_glm5-3-flash-q2.json` |
 | `mistral-5-nano-mxfp4` | yes | `f945e289c70e` | 2026-12-27 | `20261227T155522.784395+0000_ds4_mistral-5-nano-mxfp4.json` |
 | `hy4-flash` | yes | `5f41b03efbd7` | 2026-12-27 | `20261227T183223.828653+0000_kapitsa_hy4-flash.json` |
-| `nemotron-3.5-bolt-74b-a9b-q3kxl` | yes | `bdeed349c1c2` | 2026-12-28 | `20261228T092228.450312+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json` |
-| `nemotron-3.5-super-mlx` | yes | `aba4cee1e75e` | 2026-12-28 | `20261228T015040.779363+0000_ollama_nemotron-3-5-super-mlx.json` |
+| `nemotron-3.5-bolt-74b-a9b-q3kxl` | yes | `bdeed349c1c2` | 2026-12-29 | `20261229T142646.587172+0000_ollama_nemotron-3-5-bolt-74b-a9b-q3kxl.json` |
+| `nemotron-3.5-super-mlx` | yes | `aba4cee1e75e` | 2026-12-29 | `20261229T095604.908894+0000_ollama_nemotron-3-5-super-mlx.json` |
 
 </details>
 
